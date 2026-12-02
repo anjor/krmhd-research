@@ -115,3 +115,17 @@ Papers go out under Anjor's name, so he has to be able to follow and defend ever
 - Don't chase the helicity barrier — it's out of scope
 - Don't over-engineer infrastructure — simple scripts that work > elegant frameworks that don't
 - Don't generate synthetic data. Always run simulations.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `anjor/krmhd-research`, via `gh`. GANDALF changes go to `anjor/gandalf`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` and `docs/adr/`, plus each study's `decisions.md`. See `docs/agents/domain.md`.
