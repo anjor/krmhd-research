@@ -15,3 +15,7 @@ paper/phase-velocity-slices/*.fdb_latexmk
 paper/phase-velocity-slices/*.fls
 paper/phase-velocity-slices/*.log
 paper/phase-velocity-slices/*.out
+# labstack: raw run outputs stay on disk; the run log points at them
+studies/*/runs/*/raw/
+# lab access details (hosts, users, channel IDs) stay on the PI's laptop
+lab/*.local.md

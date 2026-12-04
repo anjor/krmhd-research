@@ -8,7 +8,7 @@ This repo orchestrates numerical experiments using the GANDALF KRMHD spectral so
 
 ### GANDALF facts
 - GANDALF can be changed, through issues or PRs on https://github.com/anjor/gandalf (Critical Rule 1). "Read-only" means never edit the installed package from this repo. It does not mean GANDALF is frozen.
-- The G± hierarchies mix density and δB∥. Never describe them as δB∥-specific.
+- The physics the group relies on, such as what the G± hierarchies are, is in `lab/known-results.md`.
 
 ## Critical Rules
 
@@ -16,11 +16,7 @@ This repo orchestrates numerical experiments using the GANDALF KRMHD spectral so
 GANDALF is installed as a Python package (`import krmhd` or `from krmhd import ...`). **Never modify GANDALF source code from this repo.** If GANDALF needs changes, file an issue or open a PR on https://github.com/anjor/gandalf.
 
 ### 2. Physics validation before science
-Every simulation must pass these gates before extracting any scientific result:
-- **Energy conservation**: relative error < 1% at steady state
-- **Energy balance**: injection rate ≈ dissipation rate (within 5%)
-- **Steady state**: total energy fluctuations < 10% of mean over final 50 τ_A
-- **Spectral sanity**: E(k⊥) shows inertial range (not bottleneck-dominated or under-resolved)
+Every simulation must pass the gates in `lab/checks/gates.py`, whose header gives the limits in use, before extracting any scientific result.
 
 If a gate fails, **stop and report**. Do not proceed to analysis.
 
@@ -57,14 +53,7 @@ Analysis scripts read saved diagnostic data and produce figures. They must be re
 
 ## Figure Standards
 
-Target: Journal of Plasma Physics
-- Single column: 3.4 inches wide
-- Double column: 7.0 inches wide
-- Font: 10pt, matching LaTeX document
-- Use `matplotlib.pyplot` with `text.usetex = True`
-- Colormap: viridis for 2D data, qualitative palette for line plots
-- Always label axes with physics notation (e.g., $k_\perp \rho_i$, $W(m)$)
-- Save as both PDF (for paper) and PNG (for quick inspection)
+The figure standards are in `lab/house-style.md`.
 
 ## Writing papers
 
@@ -82,14 +71,7 @@ Papers go out under Anjor's name, so he has to be able to follow and defend ever
 - Before Anjor reads a draft, run the `paper-referee` agent on the paper folder. Fix what it finds, or list what you left and why.
 
 ### Style
-- Write the maths the way Kanekar, Schekochihin and Dorland write in JPP. Derive results in running prose ("We multiply ... by ... and integrate; we get ..."), then say what the result means physically.
-- State conditions in words where they are used. Put technical caveats in footnotes.
-- Use no theorem, proposition, corollary, lemma or proof environments.
-- Keep these terms out of the main text: Borel, diffeomorphism, self-adjoint, L², spectral projection, Itô, classical solution.
-- Write Hermite hierarchies out moment by moment, as in Kanekar et al. (2015, eqs 4.3 to 4.5), not in matrix language.
-- State resolution checks once, plainly. Don't show the work of trying to resolve. A statement about resolution is not a physics result.
-- Write plain, flat prose in complete sentences. No stacked fragments and no crafted closing lines.
-- Run `uv run python paper/check_style.py paper/<name>` before handing back a draft, and fix what it flags.
+- The writing rules and the style checker are in `lab/house-style.md`.
 
 ## Directory Conventions
 
@@ -118,3 +100,10 @@ The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready
 ### Domain docs
 
 Single-context: root `GLOSSARY.md` and `docs/adr/`, plus each study's `decisions.md`. See `docs/agents/domain.md`.
+
+## labstack
+
+This repo is a labstack lab. Before your first reply in every session, load the `labstack:student` skill with the Skill tool, then work as the student it describes.
+
+- `lab/` holds what the group knows. `lab/handbook.md` says how the PI runs the lab.
+- `studies/` holds one folder per study. Each study's `STATE.md` is its front page.
