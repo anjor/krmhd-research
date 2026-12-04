@@ -18,7 +18,7 @@ I wrote a brief, [loop/SETUP_PROMPT.md](studies/04-phase-space-helicity/loop/SET
 
 **The runner and guards ([loop/](studies/04-phase-space-helicity/loop/)).** [run_forever.sh](studies/04-phase-space-helicity/loop/run_forever.sh) starts one session after another until a `STOP` file appears. [run_iteration.sh](studies/04-phase-space-helicity/loop/run_iteration.sh) runs one session in the loop's own clone and kills it at 120 minutes. Afterwards [guards.py](studies/04-phase-space-helicity/loop/guards.py) checks the session's commits and transcript, and writes `STOP` on any breach. The runner takes the guards from the commit the session started at, so a session cannot weaken the checks on its own work. [settings.json](studies/04-phase-space-helicity/loop/settings.json) sets the session's permissions: 100 allow rules and 239 deny rules.
 
-**The two reviewers ([.claude/agents/](.claude/agents/)).** The [critic](.claude/agents/study04-critic.md) starts blind: it never reads the loop's logs, conclusions or earlier verdicts. It tries to falsify each derivation, gate and claim, and returns SUPPORTED, REFUTED or INCONCLUSIVE. Only SUPPORTED counts as a pass. The [GANDALF reviewer](.claude/agents/gandalf-reviewer.md) checks each solver pull request at its exact head commit, runs the tests and returns APPROVE or REQUEST CHANGES.
+**The two reviewers ([agents/](studies/04-phase-space-helicity/agents/)).** The [critic](studies/04-phase-space-helicity/agents/study04-critic.md) starts blind: it never reads the loop's logs, conclusions or earlier verdicts. It tries to falsify each derivation, gate and claim, and returns SUPPORTED, REFUTED or INCONCLUSIVE. Only SUPPORTED counts as a pass. The [GANDALF reviewer](studies/04-phase-space-helicity/agents/gandalf-reviewer.md) checks each solver pull request at its exact head commit, runs the tests and returns APPROVE or REQUEST CHANGES.
 
 **The claims ledger.** [claims.md](studies/04-phase-space-helicity/claims.md) lists every claim with its evidence, the test that would falsify it and every critic verdict. A claim's text is fixed once written. A changed claim gets a new ID, and the old row is marked superseded. A claim becomes supported only after a SUPPORTED verdict.
 
@@ -87,8 +87,7 @@ Every run reads its parameters from a YAML config. Study 04's GPU runs go only t
 
 ```
 .claude/
-  agents/                 the critic and the GANDALF reviewer
-  skills/status/          a skill that reports a loop's state
+  agents/                 the paper referee
 CLAUDE.md                 standing instructions for every Claude session
 RESEARCH_PLAN.md          the original plan for Studies 01 to 03
 docs/                     run log, Study 02 notes and collaboration report, Study 03 note
