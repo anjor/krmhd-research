@@ -78,6 +78,7 @@ Papers go out under Anjor's name, so he has to be able to follow and defend ever
 - Record each of Anjor's review comments in `paper/<name>/REVIEW.md` as a numbered rule for the whole paper, with the date and his words.
 - Before handing a draft back, check every open rule across the whole paper, not only where he pointed. Close a rule only when no instance is left.
 - Run each review round in a fresh session that starts from `REVIEW.md`, `ARGUMENT.md` and the paper's checkpoint file. Long sessions compact, and comments can get lost in the summary.
+- The paper's checkpoint file is `paper/<name>/.loop/STATE.md`. Update it after each step: the step done, the next step, and open questions with Anjor's answers.
 - Before Anjor reads a draft, run the `paper-referee` agent on the paper folder. Fix what it finds, or list what you left and why.
 
 ### Style
