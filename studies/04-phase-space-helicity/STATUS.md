@@ -1,4 +1,6 @@
-# Study 04 — status
+# Study 04 — Closed (2026-12-04)
+
+Anjor closed the study on 4 December 2026. The loop stopped in Phase 0, at Gate 1, after its last session on 10 October 2026. It used none of its 200 A100-hours and produced no result. The rest of this page is the loop's last state, kept as a record.
 
 Front page of the autonomous loop. `LOOP.md` is the protocol. The log is in `log/`.
 

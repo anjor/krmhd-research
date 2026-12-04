@@ -2,7 +2,7 @@
 
 This repo holds my research on kinetic plasma turbulence, done largely with Claude and the [GANDALF](https://github.com/anjor/gandalf) solver. I choose the questions, make the physics calls and review the results. Claude writes and runs the code, works through the derivations and drafts the papers.
 
-The repo is also a public test bed for long-running AI agents. Study 04 runs as a loop of unattended Claude sessions. Its rules, logs and reviews are all in this repo.
+The repo is also a public test bed for long-running AI agents. Study 04 ran as a loop of unattended Claude sessions until I closed it on 4 December 2026. Its rules, logs and reviews are all in this repo.
 
 ## The physics
 
@@ -32,7 +32,7 @@ I wrote a brief, [loop/SETUP_PROMPT.md](studies/04-phase-space-helicity/loop/SET
 
 **Self-checking derivations.** [paper/phase-velocity-slices/derivations/](paper/phase-velocity-slices/derivations/) backs the P1 paper and its companion (see [Papers](#papers)). Each script checks a group of equations, prints PASS or FAIL per check and exits non-zero on any failure. A `review/` folder rechecks the same results by routes that share no code with the first set.
 
-**Where Study 04 stands.** It is in Phase 0 (theory), at Gate 1. The critic has refuted the gate's criteria eight times. I accepted their first part on 10 October 2026, and the second part is next. The loop has used 0 of its 200 A100-hours. The newest session in STATUS.md ran on 10 October 2026.
+**Where Study 04 ended.** It stopped in Phase 0 (theory), at Gate 1. The critic refuted the gate's criteria eight times. I accepted their first part on 10 October 2026, and the loop never got past the second. Its last session ran that day. It used 0 of its 200 A100-hours and produced no result, and I closed it on 4 December 2026.
 
 ## Studies
 
@@ -41,7 +41,7 @@ I wrote a brief, [loop/SETUP_PROMPT.md](studies/04-phase-space-helicity/loop/SET
 | [01 Hermite convergence](studies/01-hermite-convergence/) | How many Hermite moments does a run need before its results stop changing? | Not started beyond one local test in March 2026. |
 | [02 Collisionality scan](studies/02-collisionality-scan/) | Does the heating rate stay fixed as collisions become rare? | Closed on 3 November 2026 without a paper. The runs were too weakly turbulent and only reproduced a known result from linear theory ([summary](studies/02-collisionality-scan/docs/status_summary.md)). |
 | 03 Echo in imbalanced turbulence: [03-echo-imbalance](studies/03-echo-imbalance/), [03-stochastic-echo](studies/03-stochastic-echo/) | The plasma echo returns energy from fine to coarse velocity structure. Does an imbalance between waves travelling up and down the magnetic field suppress it? | Started. `03-echo-imbalance` is the empty scaffold from the March 2026 plan. `03-stochastic-echo` holds the first forcing calibration and its [working note](docs/echo_cross_helicity.md). Two local runs missed the target imbalance: 0.37 against 0.6. |
-| [04 Phase-space helicity](studies/04-phase-space-helicity/) | [Chandran, Mallet and Meyrand (2026)](https://arxiv.org/abs/2607.27981) found a second conserved quantity, Γ. Does conserving it change how energy reaches high m? | Runs as the loop above. Phase 0, Gate 1, no GPU hours used. |
+| [04 Phase-space helicity](studies/04-phase-space-helicity/) | [Chandran, Mallet and Meyrand (2026)](https://arxiv.org/abs/2607.27981) found a second conserved quantity, Γ. Does conserving it change how energy reaches high m? | Closed on 4 December 2026 without a result. The loop stopped in Phase 0, at Gate 1, and used no GPU hours. |
 
 [RESEARCH_PLAN.md](RESEARCH_PLAN.md) has the original plan for Studies 01 to 03.
 
@@ -81,7 +81,7 @@ Run a short simulation: the 32³ pipeline test of the P1 driver. It takes under 
 uv run python paper/phase-velocity-slices/scripts/run_forced_turbulence.py paper/phase-velocity-slices/configs/forced_test32.yaml
 ```
 
-Every run reads its parameters from a YAML config. Study 04's GPU runs go only through the loop's launcher.
+Every run reads its parameters from a YAML config. Study 04's GPU runs went only through the loop's launcher.
 
 ## Layout
 
