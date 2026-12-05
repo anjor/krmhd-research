@@ -22,7 +22,7 @@
 
 ## Waiting for the PI
 
-Nothing.
+- The pass rule of `age_sink_match` (blocks the paid launch only). As encoded, "match within two combined standard errors" passes whenever the tails are noisy, the weakness a side note raised about the retired ratio term. Proposed: compare r = ⟨γ_scalar⟩/⟨γ_streaming⟩, the mean sink rates over 0–3 τ_A. Call it a match only when the whole 2σ interval of r lies inside 1 ± δ, a difference when the interval excludes 1, and inconclusive otherwise. δ = 0.10 is my proposal and your call. Before the paid runs, a free 64³ pilot on the laptop: 3–5 forcing-off tails of 15 τ_A from the 64³ control (about 20 minutes each). It measures the scatter of S(ϑ) per tail, which sets how many tails each control needs to reach δ, and it gives the 64³ point of the test, where γ(ϑ) is best constrained. Best reading meanwhile: δ = 0.10, and the pilot runs first.
 
 ## Runs in flight
 
