@@ -2,9 +2,9 @@
 
 ## Open threads
 
-- Literature and premise: nothing done yet. The questions are what is known about how the drain time of a passive scalar's variance depends on the Reynolds number, and what the P1 setup forces (the dissipation scaled with the grid, the steep E_A(k⊥) slopes of −4.1, −3.46 and −2.90 at 64³, 128³ and 256³). Next: load `labstack:literature`, write the note, and ask the referee to judge the premise.
-- T(N) and m_*(N) series: the four β_i = 0.3 values (64³, 96³, 128³, 256³) are in `paper/phase-velocity-slices/.loop/results/numbers-20261126.md`, from `paper/phase-velocity-slices/analysis/h1_mrange.py` and the runs in `docs/run_log.md`. Next: read how P1 defines and measures T and m_*, recompute both from the saved runs (the 256³ run is on the Modal volume `gandalf-results`, `p1-n256/beta0p3`), and get a second route.
-- 512³ run plan: the 256³ run at M = 64 needed 81 GiB of GPU memory and cost about $641 for 60 τ_A on a B200. Scaling by 8 gives about 650 GiB for 512³ at M = 64, which no single GPU holds, and roughly sixteen times the cost per τ_A. Next: cost the options (full M = 64, smaller M, a passive-scalar run of the kind of P1's s = 0 control) with smoke tests, and bring them to the PI as a decision.
+- Literature and premise: the literature record is in `journal/2026-12-05.md` (08:37). Referee round 1 on the premise came back INCONCLUSIVE (`reviews/2026-12-05-referee-premise-r1.md`). Nothing in the setup fixes T. The η normalised to the grid moves k_d out 2.3× per doubling, with no pile-up at 256³ (`analysis/resolution_vs_n.py`). The criterion fixed at the check-in cannot tell slow convergence from ln N growth with one more point. m_* at β_i = 0.3 is a model value at every N. Next: put the reframing (T against k_d, a criterion that allows slow convergence, an η or control series) to the PI in the report, then run referee round 2 on the question as the PI leaves it.
+- T(N) and m_*(N) series: done by two routes, and the critic's verdict is SUPPORTED (`derivations/t-series*`, `reviews/2026-12-05-critic-t-series-r1.md`). Provisional: 64³, 96³ and 128³ miss the steady-state limit of 0.15 by small margins (0.158, 0.1535, 0.156), the margins P1 accepted. Next: the PI's call on those near misses in the report.
+- 512³ run plan: memory is about 10 GiB × (M + 1) at 512³, so M = 64 (about 650 GiB) and M = 32 (about 320 GiB) fit on no single GPU, and GANDALF has no multi-GPU path. Two smoke tests on a B200 are timing the runs that can fit: the passive-scalar control at M = 2, and β_i = 0.3 at M = 16. Next: read their memory and step times, cost the options and put them to the PI as a decision.
 
 ## Assignment
 
@@ -20,4 +20,4 @@ None.
 
 ## Runs in flight
 
-None.
+- `05_smoke-n512-s0_20261205_083916` and `05_smoke-n512-m16_20261205_083916`: Modal B200 (gandalf-krmhd-b200-cu13), one call each, about 100 steps. Status: `modal app logs gandalf-krmhd-b200-cu13`, or the chain logs in the session scratchpad. Fetch: `modal volume get gandalf-results 05-drain-time/smoke-n512-s0` and `modal volume get gandalf-results 05-drain-time/smoke-n512-m16`. Relaunch, if a session ends before they report: `uv run python paper/phase-velocity-slices/scripts/modal_chain.py studies/05-drain-time/configs/<config>.yaml --subdir 05-drain-time/<label> --app gandalf-krmhd-b200-cu13 --max-calls 1 --max-wall-hours 1`.
