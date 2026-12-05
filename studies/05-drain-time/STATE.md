@@ -22,8 +22,8 @@
 
 ## Waiting for the PI
 
-Nothing.
+- The question's wording (offer, does not block work). The referee's round 1 on the age-resolved test () notes that in ideal KRMHD frozen flux makes the streaming moments' sink at each age the scalar's, so r ≈ 1 is expected. What the test probes is the breaking of frozen flux by the hyper-resistivity, the κ-weighting of the fit and the map from m to age. Proposed: add to QUESTION.md's "Why it matters" a sentence saying so, with Lithwick & Goldreich (2001, §2.4). Best reading meanwhile: the test runs as defined.
 
 ## Runs in flight
 
-None.
+- 64³ pilot tails `05_pilot-tail-n64-t{020,040,060,080,103}_20261205_231037`, on the laptop, one after another (about 1.7 h). Resume a stopped tail: `uv run python paper/phase-velocity-slices/scripts/run_forced_turbulence.py studies/05-drain-time/configs/pilot_tail_n64_t<TTT>.yaml --base studies/05-drain-time/data/pilot --resume`. Read them with `code/tail_sink.py 64 0.30519 <run dirs>`.
