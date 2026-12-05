@@ -1,0 +1,10 @@
+# Acceptance terms
+gates: {}
+#   <gate>:
+#     limit: <number>
+#     decided: <YYYY-MM-DD, the check-in that set it>
+near_misses: []
+#   - gate: <gate>
+#     run: <run ID>
+#     value: <number>
+#     decided: <YYYY-MM-DD, the check-in that accepted it>
