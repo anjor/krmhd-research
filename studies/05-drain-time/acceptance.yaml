@@ -29,8 +29,9 @@ gates:
     tail_length: 15.0         # tau_A of each forcing-off tail of a control
     tails: [2, 3]             # tails per control, from different states
     T_ps_prediction_N: [64, 96]   # N at which the gamma(theta)-predicted T_ps is also compared
-    agree: 2.0                # student's encoding, provisional: the sinks match at N when they differ by at most this
-                              # many combined standard errors over the ages compared
+    statistic: 1              # r = <gamma_scalar>/<gamma_streaming>, the mean sink rates over the ages above
+    delta: 0.10               # match at N: the whole 2-sigma interval of r lies inside [1 - delta, 1 + delta];
+    sigma_band: 2.0           # differ: the 2-sigma interval excludes 1; inconclusive otherwise
     decided: 2026-12-05
 near_misses:
   - gate: steady_state
