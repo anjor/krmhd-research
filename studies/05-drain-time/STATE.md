@@ -22,7 +22,7 @@
 
 ## Waiting for the PI
 
-- The question's wording (offer, does not block work). The referee's round 1 on the age-resolved test () notes that in ideal KRMHD frozen flux makes the streaming moments' sink at each age the scalar's, so r ≈ 1 is expected. What the test probes is the breaking of frozen flux by the hyper-resistivity, the κ-weighting of the fit and the map from m to age. Proposed: add to QUESTION.md's "Why it matters" a sentence saying so, with Lithwick & Goldreich (2001, §2.4). Best reading meanwhile: the test runs as defined.
+- The question's wording (offer, does not block work). The referee's round 1 on the age-resolved test (`reviews/2026-12-05-referee-age-test-r1.md`) notes that in ideal KRMHD frozen flux makes the streaming moments' sink at each age the scalar's, so r ≈ 1 is expected. What the test probes is the breaking of frozen flux by the hyper-resistivity, the κ-weighting of the fit and the map from m to age. Proposed: add to QUESTION.md's "Why it matters" a sentence saying so, with Lithwick & Goldreich (2001, §2.4). Best reading meanwhile: the test runs as defined.
 
 ## Runs in flight
 
