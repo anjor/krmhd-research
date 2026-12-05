@@ -49,3 +49,8 @@ Check: none in code. Print the initial E_A and W before a check that needs them.
 
 Linearly ∂_t z± = ±∂_z z±, so z⁺ travels toward −z (`paper/phase-velocity-slices/scripts/p1lib.py`, header). The signs of imbalance and cross-helicity, and which Elsasser field advects which slice, follow from this. The slice with s·u = +1 is advected by z⁺ alone. It shows as an imbalance or a Γ with the wrong sign.
 Check: none in code.
+
+## The exact slice-radius time step faults at 512³
+
+P1's `time.dt_rule: exact` computes the slice-advection limit by Lanczos (scipy eigsh in `p1lib.advection_operator_norm`) on the host, over vectors of N³ entries. At 512³ the process segfaults with no Python traceback at the first recompute of the limit (runs `05_smoke-n512-*` and `05_diag-n512-*`). 256³ runs. The suspected cause is 32-bit indexing in ARPACK, since eigsh's default basis of 20 Lanczos vectors holds 2.7 × 10⁹ elements at 512³. That is not verified. The fix is `dt_rule: bound`, which needs no ARPACK and tightens the slice limit by about 1.75× at 256³, adding 30–75% to the cost of a streaming run.
+Check: `lab/checks/dt_rule.py` fails on a config that sets `dt_rule: exact` at N ≥ 512.
