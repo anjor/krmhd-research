@@ -2,9 +2,10 @@
 
 ## Open threads
 
-- Literature and premise: the literature record is in `journal/2026-12-05.md` (08:37). Referee round 1 on the premise came back INCONCLUSIVE (`reviews/2026-12-05-referee-premise-r1.md`). Nothing in the setup fixes T. The η normalised to the grid moves k_d out 2.3× per doubling, with no pile-up at 256³ (`analysis/resolution_vs_n.py`). The criterion fixed at the check-in cannot tell slow convergence from ln N growth with one more point. m_* at β_i = 0.3 is a model value at every N. Waits for the PI: the reframing (T against k_d, a criterion that allows slow convergence) changes the question, so referee round 2 waits for the PI's answer (see Waiting for the PI).
-- T(N) and m_*(N) series: done by two routes, and the critic's verdict is SUPPORTED (`derivations/t-series*`, `reviews/2026-12-05-critic-t-series-r1.md`). Provisional: 64³, 96³ and 128³ miss the steady-state limit of 0.15 by small margins (0.158, 0.1535, 0.156), the margins P1 accepted. Next: the PI's call on those near misses in the report.
-- 512³ run plan: memory is about 10 GiB × (M + 1) at 512³, so M = 64 (about 650 GiB) and M = 32 (about 320 GiB) fit on no single GPU, and GANDALF has no multi-GPU path. Two smoke tests on a B200 are timing the runs that can fit: the passive-scalar control at M = 2, and β_i = 0.3 at M = 16. Next: read their memory and step times, cost the options and put them to the PI as a decision.
+- The stretch of 5 December has ended. Its report is `check-ins/2026-12-11.md`, waiting for its check-in.
+- Literature and premise: the literature record is in `journal/2026-12-05.md` (08:37). Referee round 1 came back INCONCLUSIVE (`reviews/2026-12-05-referee-premise-r1.md`). Waits for the PI: the reframing of the question (decision 1 in the report, and below). Next: referee round 2 on the question as the PI leaves it.
+- T(N) and m_*(N) series: done by two routes; critic SUPPORTED (`reviews/2026-12-05-critic-t-series-r1.md`). Provisional: the steady-state near misses at 64³, 96³ and 128³ (decision 2).
+- 512³ run plan: costed (`analysis/cost_512.py`; report, decision 3). The 512³ crash is in P1's exact slice-radius limit (ARPACK), not GANDALF. The passive-scalar control at 512³ measured 0.41 s a step and 44.3 GiB on a B200 and can run with `dt_rule: bound`. Provisional on the cost-model call. Next: the PI's choice among the options.
 
 ## Assignment
 
@@ -21,4 +22,4 @@
 
 ## Runs in flight
 
-- `05_smoke-n512-s0_20261205_083916` and `05_smoke-n512-m16_20261205_083916`: Modal B200 (gandalf-krmhd-b200-cu13), one call each, about 100 steps. Status: `modal app logs gandalf-krmhd-b200-cu13`, or the chain logs in the session scratchpad. Fetch: `modal volume get gandalf-results 05-drain-time/smoke-n512-s0` and `modal volume get gandalf-results 05-drain-time/smoke-n512-m16`. Relaunch, if a session ends before they report: `uv run python paper/phase-velocity-slices/scripts/modal_chain.py studies/05-drain-time/configs/<config>.yaml --subdir 05-drain-time/<label> --app gandalf-krmhd-b200-cu13 --max-calls 1 --max-wall-hours 1`.
+None.
