@@ -4,10 +4,11 @@ After the scalar's forcing is switched off, the free energy W0(tau) holds the in
 so (a) its loss rate is D(tau) = eps S(tau) and (b) W0(tau)/W0(0) = int_tau^inf S / int_0^inf S, with S(theta) the
 survival of free energy of age theta (tau_A) and gamma = -dlnS/dtheta (1/tau_A). The test statistic is the mean sink
 rate over ages 0..A, <gamma> = -ln S(A)/A, A = 3 tau_A (acceptance.yaml, age_sink_match).
-  Route A: S from the exact accumulated perpendicular loss of g_0, S(tau) = D(tau)/D(0), averaged over the tails first.
+  Route A: S from the exact accumulated perpendicular loss of g_0, S(tau) = <D(tau)>/eps, the tail mean of the loss rate
+  over the injection rate eps of the forced run the tails start from (referee, reviews/2026-12-05-referee-age-test-r1.md).
   Route B: S from W0(tau): fit gamma(theta) = g0 + (g1 - g0)(1 - exp(-theta/t_c)) to the tail-averaged W0(tau)/W0(0).
 The error of <gamma> is the jackknife over tails. The streaming <gamma> over 0..A comes from runs/age_fit.json.
-Usage: uv run python studies/05-drain-time/code/tail_sink.py <N> <run dir> [<run dir> ...]
+Usage: uv run python studies/05-drain-time/code/tail_sink.py <N> <eps> <run dir> [<run dir> ...]
 """
 from __future__ import annotations
 
@@ -32,11 +33,10 @@ def series(run_dir: Path) -> dict:
     return dict(t=t, W0=ts["pWm"][:, 0], D=D, dt=ts["acc_sum_dt"])
 
 
-def s_route_a(s: dict, grid: np.ndarray) -> np.ndarray:
-    """S(tau) = D(tau)/D(0+), D averaged over +-DD (interval rates sit at the interval's closing sample)."""
+def d_at(s: dict, grid: np.ndarray) -> np.ndarray:
+    """Loss rate of g_0 averaged over +-DD about each age (interval rates sit at the interval's closing sample)."""
     t, D = s["t"][1:], s["D"][1:]
-    d0 = np.nanmean(D[t <= 2 * DD])
-    return np.array([np.nanmean(D[np.abs(t - g) <= DD]) for g in grid]) / d0
+    return np.array([np.nanmean(D[np.abs(t - g) <= DD]) for g in grid])
 
 
 def gamma_of(th: np.ndarray, p) -> np.ndarray:
@@ -65,10 +65,11 @@ def streaming(N: int) -> float:
 
 
 def main() -> int:
-    N = int(sys.argv[1])
-    tails = [series(Path(p)) for p in sys.argv[2:]]
-    grid = np.array([A])
-    Sa = np.array([s_route_a(s, grid)[0] for s in tails])
+    N, eps = int(sys.argv[1]), float(sys.argv[2])
+    tails = [series(Path(p)) for p in sys.argv[3:]]
+    grid = np.array([DD, A])
+    Da = np.array([d_at(s, grid) for s in tails])
+    Sa = Da[:, 1] / eps
     tau = np.linspace(0, min(s["t"][-1] for s in tails), 301)
     Fs = np.array([np.interp(tau, s["t"], s["W0"] / s["W0"][0]) for s in tails])
     n = len(tails)
@@ -78,7 +79,8 @@ def main() -> int:
     jk_b = np.array([mean_gamma_b(tau, np.delete(Fs, i, 0).mean(0)) for i in range(n)])
     se = lambda jk: float(np.sqrt((n - 1) / n * np.sum((jk - jk.mean()) ** 2)))
     gs = streaming(N)
-    print(f"N = {N}, {n} tails; S(3) per tail (route A): {np.round(Sa, 3).tolist()}")
+    print(f"N = {N}, {n} tails; D(0+)/eps per tail: {np.round(Da[:, 0] / eps, 3).tolist()}")
+    print(f"S(3) = D(3)/eps per tail (route A): {np.round(Sa, 3).tolist()}; tail-to-tail rel. scatter {Sa.std(ddof=1) / Sa.mean():.3f}")
     print(f"route A: <gamma_scalar> = {ga:.4f} +- {se(jk_a):.4f}")
     print(f"route B: <gamma_scalar> = {gb:.4f} +- {se(jk_b):.4f}")
     print(f"streaming <gamma> over 0-{A:g} (age_fit.json): {gs:.4f}")
