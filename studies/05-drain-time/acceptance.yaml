@@ -22,16 +22,15 @@ gates:
   hermite_resolution:
     limit: 0.02        # fraction of W at m > 3M/4
     decided: 2026-12-05
-  T_tracks_Tps:
-    beta_i: 0.3             # T/T_ps is compared across N at fixed beta_i and M; its level depends on both (critic,
-    M: 64                   # reviews/2026-12-05-critic-t-ps-64-r1.md), so 0.97 is not a claim that T equals T_ps
-    window: 50              # tau_A, the T(N) series' window; T_ps on a window of this length in each control
-    window_start: 16        # tau_A after the control's start, past its 15 tau_A fill-up
-    blocks: [4, 5]          # the ratio's error is the larger of the 4- and 5-block errors, in quadrature for 1/T and T_ps
-    ratio_64: 0.970         # derivations/ratio-64.py: T of P1_forced-beta0p3-m64 on [16, 66] (1.970 tau_A) over T_ps
-    ratio_64_sigma: 0.052   # of P1_forced-s0dt on [16, 66] (2.032 tau_A); the 5-block error
-    tracks: 2.0             # T tracks T_ps when T/T_ps at 128^3 and at 256^3 lies within this many combined standard
-                            # errors of ratio_64; a larger departure at 256^3 is a drift
+  age_sink_match:             # check-in of 5 December (2), decision 1(a); replaces T_tracks_Tps
+    beta_i: 0.3               # the streaming runs whose gamma(theta) is compared, M = 64
+    M: 64
+    ages: [0.0, 3.0]          # tau_A: the ages over which the scalar's sink and gamma(theta) are compared
+    tail_length: 15.0         # tau_A of each forcing-off tail of a control
+    tails: [2, 3]             # tails per control, from different states
+    T_ps_prediction_N: [64, 96]   # N at which the gamma(theta)-predicted T_ps is also compared
+    agree: 2.0                # student's encoding, provisional: the sinks match at N when they differ by at most this
+                              # many combined standard errors over the ages compared
     decided: 2026-12-05
 near_misses:
   - gate: steady_state
