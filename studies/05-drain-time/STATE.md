@@ -6,8 +6,8 @@
 - T(N) and m_*(N) series: done by two routes; critic SUPPORTED (`reviews/2026-12-05-critic-t-series-r1.md`). The steady-state near misses at 64³, 96³ and 128³ are accepted, so the series is no longer provisional.
 - Passive-scalar control (s ≈ 0, M = 2) at 128³ and 256³: the configs, intent and T_ps measurement are ready (`configs/control_s0_n*.yaml`, `derivations/t-ps*`). The 64³ anchor is 0.970 ± 0.052 on the matched window [16, 66] (`derivations/ratio-64.py`, `acceptance.yaml`); the 128³ and 256³ ratios take T_ps on [16, 66] of each control. The 75 τ_A window for T_ps itself is accepted. The block errors of T_ps on the matched window have one route; the critic judges them with the 128³ and 256³ ratios. Next: launch once the referee has judged the re-posed premise; then T/T_ps against `T_tracks_Tps`, and the crossover fits.
 - 512³ control: measured from rest at 0.41 s a step and 44.3 GiB on one B200. `configs/smoke_n512_s0_bound.yaml` is ready. Not now (check-in of 5 December, evening); it comes back as a decision after the 256³ control, with its measured cost. The cost model's rules are accepted.
-- GANDALF multi-GPU: filed as anjor/gandalf#218 (validate the v0.9.0 slice sharding on real GPUs at 512³, measure memory and time, give a Modal launch path). v0.9.0 already has sharding, the in-place step and multirate; this repository pins v0.8.1. Next: nothing here until #218 reports, and the v0.9.0 upgrade belongs with the streaming 512³ decision.
-- Exact slice-radius limit at 512³: P1's `dt_rule: exact` faults in ARPACK at 512³. The gotcha and `lab/checks/dt_rule.py` are approved and wait in anjor/krmhd-research#17 for the PI's merge. The fault is in P1's script code calling scipy, not in GANDALF.
+- GANDALF multi-GPU: anjor/gandalf#218 is closed by v0.9.1 (5 December): at 512³ on B200s, M = 32 fits one GPU in place at 1.40 s a step, and M = 64 needs two (1.47 s) or four (0.82 s); `docs/multi_gpu_slices.md` gives the Modal launch path. This repository stays on v0.8.1 for the controls, so that they run on the solver of the streaming series. The upgrade to v0.9.1 belongs with the 512³ decision, as a fresh PR; anjor/krmhd-research#16, a pin to a pre-v0.9.0 commit, is superseded.
+- Exact slice-radius limit at 512³: P1's `dt_rule: exact` faults in ARPACK at 512³. The gotcha and `lab/checks/dt_rule.py` are on main (anjor/krmhd-research#17, merged 5 December). Every config past 256³ uses `bound`, and the preflight runs the check. The fault is in P1's script code calling scipy, not in GANDALF.
 - P1 sentence on the growth of T: drafted and pushed (discussion and §5.6; journal, 5 December). The PI signed off [A5] at the evening check-in of 5 December. [A5] is in ARGUMENT.md and the three markers are filled (journal, 5 December, 22:40). Next for P1: the paper-referee before the PI's full read; the s = 0 run has no row in tab:runs or tab:checks. Its numbers are SUPPORTED by the critic: T_ps, and the age-model prediction (`reviews/2026-12-05-critic-t-ps-64-r1.md`). The comparisons with T were REFUTED as like-with-like and are left out of [A5].
 
 ## Assignment
@@ -20,7 +20,7 @@
 
 ## Waiting for the PI
 
-- anjor/krmhd-research#17, the `dt_rule` gotcha and check, waits for your merge. Best reading meanwhile: every config past 256³ uses `bound`. Blocks: nothing.
+Nothing.
 
 ## Runs in flight
 
