@@ -2,6 +2,7 @@
 
 ## Open threads
 
+- Stretch ended 5 December: a question blocks every thread. Report: `check-ins/2026-12-18.md`, waiting for its check-in.
 - Literature and premise: referee round 2 came back REFUTED (`reviews/2026-12-05-referee-premise-r2.md`). It names a known answer: the convergence of a Sc = 1 scalar's dissipation in a rough flow, with the DSY crossover form. It also finds the `T_next_point` test unable to separate the forms with one point. Waits for the PI (early check-in requested). DSY's eq. (3.1) is confirmed (journal, today), and a correction to known-results is offered.
 - T(N) and m_*(N) series: done by two routes; critic SUPPORTED (`reviews/2026-12-05-critic-t-series-r1.md`). The steady-state near misses at 64³, 96³ and 128³ are accepted, so the series is no longer provisional.
 - Passive-scalar control (s ≈ 0, M = 2) at 128³ and 256³: configs, intent and the T_ps measurement are ready (`configs/control_s0_n*.yaml`, `derivations/t-ps*`; T_ps reproduces P1's 64³ value). Blocked: waits for the PI on the premise. The referee's re-posing makes this control central (T_ps(N) against the DSY form), but what it is for is the PI's call. Provisional on the 75 τ_A window call.
