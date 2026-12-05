@@ -8,6 +8,8 @@
 - the growing high-κ tail is stated;
 - the χ trend is stated together with its caveat.
 
+**Amended 2026-12-05.** [A5] adds the s = 0 control to result 7: its residence time and the age-dependent sink's prediction of it. Signed off at the check-in of 5 December 2026 ("1. a", study 05-drain-time).
+
 ## Claim
 
 While the magnetic field lines stay frozen into the E×B flow, the KRMHD nonlinearity moves no free energy between Hermite moments or between field-aligned wavenumbers. In turbulence the Hermite spectrum is therefore linear phase mixing at the injected field-aligned wavenumber, cut off by a perpendicular cascade that removes free energy from every moment alike. In forced turbulence from 64³ to 256³ grid points, the Hermite flux is the phase-mixing flux of W(m) at the measured field-aligned wavenumber, with no return flux. Over the same range, the field-aligned spectrum of the free energy stays at the injected wavenumbers.
@@ -33,7 +35,7 @@ These are measured at 64³ only, and the paper says so:
 4. D⊥(m)/W(m) is independent of m, to within 20% at β_i = 1. T is its median, so this checks the model's assumption. It is not an independent prediction.
 5. The value of c_T, and with it m_*.
 6. m_* ∝ β_i^{1.09} for 0.05 ≤ β_i ≤ 0.3, at χ ≈ 1.
-7. The sink grows with the age of the free energy, as the same function of age at every β_i. [A] It switches on in the time the cascade takes to reach the dissipation range of these runs, so this is a property of the 64³ dissipation range.
+7. The sink grows with the age of the free energy, as the same function of age at every β_i. [A] It switches on in the time the cascade takes to reach the dissipation range of these runs, so this is a property of the 64³ dissipation range. [A5] At 64³ a passive scalar in the same flow (s = 0) has a residence time of 2.04 ± 0.06 τ_A (block range 1.92–2.15). The age-dependent sink, fitted to the β_i = 0.1 run before the s = 0 run was made, predicts 2.09.
 8. At β_i = 0.05, m_* grows faster than χ⁻² as χ falls. [A] The η of these runs changes with χ, so the runs do not separate χ from the dissipation. This stays out of the abstract.
 
 One thing is open. T has not converged. It grows by about the same amount with each doubling of the resolution up to 256³, so whether the break becomes independent of the dissipation is not settled.
