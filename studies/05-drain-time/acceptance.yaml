@@ -22,14 +22,12 @@ gates:
   hermite_resolution:
     limit: 0.02        # fraction of W at m > 3M/4
     decided: 2026-12-05
-  T_next_point:
-    log_form: 30.1          # T/tau_nl at 512^3 from a + b ln(N/64), fitted with the four-block errors
-    log_form_sigma: 0.9
-    level_form: 26.3        # T/tau_nl at 512^3 from T_inf - B (N/64)^(-2/3); error scaled by sqrt(chi^2/dof)
-    level_form_sigma: 1.2
-    favour: 1.0             # student's encoding, provisional: the point favours a form when it lies within this many
-    reject: 2.0             # combined standard errors of it and at least `reject` from the other; otherwise ambiguous
-    decided: 2026-12-11
+  T_tracks_Tps:
+    ratio_64: 0.964         # T/T_ps at 64^3: T of P1_forced-beta0p3-m64 (1.970 tau_A) over T_ps of P1_forced-s0dt (2.043)
+    ratio_64_sigma: 0.034   # from the four-block errors of both
+    tracks: 2.0             # student's encoding, provisional: T tracks T_ps when T/T_ps at 128^3 and at 256^3 lies within
+                            # this many combined standard errors of ratio_64; a larger departure at 256^3 is a drift
+    decided: 2026-12-18
 near_misses:
   - gate: steady_state
     run: P1_forced-beta0p3-m64_20261018_144656
@@ -43,6 +41,10 @@ near_misses:
     run: P1_forced-beta0p3-n128_20261018_184515
     value: 0.156
     decided: 2026-12-11
+  - gate: steady_state
+    run: P1_forced-s0dt_20261126_195653
+    value: 0.233          # W std/mean over 100 tau_A; accepted on the block check (T_ps 11.5%, W_0/eps 13%, E_A 6%)
+    decided: 2026-12-18
 #   - gate: <gate>
 #     run: <run ID>
 #     value: <number>

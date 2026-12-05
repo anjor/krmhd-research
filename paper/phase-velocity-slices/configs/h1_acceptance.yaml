@@ -141,3 +141,10 @@ runs:
       Anjor 2026-11-13, option C: not accepted and not used (default terms kept, so the gates still fail: E_A std/mean
       0.154 > 0.15, block check 0.23 > 0.20 for W(m) at m = 222 and D_nu). The m_* scan against beta_i stays at
       beta_i = 0.05-0.3; the paper says that extending it to beta_i = 1 is ongoing work
+  P1_forced-s0dt_20261126_195653:
+    steady_tol: 0.25
+    window: 100.0
+    decision: >-
+      Anjor 2026-12-05, option A of 2026-11-26: accepted with the block check. W_0 std/mean 0.233 (E_A 0.122) over the
+      100 tau_A window is the size of a passive scalar's free-energy fluctuations (W_0 correlation time 4.8 tau_A); the
+      four 25 tau_A blocks give T_ps 11.5%, W_0/eps 13% and E_A 6%, all below 0.20. T_ps is quoted with its block range.
