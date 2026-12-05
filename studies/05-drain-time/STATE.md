@@ -6,7 +6,7 @@
 - T(N) and m_*(N) series: done by two routes; critic SUPPORTED (`reviews/2026-12-05-critic-t-series-r1.md`). The steady-state near misses at 64³, 96³ and 128³ are accepted, so the series is no longer provisional.
 - Passive-scalar control (s ≈ 0, M = 2) at 128³ and 256³: not started. Next: configs from the 128³ and 256³ end states with `dt_rule: bound`, the literature update for the control's setup, and the launches.
 - 512³ control: the step is measured from rest (0.41 s, 44.3 GiB on a B200). Next: about 100 steps from the padded 256³ state with `dt_rule: bound`. The production run waits for the PI, after the 256³ comparison. The cost model's rules remain a provisional call.
-- GANDALF multi-GPU: not started. Next: file the issue on anjor/gandalf.
+- GANDALF multi-GPU: filed as anjor/gandalf#218 (validate the v0.9.0 slice sharding on real GPUs at 512³, measure memory and time, give a Modal launch path). v0.9.0 already has sharding, the in-place step and multirate; this repository pins v0.8.1. Next: nothing here until #218 reports, and the v0.9.0 upgrade belongs with the streaming 512³ decision.
 - Exact slice-radius limit at 512³: P1's `dt_rule: exact` faults in ARPACK at 512³. It matters only for streaming runs past 256³. Next: a fix or a gotcha, when a streaming 512³ run is on the table.
 
 ## Assignment
