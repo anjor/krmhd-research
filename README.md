@@ -2,7 +2,7 @@
 
 This repo holds my research on kinetic plasma turbulence, done largely with Claude and the [GANDALF](https://github.com/anjor/gandalf) solver. I choose the questions, make the physics calls and review the results. Claude writes and runs the code, works through the derivations and drafts the papers.
 
-The repo is also a public test bed for long-running AI agents. Study 04 ran as a loop of unattended Claude sessions until I closed it on 4 December 2026. Its rules, logs and reviews are all in this repo.
+Since 4 December 2026 the repo is a lab for [labstack](https://github.com/anjor/labstack), a Claude Code plugin I built for research with an AI student, the way a professor works with a graduate student. Before that, Study 04 ran as a loop of unattended Claude sessions until I closed it on 4 December 2026. Its rules, logs and reviews are in this repo too.
 
 ## The physics
 
@@ -10,7 +10,17 @@ A plasma is a gas of charged particles, such as the solar wind. Stir it and it t
 
 GANDALF solves kinetic reduced magnetohydrodynamics (KRMHD), a standard model of this regime. It writes the velocity structure as Hermite moments, the velocity-space analogue of Fourier modes. A higher moment number m means finer structure. These studies ask how energy reaches high m and what sets the rate. More at [anjor.xyz/research](https://anjor.xyz/research/).
 
-## How the Study 04 loop works
+## How the work runs
+
+Every Claude session in this repo loads labstack's student skill, through [CLAUDE.md](CLAUDE.md). The student and I agree a question. It then works on its own for a stretch, writes a report, and we meet at a check-in where I make the calls on what the results mean.
+
+- [lab/](lab/) holds what the group knows. [lab/handbook.md](lab/handbook.md) says how I run the lab: how the student reaches me, the git workflow and the default budgets. The other files hold known results, gotchas, the house style for papers and the machines with their costs. [lab/checks/](lab/checks/) holds scripts that pass or fail a run, such as the four run gates and a check that a config sets Λ on purpose.
+- Each study has its own folder. `QUESTION.md` states the question, why it matters and what would change my mind. `STATE.md` is the front page: the open threads, the current assignment and the questions waiting for me. `check-ins/` holds the student's reports and my calls, and `journal/` holds one file per day of work.
+- Three checkers work in fresh contexts. A critic recomputes numbers from the raw outputs, a referee judges the premise and the novelty, and a code reviewer checks changes to the solver. Their records are in each study's `reviews/`.
+
+Study 05 is the first study run this way.
+
+## How the Study 04 loop worked
 
 I wrote a brief, [loop/SETUP_PROMPT.md](studies/04-phase-space-helicity/loop/SETUP_PROMPT.md), and Claude built the loop from it. The loop decides which runs to make and passes its own gates. I read its results afterwards and can veto them.
 
@@ -42,6 +52,7 @@ I wrote a brief, [loop/SETUP_PROMPT.md](studies/04-phase-space-helicity/loop/SET
 | [02 Collisionality scan](studies/02-collisionality-scan/) | Does the heating rate stay fixed as collisions become rare? | Closed on 3 November 2026 without a paper. The runs were too weakly turbulent and only reproduced a known result from linear theory ([summary](studies/02-collisionality-scan/docs/status_summary.md)). |
 | 03 Echo in imbalanced turbulence: [03-echo-imbalance](studies/03-echo-imbalance/), [03-stochastic-echo](studies/03-stochastic-echo/) | The plasma echo returns energy from fine to coarse velocity structure. Does an imbalance between waves travelling up and down the magnetic field suppress it? | Started. `03-echo-imbalance` is the empty scaffold from the March 2026 plan. `03-stochastic-echo` holds the first forcing calibration and its [working note](docs/echo_cross_helicity.md). Two local runs missed the target imbalance: 0.37 against 0.6. |
 | [04 Phase-space helicity](studies/04-phase-space-helicity/) | [Chandran, Mallet and Meyrand (2026)](https://arxiv.org/abs/2607.27981) found a second conserved quantity, Γ. Does conserving it change how energy reaches high m? | Closed on 4 December 2026 without a result. The loop stopped in Phase 0, at Gate 1, and used no GPU hours. |
+| [05 Drain time](studies/05-drain-time/) | In P1's model, the turbulence drains free energy from every Hermite moment in one time, T. T keeps growing as the resolution rises to 256³. Does T follow the drain time of a passive scalar in the same turbulence, which is known to level off, and what limit do the two approach? | Started on 5 December 2026, the first study run with labstack. P1's values of T are recomputed and checked. Passive-scalar runs at 128³ and 256³ come next. |
 
 [RESEARCH_PLAN.md](RESEARCH_PLAN.md) has the original plan for Studies 01 to 03.
 
@@ -75,6 +86,13 @@ bash paper/phase-velocity-slices/derivations/continuum/run_all.sh
 uv run python -m unittest discover -s studies/04-phase-space-helicity/tests
 ```
 
+Check that a config sets Λ on purpose before you launch it, and recompute a finished run's gates:
+
+```bash
+uv run python lab/checks/lambda_branch.py paper/phase-velocity-slices/configs/forced_beta0p3_n256.yaml
+uv run python lab/checks/gates.py <run folder>
+```
+
 Run a short simulation: the 32³ pipeline test of the P1 driver. It takes under two minutes on an M1 Pro laptop. It writes to a git-ignored `data/` folder and prints a row for [docs/run_log.md](docs/run_log.md).
 
 ```bash
@@ -88,7 +106,10 @@ Every run reads its parameters from a YAML config. Study 04's GPU runs went only
 ```
 .claude/
   agents/                 the paper referee
+  settings.json           Claude Code settings for the lab
 CLAUDE.md                 standing instructions for every Claude session
+lab/                      what the group knows: handbook, known results, gotchas,
+                          house style, compute, and checks/ for runs and configs
 RESEARCH_PLAN.md          the original plan for Studies 01 to 03
 docs/                     run log, Study 02 notes and collaboration report, Study 03 note
 infrastructure/           Modal app (Study 02) and Slurm scripts (P1 runs)
@@ -110,6 +131,14 @@ studies/
     gate_reports/         gate and critic reports
     log/                  one file per day of sessions
     tests/
+  05-drain-time/
+    QUESTION.md           the question and what would change my mind
+    STATE.md              front page: open threads, assignment, questions for me
+    check-ins/            the student's reports and my calls
+    journal/              one file per day of work
+    reviews/              critic and referee records
+    acceptance.yaml, claims.md, runs.md
+    configs/, derivations/, analysis/
 pyproject.toml, uv.lock   environment, with GANDALF pinned
 ```
 
