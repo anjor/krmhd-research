@@ -1,0 +1,76 @@
+# 05-drain-time smoke test, rerun with dt_rule bound: cost of a 512^3 passive-scalar run (the s = 0 control of P1, configs/forced_s0dt.yaml,
+# at 512^3). With beta_i = 1e-8 the streaming speed is 1e-4, so g_0 is a passive scalar of the Alfvenic flow, removed
+# only by the perpendicular hyper-diffusion; M = 2. Measures the device memory, the seconds per step and the time step
+# on one B200 (Modal deployment gandalf-krmhd-b200-cu13). Not a production run: about 100 steps, no gates.
+# Start: the 256^3 beta_i = 0.3 end state (t = 60), zero-padded to 512^3, forcing keys continued; g starts at zero.
+# eta = 300 normalised to the grid, as in every run of the series. Run with paper/phase-velocity-slices/scripts/modal_chain.py.
+
+label: smoke-n512-s0-bound
+
+box:
+  L: 1.0
+  N: 512
+
+velocity:
+  M: 2
+  Lambda: sqrt5
+  beta_i: 1.0e-8
+  closure: zero
+
+stepper:
+  scheme: lawson_rk4
+  eta: 300.0
+  hyper_r: 2
+  nu: 30.0
+  hyper_n: 6
+  eta_z: 0.0
+  hyper_rz: 1
+  closure: zero
+
+forcing:
+  alfven:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261015
+  density:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261016
+
+init:
+  type: file
+  path: /results/p1-n256/beta0p3/P1_forced-beta0p3-n256_20261031_115113/restart.npz   # end of the 256^3 run, t = 60
+  keep_g: false                 # a different M: g starts at zero
+  keep_time: false
+  keep_keys: true
+  pad: true                     # zero-pad the 256^3 state to 512^3
+
+time:
+  t_end: 0.02                   # tau_A: about 100 steps, enough to time a step after compilation
+  dt_max: 5.0e-3
+  dt_rule: bound               # no ARPACK (the exact rule faults at 512^3)
+  safety: 0.8
+  safety_alfven: 0.4
+  recompute_every: 400
+  limit_every: 1
+  sample_every: 20
+  print_every: 10
+
+diagnostics:
+  n_outer: 2
+
+gates:
+  steady_window: 50.0
+  steady_tol: 0.15
+  balance_tol: 0.05
+  conservation_tol: 0.01
+  resolution_tol: 1.0e-3
+  m_tol: 0.02

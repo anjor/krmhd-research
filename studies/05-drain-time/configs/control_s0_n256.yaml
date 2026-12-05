@@ -1,0 +1,80 @@
+# 05-drain-time: the passive-scalar control at 256^3, paired with the beta_i = 0.3, M = 64 run P1_forced-beta0p3-n256_20261031_115113.
+# As P1's 64^3 control (paper/phase-velocity-slices/configs/forced_s0dt.yaml): beta_i = 1e-8, so s = 1e-4 and g_0 is a
+# passive scalar of the Alfvenic flow, removed only by the perpendicular hyper-diffusion (eta = 300, r = 2, normalised
+# to the grid as in the streaming series); M = 2. Same forcings, seeds and continued forcing keys as the paired run.
+# Start: the paired run's end state (Alfvenic fields kept, g from zero). It measures T_ps = W_0/D_perp,0, the
+# residence time of a passive scalar in the same turbulence, to set against T of the paired run (study decision 3(c),
+# check-in of 11 December 2026). 90 tau_A: 15 to settle (about 4 T_ps), then the final 75 for T_ps, because the scalar's
+# free energy fluctuates slowly (64^3: std/mean 0.25 over 50 tau_A, correlation time 4.8 tau_A).
+# dt_rule bound: at s ~ 0 the slice-advection limit does not bind, so dt is set by the Alfvenic limit either way.
+
+label: control-s0-n256
+
+box:
+  L: 1.0
+  N: 256
+
+velocity:
+  M: 2
+  Lambda: sqrt5
+  beta_i: 1.0e-8
+  closure: zero
+
+stepper:
+  scheme: lawson_rk4
+  eta: 300.0
+  hyper_r: 2
+  nu: 30.0
+  hyper_n: 6
+  eta_z: 0.0
+  hyper_rz: 1
+  closure: zero
+
+forcing:
+  alfven:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261015
+  density:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261016
+
+init:
+  type: file
+  path: /results/p1-n256/beta0p3/P1_forced-beta0p3-n256_20261031_115113/restart.npz   # end of the paired run
+  keep_g: false
+  keep_time: false
+  keep_keys: true
+
+time:
+  t_end: 90.0
+  dt_max: 5.0e-3
+  dt_rule: bound
+  safety: 0.8
+  safety_alfven: 0.4
+  recompute_every: 200
+  limit_every: 1
+  sample_every: 80          # about 50 samples per tau_A
+  print_every: 2000
+  snapshot_every: 15.0
+  restart_every: 2.0
+
+diagnostics:
+  n_outer: 2
+
+gates:
+  steady_window: 50.0
+  steady_tol: 0.15
+  balance_tol: 0.05
+  conservation_tol: 0.01
+  resolution_tol: 1.0e-3
+  m_tol: 0.02
