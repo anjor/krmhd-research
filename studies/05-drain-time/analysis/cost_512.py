@@ -26,6 +26,8 @@ R256 = "P1_forced-beta0p3-n256_20261031_115113"
 MEM_256_M64 = 81.1           # GiB, 256^3, M = 64
 MEM_64_M768 = 14.0           # GiB, 64^3, M = 768
 PRICE = (6.25, 7.50)         # $ per B200-hour
+# measured at 512^3 on one B200 (run 05_diag-n512-s0-rest_20261205_084340, from rest, 400 steps, M = 2):
+MEAS_512_S0 = dict(s_per_step=0.41, mem=44.3)
 
 
 def extra(run: str) -> dict:
@@ -55,6 +57,10 @@ def main() -> None:
         h60 = 60 * steps * sps / 3600
         print(f"{name:30s} {M:3d}  {min(mem):4.0f}-{max(mem):4.0f}   {dt:.2e}  {steps:9.0f}  {sps:6.2f}  {h60:10.0f}"
               f"        {h60 * PRICE[0]:6.0f}-{h60 * PRICE[1]:<6.0f}  {h60 * 40 / 60 * PRICE[0]:5.0f}-{h60 * 40 / 60 * PRICE[1]:.0f}")
+    h = 60 / dtA * MEAS_512_S0["s_per_step"] / 3600
+    print(f"passive-scalar control, measured at 512^3: {MEAS_512_S0['s_per_step']} s/step, {MEAS_512_S0['mem']} GiB "
+          f"({MEAS_512_S0['mem'] / 5:.1f} GiB per field); 60 tau_A: {h:.0f} B200-h, ${h * PRICE[0]:.0f}-{h * PRICE[1]:.0f}; "
+          f"40 tau_A: ${h * 40 / 60 * PRICE[0]:.0f}-{h * 40 / 60 * PRICE[1]:.0f}")
     # cheaper points of the same series at 256^3 and 128^3 (passive-scalar control) and the eta scan at 256^3, M = 64
     for name, N, M, tau, ref in (("passive-scalar control, 256^3", 256, 2, 60, e256), ("passive-scalar control, 128^3", 128, 2, 60, e128),
                                  ("eta scan point, 256^3, M = 64", 256, 64, 40, e256)):
