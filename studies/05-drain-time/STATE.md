@@ -26,4 +26,4 @@
 
 ## Runs in flight
 
-None.
+- Second 64³ pilot, 15 tails `05_pilot2-tail-n64-t<TTT>_20261206_005559`, on the laptop one after another (about 5 h). The loop is in the session's background; if it stopped, run the missing ones with `uv run python paper/phase-velocity-slices/scripts/run_forced_turbulence.py studies/05-drain-time/configs/pilot2_tail_n64_t<TTT>.yaml --base studies/05-drain-time/data/pilot2`. Read all 20 with `code/tail_sink.py 64 0.30519 2.043 0.06 runs/pilot-tails-n64-20 data/pilot/P1_* data/pilot2/P1_*`.
