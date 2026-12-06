@@ -26,4 +26,4 @@
 
 ## Runs in flight
 
-- 64³ pilot tails `05_pilot-tail-n64-t{020,040,060,080,103}_20261205_231037`, on the laptop, one after another (about 1.7 h). Resume a stopped tail: `uv run python paper/phase-velocity-slices/scripts/run_forced_turbulence.py studies/05-drain-time/configs/pilot_tail_n64_t<TTT>.yaml --base studies/05-drain-time/data/pilot --resume`. Read them with `code/tail_sink.py 64 0.30519 <run dirs>`.
+None.

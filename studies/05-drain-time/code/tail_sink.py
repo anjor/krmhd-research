@@ -1,14 +1,20 @@
 """The passive scalar's sink by age from forcing-off tails, against the streaming moments' gamma(theta).
 
-After the scalar's forcing is switched off, the free energy W0(tau) holds the injections of every age that survive,
-so (a) its loss rate is D(tau) = eps S(tau) and (b) W0(tau)/W0(0) = int_tau^inf S / int_0^inf S, with S(theta) the
-survival of free energy of age theta (tau_A) and gamma = -dlnS/dtheta (1/tau_A). The test statistic is the mean sink
-rate over ages 0..A, <gamma> = -ln S(A)/A, A = 3 tau_A (acceptance.yaml, age_sink_match).
-  Route A: S from the exact accumulated perpendicular loss of g_0, S(tau) = <D(tau)>/eps, the tail mean of the loss rate
-  over the injection rate eps of the forced run the tails start from (referee, reviews/2026-12-05-referee-age-test-r1.md).
-  Route B: S from W0(tau): fit gamma(theta) = g0 + (g1 - g0)(1 - exp(-theta/t_c)) to the tail-averaged W0(tau)/W0(0).
-The error of <gamma> is the jackknife over tails. The streaming <gamma> over 0..A comes from runs/age_fit.json.
-Usage: uv run python studies/05-drain-time/code/tail_sink.py <N> <eps> <run dir> [<run dir> ...]
+After the scalar's forcing is switched off, the free energy W0(tau) holds the injections of every age that survive.
+In the ensemble over start states drawn from the forced steady state, (a) the loss rate of g_0 is <D(tau)> = eps S(tau)
+and (b) <W0(0)> = eps T_ps, with S(theta) the survival of free energy of age theta (tau_A), gamma = -dlnS/dtheta
+(1/tau_A) and T_ps = int S the scalar's residence time. The test statistic is the mean sink rate over ages 0..A,
+<gamma> = -ln S(A)/A, A = 3 tau_A (acceptance.yaml, age_sink_match).
+  Route A:  S(A) = <D(A)>/eps, the tail mean of the loss rate over the injection rate of the forced run
+            (referee, reviews/2026-12-05-referee-age-test-r1.md).
+  Route A': S(A) = T_ps sum_i D_i(A) / sum_i W0_i(0), the ratio of the tail means, with T_ps measured on the forced
+            run. It uses each tail's own content at the switch-off as a control variate.
+  Route B:  gamma(theta) = g0 + (g1 - g0)(1 - exp(-theta/t_c)) fitted to the tail mean of W0(tau)/W0(0)
+            = int_tau S / int S over the whole tail.
+Errors are jackknife over tails (route A' adds the T_ps error in quadrature). The streaming <gamma> over 0..A and its
+block error come from runs/age_fit.json and runs/age_fit_blocks.json.
+Usage: uv run python studies/05-drain-time/code/tail_sink.py N eps T_ps T_ps_err out_dir run_dir [run_dir ...]
+Writes <out_dir>/tail_sink.json and <out_dir>/tail_sink.{pdf,png}.
 """
 from __future__ import annotations
 
@@ -20,33 +26,38 @@ import numpy as np
 from scipy.optimize import least_squares
 
 ROOT = Path(__file__).resolve().parents[3]
+STUDY = ROOT / "studies/05-drain-time"
 A = 3.0
-DD = 0.1          # tau_A: averaging half-width of the loss rate around tau = 0+ and tau = A
+DD = 0.1          # tau_A: averaging half-width of the loss rate about an age
 
 
 def series(run_dir: Path) -> dict:
-    """tau, W0 and the loss rate of g_0 over each sample interval, from the run's npz."""
+    """Age tau (tau_A), W0 and the exact loss rate of g_0 over each sample interval, from the run's npz."""
     z = np.load(run_dir / f"{run_dir.name}.npz")
     ts = {k[4:]: z[k] for k in z.files if k.startswith("ts__")}
     t = ts["t"] - ts["t"][0]
     D = ts["acc_loss_eta"][:, 0] / np.where(ts["acc_sum_dt"] > 0, ts["acc_sum_dt"], np.nan)
-    return dict(t=t, W0=ts["pWm"][:, 0], D=D, dt=ts["acc_sum_dt"])
+    return dict(name=run_dir.name, t=t, W0=ts["pWm"][:, 0], D=D)
 
 
-def d_at(s: dict, grid: np.ndarray) -> np.ndarray:
-    """Loss rate of g_0 averaged over +-DD about each age (interval rates sit at the interval's closing sample)."""
+def d_at(s: dict, age: float) -> float:
+    """Loss rate of g_0 averaged over +-DD about an age (interval rates sit at the interval's closing sample)."""
     t, D = s["t"][1:], s["D"][1:]
-    return np.array([np.nanmean(D[np.abs(t - g) <= DD]) for g in grid])
+    return float(np.nanmean(D[np.abs(t - age) <= DD]))
 
 
 def gamma_of(th: np.ndarray, p) -> np.ndarray:
     return p[0] + (p[1] - p[0]) * (1 - np.exp(-th / p[2]))
 
 
+def s_of(th: np.ndarray, p) -> np.ndarray:
+    g = gamma_of(th, p)
+    return np.exp(-np.concatenate([[0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(th))]))
+
+
 def F_model(tau: np.ndarray, p) -> np.ndarray:
     th = np.linspace(0, 200, 200001)
-    g = gamma_of(th, p)
-    S = np.exp(-np.concatenate([[0], np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(th))]))
+    S = s_of(th, p)
     tail = np.concatenate([np.cumsum((0.5 * (S[1:] + S[:-1]) * np.diff(th))[::-1])[::-1], [0]])
     return np.interp(tau, th, tail) / tail[0]
 
@@ -57,39 +68,90 @@ def mean_gamma_b(tau: np.ndarray, F: np.ndarray) -> float:
     return float(np.trapezoid(gamma_of(th, fit.x), th) / A)
 
 
-def streaming(N: int) -> float:
-    d = json.loads((ROOT / "studies/05-drain-time/runs/age_fit.json").read_text())
-    r = next(v for v in d.values() if v["N"] == N)
-    th = np.linspace(0, A, 3001)
-    return float(np.trapezoid(gamma_of(th, [r["g0"], r["g1"], r["t_c"]]), th) / A)
+def streaming(N: int) -> tuple[float, float, list[float]]:
+    """Streaming <gamma> over 0..A, its block error, and the fitted (g0, g1, t_c), at N."""
+    fit = next(v for v in json.loads((STUDY / "runs/age_fit.json").read_text()).values() if v["N"] == N)
+    blk = next(v for v in json.loads((STUDY / "runs/age_fit_blocks.json").read_text()).values() if v["N"] == N)
+    return blk["mean_gamma"], blk["err"], [fit["g0"], fit["g1"], fit["t_c"]]
+
+
+def jk_se(jk: np.ndarray) -> float:
+    n = len(jk)
+    return float(np.sqrt((n - 1) / n * np.sum((jk - jk.mean()) ** 2)))
+
+
+def verdict(r: float, er: float, delta: float = 0.10) -> str:
+    lo, hi = r - 2 * er, r + 2 * er
+    return "match" if (lo >= 1 - delta and hi <= 1 + delta) else "differ" if (lo > 1 or hi < 1) else "inconclusive"
 
 
 def main() -> int:
-    N, eps = int(sys.argv[1]), float(sys.argv[2])
-    tails = [series(Path(p)) for p in sys.argv[3:]]
-    grid = np.array([DD, A])
-    Da = np.array([d_at(s, grid) for s in tails])
-    Sa = Da[:, 1] / eps
+    N, eps, Tps, Tps_err = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
+    out = Path(sys.argv[5])
+    tails = [series(Path(p.rstrip("/"))) for p in sys.argv[6:]]
+    n = len(tails)
+    D0 = np.array([d_at(s, DD) for s in tails])
+    DA = np.array([d_at(s, A) for s in tails])
+    W00 = np.array([s["W0"][0] for s in tails])
     tau = np.linspace(0, min(s["t"][-1] for s in tails), 301)
     Fs = np.array([np.interp(tau, s["t"], s["W0"] / s["W0"][0]) for s in tails])
-    n = len(tails)
-    ga = -np.log(Sa.mean()) / A
-    gb = mean_gamma_b(tau, Fs.mean(0))
-    jk_a = np.array([-np.log(np.delete(Sa, i).mean()) / A for i in range(n)])
-    jk_b = np.array([mean_gamma_b(tau, np.delete(Fs, i, 0).mean(0)) for i in range(n)])
-    se = lambda jk: float(np.sqrt((n - 1) / n * np.sum((jk - jk.mean()) ** 2)))
-    gs = streaming(N)
-    print(f"N = {N}, {n} tails; D(0+)/eps per tail: {np.round(Da[:, 0] / eps, 3).tolist()}")
-    print(f"S(3) = D(3)/eps per tail (route A): {np.round(Sa, 3).tolist()}; tail-to-tail rel. scatter {Sa.std(ddof=1) / Sa.mean():.3f}")
-    print(f"route A: <gamma_scalar> = {ga:.4f} +- {se(jk_a):.4f}")
-    print(f"route B: <gamma_scalar> = {gb:.4f} +- {se(jk_b):.4f}")
-    print(f"streaming <gamma> over 0-{A:g} (age_fit.json): {gs:.4f}")
-    for name, g, e in (("A", ga, se(jk_a)), ("B", gb, se(jk_b))):
-        r, er = g / gs, se(jk_a if name == "A" else jk_b) / gs
-        verdict = ("match" if (r - 2 * er >= 0.9 and r + 2 * er <= 1.1) else
-                   "differ" if (r - 2 * er > 1 or r + 2 * er < 1) else "inconclusive")
-        print(f"route {name}: r = {r:.3f} +- {er:.3f}; 2-sigma {r - 2 * er:.3f}-{r + 2 * er:.3f}: {verdict}")
-        print(f"  tails needed for a 2-sigma half-width of 0.10: {int(np.ceil(n * (2 * er / 0.10) ** 2))}")
+
+    g_a = lambda d: -np.log(d.mean() / eps) / A
+    g_r = lambda d, w: -np.log(Tps * d.sum() / w.sum()) / A
+    est = {
+        "A": (g_a(DA), jk_se(np.array([g_a(np.delete(DA, i)) for i in range(n)]))),
+        "A'": (g_r(DA, W00), float(np.hypot(jk_se(np.array([g_r(np.delete(DA, i), np.delete(W00, i)) for i in range(n)])),
+                                           Tps_err / Tps / A))),
+        "B": (mean_gamma_b(tau, Fs.mean(0)), jk_se(np.array([mean_gamma_b(tau, np.delete(Fs, i, 0).mean(0)) for i in range(n)]))),
+    }
+    gs, gs_err, p_st = streaming(N)
+    per_tail = {"D(0+)/eps": D0 / eps, "S(3) = D(3)/eps": DA / eps, "D(3)/D(0+)": DA / D0,
+                "T_ps D(3)/W0(0)": Tps * DA / W00, "W0(3)/W0(0)": np.array([np.interp(A, s["t"], s["W0"] / s["W0"][0]) for s in tails]),
+                "W0(0)/(eps T_ps)": W00 / (eps * Tps)}
+    res = dict(N=N, eps=eps, T_ps=Tps, T_ps_err=Tps_err, ages=[0.0, A], tails=[s["name"] for s in tails],
+               per_tail={k: dict(values=np.round(v, 4).tolist(), mean=float(v.mean()), rel_scatter=float(v.std(ddof=1) / v.mean()))
+                         for k, v in per_tail.items()},
+               streaming=dict(mean_gamma=gs, err=gs_err, fit=p_st), routes={})
+    print(f"N = {N}, {n} tails")
+    for k, v in res["per_tail"].items():
+        print(f"  {k:18s} {v['values']}  mean {v['mean']:.3f}, rel. scatter {v['rel_scatter']:.3f}")
+    print(f"streaming <gamma> over 0-{A:g}: {gs:.4f} +- {gs_err:.4f}")
+    for name, (g, e) in est.items():
+        r = g / gs
+        er = r * np.hypot(e / g, gs_err / gs)
+        res["routes"][name] = dict(mean_gamma=g, err=e, r=r, r_err=er, verdict=verdict(r, er))
+        print(f"route {name:2s}: <gamma_scalar> = {g:.4f} +- {e:.4f};  r = {r:.3f} +- {er:.3f} "
+              f"(2-sigma {r - 2 * er:.3f}-{r + 2 * er:.3f}): {verdict(r, er)}")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "tail_sink.json").write_text(json.dumps(res, indent=1))
+
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"text.usetex": True, "font.size": 10, "font.family": "serif"})
+    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.8), constrained_layout=True)
+    th = np.linspace(0, tau[-1], 1501)
+    cols = plt.get_cmap("tab10").colors
+    for i, s in enumerate(tails):
+        t = s["t"][1:]
+        ax[0].plot(t, s["D"][1:] / eps, color=cols[i], lw=0.6, alpha=0.7)
+        ax[1].plot(s["t"], s["W0"] / s["W0"][0], color=cols[i], lw=0.6, alpha=0.7)
+    ax[0].plot(th, s_of(th, p_st), "k--", lw=1.2, label=r"streaming $\gamma(\vartheta)$, $\beta_i=0.3$")
+    ax[1].plot(tau, Fs.mean(0), "k", lw=1.2, label="tail mean")
+    ax[1].plot(th, F_model(th, p_st), "k--", lw=1.2, label=r"streaming $\gamma(\vartheta)$")
+    for a in ax:
+        a.axvline(A, color="0.6", lw=0.6)
+        a.set_yscale("log")
+        a.set_xlabel(r"$\tau/\tau_A$ since the switch-off")
+        a.set_xlim(0, tau[-1])
+    ax[0].set_ylim(5e-3, 3)
+    ax[1].set_ylim(1e-3, 1.2)
+    ax[0].set_ylabel(r"$D_{\perp,0}(\tau)/\varepsilon$")
+    ax[1].set_ylabel(r"$W_0(\tau)/W_0(0)$")
+    ax[0].legend(frameon=False, fontsize=8)
+    ax[1].legend(frameon=False, fontsize=8)
+    fig.savefig(out / "tail_sink.pdf")
+    fig.savefig(out / "tail_sink.png", dpi=200)
     return 0
 
 
