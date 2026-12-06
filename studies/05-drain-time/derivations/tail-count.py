@@ -18,9 +18,11 @@ pilot = json.loads((STUDY / "runs/pilot-tails-n64/tail_sink.json").read_text())
 blocks = {v["N"]: v for v in json.loads((STUDY / "runs/age_fit_blocks.json").read_text()).values()}
 x = {"A": pilot["per_tail"]["S(3) = D(3)/eps"]["rel_scatter"], "A'": pilot["per_tail"]["T_ps D(3)/W0(0)"]["rel_scatter"]}
 e_T = pilot["T_ps_err"] / pilot["T_ps"]
-cost90 = {64: (0.0, 0.0), 128: (4.0, 11.0), 256: (40.0, 50.0)}   # $ for 90 tau_A of the M = 2 control
+# $ for 90 tau_A of the M = 2 control, measured: 6641 s on an A100 at 128^3 and 59462 s on a B200 at 256^3 (whole-run
+# wall time, 6 December), at $2.10-2.20 and $6.25-7.50 an hour. (The launch estimates were $4-11 and $40-50.)
+cost90 = {64: (0.0, 0.0), 128: (6641 / 3600 * 2.10, 6641 / 3600 * 2.20), 256: (59462 / 3600 * 6.25, 59462 / 3600 * 7.50)}
 COMPILE_H = 0.1                                                    # h of compile and start per Modal call
-RATE = {128: 2.1, 256: 6.25}                                       # $/h, A100 40 GB and B200 on Modal, from the 5 December 11:36 estimates
+RATE = {128: 2.15, 256: 6.9}                                       # $/h, A100 40 GB and B200 on Modal (lab/compute.md)
 SIG = 0.05
 
 

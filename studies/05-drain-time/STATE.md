@@ -24,8 +24,8 @@
 ## Waiting for the PI
 
 - The pass rule of `age_sink_match` (blocks the tails at 128³ and 256³; sent on Slack 6 December). The 64³ pilot shows that the match at δ = 0.10 (σ_r ≤ 0.05) is out of reach within the budget. At 128³ the streaming side's 4.4% and T_ps's ~3% alone give σ_r ≈ 0.05, so no number of tails reaches it. At 256³ it takes about 84 tails, about \$200–240. These are order-of-magnitude counts (critic, SUPPORTED). Options:
-  - (a) Report r with its 95% interval (t quantile) at each N, from 10 forcing-off tails of 4 τ_A per control: about ±0.15 at 128³ and ±0.17 at 256³, about \$30 in tails, \$72–96 in all. "Differ" when the interval excludes 1, otherwise the bound it sets. Changes in `acceptance.yaml`: delta dropped, tails 10, tail_length 4.
-  - (b) Keep δ = 0.10: no verdict possible at 128³, and about \$200–240 more at 256³.
+  - (a) Report r with its 95% interval (t quantile) at each N, from 10 forcing-off tails of 4 τ_A per control: about ±0.15 at 128³ and ±0.17 at 256³, about \$57–66 in tails at the measured cost (corrected from \$30 on 6 December), beyond the \$100 already spent. "Differ" when the interval excludes 1, otherwise the bound it sets. Changes in `acceptance.yaml`: delta dropped, tails 10, tail_length 4.
+  - (b) Keep δ = 0.10: no verdict possible at 128³, and about \$440–520 more at 256³ (measured cost; first sent as \$200–240).
   - (c) Drop the comparison past 64³: the controls give T_ps(N) only.
   - I recommend (a): it fits the budget, and a 15–20% bound on the scalar's sink against the streaming one is what P1's passive-scalar picture needs, while T itself changes by 2× across N.
   - Evidence: journal, 6 December; `derivations/tail-count.py`; `runs/pilot-tails-n64/`; `reviews/2026-12-06-critic-pilot-tails-r1.md`.
