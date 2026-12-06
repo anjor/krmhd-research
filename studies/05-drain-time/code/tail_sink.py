@@ -131,7 +131,7 @@ def main() -> int:
     plt.rcParams.update({"text.usetex": True, "font.size": 10, "font.family": "serif"})
     fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.8), constrained_layout=True)
     th = np.linspace(0, tau[-1], 1501)
-    cols = plt.get_cmap("tab10").colors
+    cols = plt.get_cmap("tab10").colors if n <= 10 else [plt.get_cmap("viridis")(i / (n - 1)) for i in range(n)]
     for i, s in enumerate(tails):
         t = s["t"][1:]
         ax[0].plot(t, s["D"][1:] / eps, color=cols[i], lw=0.6, alpha=0.7)
