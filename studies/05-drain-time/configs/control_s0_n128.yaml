@@ -65,7 +65,7 @@ time:
   limit_every: 1
   sample_every: 35          # about 50 samples per tau_A
   print_every: 2000
-  snapshot_every: 15.0
+  snapshot_every: 5.0          # start states for the forcing-off tails: 10 in the 50 tau_A window
   restart_every: 2.0
 
 diagnostics:
