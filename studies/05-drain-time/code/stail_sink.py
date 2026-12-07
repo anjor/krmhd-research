@@ -95,7 +95,7 @@ def estimate(tails: list[dict], eps: float) -> dict:
     lnSperp = np.log(S) - cum                     # ln S_perp(a), with S(0) = 1 from the forced balance (step 9)
     ln_tot = np.log(S[-1])
     return dict(ages=ages, S=S, C=C, S_perp=np.exp(lnSperp), S0=float(S[0]), C0=float(C[0]),
-                gamma_perp=float(-lnSperp[-1] / A), gamma_tot=float(-ln_tot / A), gamma_nu=float(cum[-1] / A),
+                gamma_perp=float(-lnSperp[-1] / A), gamma_tot=float(-ln_tot / A), gamma_nu=float(-cum[-1] / A),
                 S3=float(S[-1]))
 
 

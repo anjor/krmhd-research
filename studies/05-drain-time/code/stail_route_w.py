@@ -9,8 +9,10 @@ Route W. At each sample the run stores the free energy per Hermite moment, W(m) 
   - -ln S_perp(3) = -ln S(3) + int_0^3 dC/S (step 9), S(3) interpolated in ln S between the midpoints 2.95 and 3.05.
 eps is normalised as in a control variate, eps_eff = sum_i W_i(0)/(n T), with T = <W>/eps_cfg of the forced parent over
 its final 50 tau_A and eps_cfg the configured injection rate (forcing.density.eps), not the measured one.
-The scalar side is the same route on the scalar's tails (W of g_0 only, no collisions), with T_ps = <W_0>/eps_cfg of
-the scalar's parent. r_dir = <gamma_sc>/<gamma_perp>. Errors: jackknife over single tails, each side, in quadrature.
+The scalar side is the same route on the scalar's tails (W of g_0 only, no collisions), with C1's accepted T_ps (the
+scalar tail_sink.json's T_ps: <W_0>/<inj> past the spin-up). <W_0>/eps_cfg over the scalar parent's final 50 tau_A is
+printed beside it: the 64^3 scalar parent injected 11% above eps_cfg over that window, so that reading is biased there.
+r_dir = <gamma_sc>/<gamma_perp>. Errors: jackknife over single tails, each side, in quadrature.
 Usage (from the repository root):
     uv run python studies/05-drain-time/code/stail_route_w.py <streaming parent dir> <streaming tail config> \\
         <scalar parent dir> <scalar tail_sink.json> <data root> <tail run dir> [<tail run dir> ...]
@@ -95,10 +97,14 @@ def main() -> int:
     rates[:2] = 0.0
     T = parent_T(par, m_only0=False)
     g, e, n = side(runs, T, rates)
-    names = json.loads(sc_json.read_text())["tails"]
+    sc = json.loads(sc_json.read_text())
     found = {p.name: p for p in root.rglob("P1_*") if p.is_dir()}
-    T_sc = parent_T(sc_par, m_only0=True)
-    gs, es, ns = side([found[x] for x in names], T_sc, None)
+    sc_runs = [found[x] for x in sc["tails"]]
+    T_sc = float(sc["T_ps"])
+    gs, es, ns = side(sc_runs, T_sc, None)
+    T_w = parent_T(sc_par, m_only0=True)
+    gw = side(sc_runs, T_w, None)[0]
+    print(f"scalar, with <W_0>/eps_cfg over its parent's final 50 tau_A instead: T_ps = {T_w:.3f}, <gamma_sc> = {gw:.4f}")
     r = gs / g
     r_err = r * float(np.hypot(e / g, es / gs))
     print(f"streaming ({n} tails): T = {T:.3f}, <gamma_perp> = {g:.4f} +- {e:.4f}")
