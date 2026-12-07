@@ -1,0 +1,4 @@
+# Run outputs of the review checks (npz, snapshots, restarts); the scripts, configs, run records and logs are kept.
+tmp*/
+mut_*/
+*.npz

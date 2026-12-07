@@ -1,0 +1,276 @@
+{
+  "run_id": "P1_var-v4_20261207_104839",
+  "label": "var-v4",
+  "config_path": "/Users/anjor/repos/anjor/krmhd-research/studies/05-drain-time/reviews/2026-12-07-code-reviewer-driver-overhead-r1/variants/v4.yaml",
+  "config": {
+    "label": "var-v4",
+    "box": {
+      "L": 1.0,
+      "N": 32
+    },
+    "velocity": {
+      "M": 2,
+      "Lambda": "sqrt5",
+      "beta_i": 1e-08,
+      "closure": "zero"
+    },
+    "stepper": {
+      "scheme": "lawson_rk4",
+      "eta": 300.0,
+      "hyper_r": 2,
+      "nu": 30.0,
+      "hyper_n": 6,
+      "eta_z": 0.0,
+      "hyper_rz": 1,
+      "closure": "zero"
+    },
+    "forcing": {
+      "alfven": {
+        "eps": 0.3,
+        "generator": "isotropic",
+        "n_min": 1,
+        "n_max": 2,
+        "max_nz": 1,
+        "include_nz0": false,
+        "seed": 777
+      },
+      "density": {
+        "eps": 0.0,
+        "generator": "perp_lowkz",
+        "n_min": 1,
+        "n_max": 2,
+        "max_nz": 1,
+        "include_nz0": false,
+        "seed": 20261016
+      }
+    },
+    "init": {
+      "type": "file",
+      "path": "/Users/anjor/repos/anjor/krmhd-research/studies/05-drain-time/reviews/2026-12-07-code-reviewer-driver-overhead-r1/tmp/driver_equiv_3_7680lf/ref_bound/P1_equiv-bound_20261207_104610/restart.npz",
+      "keep_g": true,
+      "keep_time": false,
+      "keep_keys": false
+    },
+    "time": {
+      "t_end": 0.3,
+      "dt_max": 0.05,
+      "dt_rule": "bound",
+      "safety": 0.8,
+      "safety_alfven": 0.4,
+      "recompute_every": 4,
+      "limit_every": 1,
+      "sample_every": 3,
+      "print_every": 10,
+      "snapshot_every": 0.1,
+      "restart_every": 0.1
+    },
+    "diagnostics": {
+      "n_outer": 2
+    },
+    "analysis": {
+      "fieldlines": {
+        "n_lines": 4096,
+        "z_len": 4.0,
+        "dz": 0.0078125,
+        "kperp_bands": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "slices_u": [
+          0.0,
+          1.0,
+          -1.0,
+          2.0,
+          -2.0,
+          3.0
+        ],
+        "n_forcing_draws": 4
+      }
+    },
+    "gates": {
+      "steady_window": 100.0,
+      "steady_tol": 0.1,
+      "balance_tol": 0.05,
+      "conservation_tol": 0.01,
+      "resolution_tol": 0.001,
+      "m_tol": 0.01
+    }
+  },
+  "started_local": "2026-12-07T10:48:39",
+  "finished_local": "2026-12-07T10:48:44",
+  "wall_time_s": 5.1,
+  "krmhd_version": "0.8.1",
+  "jax_version": "0.9.1",
+  "numpy_version": "2.4.3",
+  "scipy_version": "1.17.1",
+  "python_version": "3.13.12",
+  "precision": "float64 (jax_enable_x64), complex128 spectral arrays",
+  "jax_backend": "cpu",
+  "hardware": "Darwin arm64, Apple M1 Pro",
+  "gates": {
+    "energy_conservation": {
+      "applies": true,
+      "criterion": "ideal-part (time-stepping) error of the energy below 0.01 of the injected energy over the window, Alfvenic and free energy; forcing and dissipation accounted exactly per step",
+      "tol": 0.01,
+      "alfvenic": {
+        "applies": true,
+        "quantity": "E_A",
+        "criterion": "|time-stepping error of the ideal part|/injected < 0.01",
+        "tol": 0.01,
+        "rel_error": 5.7574681957606726e-05,
+        "pass": true
+      },
+      "free_energy": {
+        "applies": false,
+        "quantity": "W",
+        "note": "not applicable: no injection (forcing off)",
+        "abs_error": -5.107063293990249e-10
+      },
+      "accounting_identity_residual_A": 6.439243926916072e-16,
+      "accounting_identity_residual_W": 5.377642775528102e+283,
+      "pass": true
+    },
+    "energy_balance": {
+      "applies": false,
+      "criterion": "|<inj> - <diss>|/<inj> < 0.05 over the final 100.0 tau_A, Alfvenic and free energy",
+      "alfvenic": {
+        "applies": true,
+        "quantity": "E_A",
+        "criterion": "|<inj> - <diss>|/<inj> < 0.05",
+        "tol": 0.05,
+        "inj_rate": 0.3591981699850721,
+        "diss_rate": 0.04084065575383584,
+        "rel_diff": 0.8863004904631525,
+        "storage_over_injection": 0.8863580651451108,
+        "pass": false
+      },
+      "free_energy": {
+        "applies": false,
+        "quantity": "W",
+        "note": "not applicable: no injection (forcing off)",
+        "pass": true
+      },
+      "pass": false,
+      "note": "not applicable: run covers 0.30 < 100.0 tau_A (values over the whole run)"
+    },
+    "steady_state": {
+      "applies": false,
+      "criterion": "std/mean < 0.1 over the final 100.0 tau_A",
+      "tol": 0.1,
+      "note": "not applicable: run covers 0.30 tau_A < 100.0 tau_A"
+    },
+    "spectral_sanity": {
+      "applies": false,
+      "criterion": "Alfvenic E(k_perp) slope (middle 60% of shells 1..nmax) in (-5, -1); energy fraction in shells n >= nmax < 0.001 (Alfvenic and free energy); free energy in m > 3M/4 < 0.01; >= half of D_nu at m >= M/2",
+      "slope_EA": -10.466064986275546,
+      "slope_W": -11.948509126820055,
+      "outer_frac_A": 8.836950744922855e-09,
+      "outer_frac_g": 5.1993496226788e-10,
+      "W_frac_m_gt_3M4": 2.899004140546281e-18,
+      "Dnu_frac_m_ge_M2": 1.0,
+      "pass": false,
+      "note": "not applicable: run shorter than the steady-state window (values recorded)"
+    }
+  },
+  "outcome": "pass",
+  "notes": "forced KRMHD, 32^3, M = 2, Lambda = 2.2361, beta_i = 1e-08, lawson_rk4, eta = 300 (r = 2), nu = 30 (n = 6); eps_A = 0.3, eps_g = 0 (perp_lowkz); t = 0.00..0.30 tau_A, 39 steps, 0.065 s/step; window chi_u = 0.71, chi_out = 0.64; time-stepping error / injection: A 5.8e-05, W -5.1e+290; inj vs diss: A 0.886, W nan",
+  "files": {
+    "npz": "P1_var-v4_20261207_104839.npz",
+    "json": "P1_var-v4_20261207_104839.json"
+  },
+  "extra": {
+    "n_steps": 39,
+    "wall_s": 4.775376081466675,
+    "s_per_step": 0.06527027105673766,
+    "t_start": 0.0,
+    "t_end": 0.3,
+    "steps_per_tauA": 130.0,
+    "dt_mean": 0.007692307692307692,
+    "dt_min": 0.006727002171573177,
+    "dt_max": 0.00987636368363061,
+    "umax_dt": 1.129775730952839,
+    "M_dt": 2,
+    "forcing": {
+      "eps_A": 0.3,
+      "eps_g": 0.0,
+      "c_A": 1.6545213686265837e-06,
+      "c_g": 2.0592898298056503e-08,
+      "alfven_generator": "isotropic",
+      "alfven_band": [
+        1,
+        2
+      ],
+      "alfven_max_nz": null,
+      "alfven_include_nz0": null,
+      "density_generator": "perp_lowkz",
+      "density_moment": 0,
+      "density_band": [
+        1,
+        2
+      ],
+      "density_max_nz": 1,
+      "density_include_nz0": false,
+      "alfven_entries": 22,
+      "alfven_nz_values": [
+        0,
+        1,
+        2
+      ],
+      "alfven_nperp_range": [
+        0.0,
+        2.0
+      ],
+      "alfven_entries_kperp0": 4,
+      "density_entries": 16,
+      "density_nz_values": [
+        1
+      ],
+      "density_nperp_range": [
+        1.0,
+        2.0
+      ],
+      "density_entries_kperp0": 0
+    },
+    "window": [
+      0.0,
+      0.3
+    ],
+    "window_length": 0.30000000000000004,
+    "eps_A_measured": 0.3591981699850721,
+    "eps_g_measured": 0.0,
+    "diss_A": 0.04084065575383584,
+    "diss_W": 0.017291118558856754,
+    "per_m_budget_max_resid_fa_over_eps": null,
+    "per_m_budget_max_resid_kz_over_eps": null,
+    "chi_u_window_mean": 0.7069237940137482,
+    "chi_out_window_mean": 0.6388021826136033,
+    "chi_out_fa_window_mean": 0.6165860986504197,
+    "u_rms_window_mean": 0.3898332874496033,
+    "b_rms_window_mean": 0.4513790421132194,
+    "E_A_window_mean": 0.18295234368980012,
+    "dt_limits_last": {
+      "V_slice": 1.5924407534395695,
+      "rho_bound": 141.50055706969434,
+      "dt_slice": 0.019988805580129863,
+      "v_perp_max": 1.8291169798713633,
+      "dt_alfven": 0.017084746543765465,
+      "t": 0.2859245168472304,
+      "dt": 0.0068338986175061865
+    },
+    "n_snapshots": 3
+  }
+}

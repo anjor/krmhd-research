@@ -1,0 +1,5 @@
+PASS case bound: 80 arrays of 26 steps agree with the driver at 1f7de0e to 1e-09 (largest relative difference 1.8e-16)
+PASS case exact: 80 arrays of 26 steps agree with the driver at 1f7de0e to 1e-09 (largest relative difference 1.8e-16)
+PASS case tail: 80 arrays of 39 steps agree with the driver at 1f7de0e to 1e-09 (largest relative difference 1.5e-11)
+(scratch folder /Users/anjor/repos/anjor/krmhd-research/studies/05-drain-time/reviews/2026-12-07-code-reviewer-driver-overhead-r1/tmp/driver_equiv_3_7680lf)
+exit 0

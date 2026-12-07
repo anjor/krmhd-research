@@ -1,0 +1,41 @@
+FAIL case bound: 60 array(s) differ from the driver at 1f7de0e
+    dt_steps: max |difference| / max |value| = 1.62e-02
+    lim_V_slice: max |difference| / max |value| = 8.76e-03
+    lim_dt_alfven: max |difference| / max |value| = 1.23e-03
+    lim_dt_slice: max |difference| / max |value| = 5.64e-03
+    lim_t: max |difference| / max |value| = 7.09e-04
+    res_fa: max |difference| / max |value| = 1.05e-02
+    res_kz: max |difference| / max |value| = 1.04e-02
+    restart__g: max |difference| / max |value| = 3.63e-03
+    restart__zm: max |difference| / max |value| = 3.06e-03
+    restart__zp: max |difference| / max |value| = 2.80e-03
+    ts__C_slice: max |difference| / max |value| = 2.37e-03
+    ts__D_A: max |difference| / max |value| = 2.23e-03
+FAIL case exact: 61 array(s) differ from the driver at 1f7de0e
+    dt_steps: max |difference| / max |value| = 1.62e-02
+    lim_V_slice: max |difference| / max |value| = 8.76e-03
+    lim_dt_alfven: max |difference| / max |value| = 1.23e-03
+    lim_dt_slice: max |difference| / max |value| = 5.64e-03
+    lim_dt_slice_exact: max |difference| / max |value| = 3.84e-04
+    lim_t: max |difference| / max |value| = 7.09e-04
+    res_fa: max |difference| / max |value| = 1.05e-02
+    res_kz: max |difference| / max |value| = 1.04e-02
+    restart__g: max |difference| / max |value| = 3.63e-03
+    restart__zm: max |difference| / max |value| = 3.06e-03
+    restart__zp: max |difference| / max |value| = 2.80e-03
+    ts__C_slice: max |difference| / max |value| = 2.37e-03
+FAIL case tail: 56 array(s) differ from the driver at 1f7de0e
+    dt_steps: max |difference| / max |value| = 1.32e-01
+    lim_V_slice: max |difference| / max |value| = 3.80e-03
+    lim_dt_alfven: max |difference| / max |value| = 7.00e-03
+    lim_dt_slice: max |difference| / max |value| = 5.94e-03
+    lim_t: max |difference| / max |value| = 4.16e-03
+    res_fa: max |difference| / max |value| = 1.07e-02
+    res_kz: max |difference| / max |value| = 9.86e-03
+    restart__g: max |difference| / max |value| = 5.39e-04
+    restart__zm: max |difference| / max |value| = 9.01e-03
+    restart__zp: max |difference| / max |value| = 6.46e-03
+    ts__C_slice: max |difference| / max |value| = 1.33e-04
+    ts__D_A: max |difference| / max |value| = 1.16e-03
+(scratch folder /Users/anjor/repos/anjor/krmhd-research/studies/05-drain-time/reviews/2026-12-07-code-reviewer-driver-overhead-r1/tmp_pad1/driver_equiv_rg700o3q)
+exit 1
