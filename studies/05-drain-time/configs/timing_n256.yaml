@@ -1,0 +1,63 @@
+# 05-drain-time: timing of P1's driver over a short stretch of a real run (code/make_timing_configs.py). Not a production run.
+label: timing-n256
+box:
+  L: 1.0
+  N: 256
+velocity:
+  M: 2
+  Lambda: sqrt5
+  beta_i: 1.0e-08
+  closure: zero
+stepper:
+  scheme: lawson_rk4
+  eta: 300.0
+  hyper_r: 2
+  nu: 30.0
+  hyper_n: 6
+  eta_z: 0.0
+  hyper_rz: 1
+  closure: zero
+forcing:
+  alfven:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261015
+  density:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261016
+init:
+  type: file
+  path: /results/05-drain-time/control-s0-n256/P1_control-s0-n256_20261206_005701/restart.npz
+  keep_g: true
+  keep_time: false
+  keep_keys: true
+time:
+  t_end: 0.5
+  dt_max: 0.005
+  dt_rule: bound
+  safety: 0.8
+  safety_alfven: 0.4
+  recompute_every: 200
+  limit_every: 1
+  sample_every: 80
+  print_every: 100
+  snapshot_every: 10.0
+  restart_every: 10.0
+diagnostics:
+  n_outer: 2
+gates:
+  steady_window: 0.5
+  steady_tol: 0.15
+  balance_tol: 0.05
+  conservation_tol: 0.01
+  resolution_tol: 0.001
+  m_tol: 0.02
