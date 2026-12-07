@@ -10,9 +10,14 @@ that the time-step limits set the step (about 26 steps), full limits every 4 ste
 every 3 steps: once with dt_rule bound
 (the controls and tails at 128^3 and 256^3) and once with dt_rule exact (the 64^3 runs).  A third case is a
 forcing-off tail: the bound case's end state (its restart.npz) continued with g kept, the density forcing off and the
-Alfvenic forcing reseeded, as the study's tails run.  A change that moves work
-between the host and the device may change round-off, so RTOL is 1e-9 rather than 0; any change of a term, a
-coefficient or a time step shows at order one.  Exits with status 1 on failure.
+Alfvenic forcing reseeded, as the study's tails run.  Four more cases cover the driver's other paths, each from
+that tail's config: no cheap limits (limit_every = recompute_every), cheap limits every other step (limit_every 2,
+recompute_every 5), the Alfvenic forcing off with the density forcing on, and the isotropic Alfvenic generator
+(the old forcing path).  A change that moves work between the host and the device may change round-off, so the
+tolerance is RTOL = 1e-9 rather than 0, relative to each array's largest value, or, for an array in units of energy
+or energy per tau_A, to the run's largest E_A + W when that is larger: an energy array that is itself round-off
+(the Alfvenic injection with that forcing off, the time-stepping error of W) is judged on the run's energy, not on
+its own size.  Exits with status 1 on failure.
 
 Usage (from the repository root):
     uv run python paper/phase-velocity-slices/scripts/test_driver_equivalence.py [--ref <commit>] [--git <repo>]
@@ -37,14 +42,44 @@ RTOL = 1e-9
 # and its hypercollisional loss are round-off, and a change of round-off elsewhere moves them by ~1e-9 of themselves
 PER_M = ("ts__kz2", "ts__kfa2", "ts__Dnu", "ts__acc_loss_nu")
 LIVE = 1e-12
+# arrays in units of energy or energy per tau_A (tau_A = 1): judged against the run's largest E_A + W as well
+ENERGY = re.compile(r"^(ts__(acc_(inj|loss|err)|E|W|pW|D|Pi_|F2)|res_)")
+# the cases: (name, dt_rule, from the bound case's end state, {pattern: replacement} within (section, ...))
+CASES = [
+    ("bound", "bound", False, []),
+    ("exact", "exact", False, []),
+    ("tail", "bound", True, []),
+    ("tail-no-cheap", "bound", True, [("time", r"  limit_every: \d+", "  limit_every: 4")]),
+    ("tail-cheap-every-2", "bound", True, [("time", r"  limit_every: \d+", "  limit_every: 2"),
+                                           ("time", r"  recompute_every: \d+", "  recompute_every: 5")]),
+    ("tail-alfven-off", "bound", True, [("alfven", r"\n    eps: [0-9.]+", "\n    eps: 0.0"),
+                                        ("density", r"\n    eps: [0-9.]+", "\n    eps: 0.3")]),
+    ("tail-isotropic", "bound", True, [("alfven", r"\n    generator: \w+", "\n    generator: isotropic")]),
+]
 SCRIPTS = "paper/phase-velocity-slices/scripts"
 
 
-def make_config(path: Path, rule: str, tail_from: Path | None = None) -> None:
+def section(s: str, name: str) -> tuple[int, int]:
+    """Start and end of a top-level section of the config text (time), or of a forcing block (alfven, density):
+    from its key's line to the first later line indented no deeper than the key."""
+    head, depth = ("\ntime:", 0) if name == "time" else (f"\n  {name}:", 2)
+    i = s.index(head)
+    j = s.find("\n", i + 1)
+    while j != -1 and j + 1 < len(s):
+        line = s[j + 1:s.find("\n", j + 1) if s.find("\n", j + 1) != -1 else len(s)]
+        if line.strip() and len(line) - len(line.lstrip(" ")) <= depth:
+            return i, j
+        j = s.find("\n", j + 1)
+    return i, len(s)
+
+
+def make_config(path: Path, rule: str, tail_from: Path | None = None, label: str | None = None,
+                changes: list[tuple[str, str, str]] = ()) -> None:
     """forced_s0dt.yaml at 32^3 from rest to t = 0.3, dt_max 0.05, with the given dt_rule; with tail_from, a
-    forcing-off tail from that restart file instead."""
+    forcing-off tail from that restart file instead; then each change (section, pattern, replacement)."""
     s = (HERE.parent / "configs" / "forced_s0dt.yaml").read_text()
-    s = re.sub(r"\nlabel: [^\n]*\n", f"\nlabel: equiv-{rule}{'-tail' if tail_from else ''}\n", s, count=1)
+    label = label or f"{rule}{'-tail' if tail_from else ''}"
+    s = re.sub(r"\nlabel: [^\n]*\n", f"\nlabel: equiv-{label}\n", s, count=1)
     s = s.replace("\n  N: 64\n", "\n  N: 32\n", 1)
     i, j = s.index("\ninit:"), s.index("\ntime:")
     init = (f"\ninit:\n  type: file\n  path: {tail_from}\n  keep_g: true\n  keep_time: false\n  keep_keys: false\n"
@@ -63,6 +98,11 @@ def make_config(path: Path, rule: str, tail_from: Path | None = None) -> None:
                      (r"  restart_every: [0-9.]+", "  restart_every: 0.1")]:
         s, k = re.subn(pat, rep, s, count=1)
         assert k == 1, pat
+    for sec, pat, rep in changes:
+        i, j = section(s, sec)
+        part, k = re.subn(pat, rep, s[i:j], count=1)
+        assert k == 1, (sec, pat)
+        s = s[:i] + part + s[j:]
     path.write_text(s)
 
 
@@ -87,6 +127,7 @@ def compare(a: dict[str, np.ndarray], b: dict[str, np.ndarray]) -> tuple[list[tu
     worst = 0.0
     pw = np.abs(a["ts__pWm"]).max(axis=0)
     live = pw > LIVE * pw.max()
+    e0 = float(np.max(np.abs(a["ts__E"]) + np.abs(a["ts__pWm"]).sum(axis=1)))
     for k in sorted(set(a) & set(b)):
         x, y = a[k], b[k]
         if x.dtype.kind not in "fc":
@@ -102,7 +143,7 @@ def compare(a: dict[str, np.ndarray], b: dict[str, np.ndarray]) -> tuple[list[tu
             continue
         if not fx.any():
             continue
-        scale = max(float(np.abs(x[fx]).max()), 1e-300)
+        scale = max(float(np.abs(x[fx]).max()), e0 if ENERGY.match(k) else 0.0, 1e-300)
         d = float(np.abs(x[fx] - y[fx]).max()) / scale
         worst = max(worst, d) if d == d else float("nan")
         if not d <= RTOL:
@@ -122,12 +163,10 @@ def main() -> int:
                           capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", str(ref_root)], input=arch, check=True)
     failed = 0
-    for rule in ("bound", "exact", "tail"):
+    for rule, dt_rule, tail, changes in CASES:
         cfg = tmp / f"equiv_{rule}.yaml"
-        if rule == "tail":
-            make_config(cfg, "bound", tail_from=next((tmp / "ref_bound").glob("*/restart.npz")))
-        else:
-            make_config(cfg, rule)
+        start = next((tmp / "ref_bound").glob("*/restart.npz")) if tail else None
+        make_config(cfg, dt_rule, tail_from=start, label=rule, changes=changes)
         a = run(ref_root / SCRIPTS / "run_forced_turbulence.py", cfg, tmp / f"ref_{rule}")
         b = run(HERE / "run_forced_turbulence.py", cfg, tmp / f"new_{rule}")
         bad, worst = compare(a, b)
