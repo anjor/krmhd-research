@@ -12,6 +12,8 @@
 - Result 1: at β_i = 0.3 the flux lies 0–2% below the model at 64³ to 128³ and 2–4% below it at 256³, with no deficit that grows with m at any resolution. "No return flux" stands; the paper now reports the offset run by run.
 - Result 2: the tail beyond 4k₁ is small at the resolutions tested but grows with the resolution, so the frozen-wavenumber test holds for the bulk of the spectrum, not for the tail.
 - Result 6: the error ±0.04 is the scatter of the block fits only. The three points scatter about the power law by about twice that (χ² = 4.5 for one degree of freedom), and fitting the β_i = 0.3 run over 2 ≤ m ≤ 32 instead of its own window raises the exponent by 0.15. The comparison with the uniform-sink model's 1.31 is therefore not decisive; the age-dependent sink accounts for most of the difference.
+- Result 6, abstract: "β_i^{1.1} to β_i^{1.24}, depending on the fit range" in place of β_i^{1.09} (1.24 from analysis/h1_beta_exponent_range.py).
+- Result 10 (after referee round 2): the paper quotes the errors with neighbouring tails grouped, because they are correlated: 0.96 ± 0.05 (64³, blocks of four), 1.06 ± 0.10 (128³) and 1.05 ± 0.09 (256³), 95% bounds 18%, 33% and 29%. Ages up to 3 τ_A hold 81%, 76% and 68% of the scalar's residence.
 
 **Amended 2026-12-05.** [A5] adds the s = 0 control to result 7: its residence time and the age-dependent sink's prediction of it. Signed off at the check-in of 5 December 2026 ("1. a", study 05-drain-time).
 
