@@ -28,5 +28,5 @@
 - Two judgment calls from the report `check-ins/2026-12-07-2.md`, not yet answered: route A′'s jackknife over blocks of one tail (journal, 7 December, 10:48), and T_ps over the controls' final 50 τ_A (journal, 7 December, logged late). Best reading: both stand; C2 gives the bounds for wider blocks too, and 75 τ_A moves T_ps by less than 0.5σ. Blocks: nothing.
 
 ## Runs in flight
-
-None.
+- 05_timing-n512-v092_20261207_200119: 512³ M = 2 smoke on v0.9.2 (gandalf-krmhd-v092-b200x1), about 10 min. Fetch: `modal volume ls gandalf-results 05-drain-time/timing/n512-v092`, then compare with `uv run python paper/phase-velocity-slices/scripts/modal_analysis.py --app gandalf-krmhd-b200-cu13 --subdir 05-drain-time/timing/compare-v092 -- studies/05-drain-time/code/compare_restarts_modal.py /results/05-drain-time/timing/n512-v092/<run folder>/restart.npz /results/05-drain-time/timing/n512-new/P1_timing-n512_20261207_105616/restart.npz`.
+- 05_bench-n512-m64-v092 (row in runs.md): GANDALF's multidevice benchmark, 512³ M = 64 on 2 and 4 B200s (gandalf-krmhd-v092-b200x4), about 10 min. Fetch: `modal volume get gandalf-results 05-drain-time/bench/n512-m64-v092 studies/05-drain-time/data/bench-n512-m64-v092`.
