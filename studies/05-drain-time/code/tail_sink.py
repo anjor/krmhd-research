@@ -4,7 +4,9 @@ After the scalar's forcing is switched off, the free energy W0(tau) holds the in
 In the ensemble over start states drawn from the forced steady state, (a) the loss rate of g_0 is <D(tau)> = eps S(tau)
 and (b) <W0(0)> = eps T_ps, with S(theta) the survival of free energy of age theta (tau_A), gamma = -dlnS/dtheta
 (1/tau_A) and T_ps = int S the scalar's residence time. The test statistic is the mean sink rate over ages 0..A,
-<gamma> = -ln S(A)/A, A = 3 tau_A (acceptance.yaml, age_sink_match).
+<gamma> = -ln S(A)/A, A = 3 tau_A (acceptance.yaml, age_sink_match). The ratio r = <gamma_scalar>/<gamma_streaming>
+is reported with its 95% interval, t quantile with (blocks - 1) degrees of freedom: "differ" when the interval
+excludes 1, otherwise the bound it sets on |r - 1| (pass rule of the check-in of 6 December, decision 1(a)).
   Route A:  S(A) = <D(A)>/eps, the tail mean of the loss rate over the injection rate of the forced run
             (referee, reviews/2026-12-05-referee-age-test-r1.md).
   Route A': S(A) = T_ps sum_i D_i(A) / sum_i W0_i(0), the ratio of the tail means, with T_ps measured on the forced
@@ -29,6 +31,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.optimize import least_squares
+from scipy.stats import t as student_t
 
 ROOT = Path(__file__).resolve().parents[3]
 STUDY = ROOT / "studies/05-drain-time"
@@ -89,9 +92,13 @@ def jk_se(jk: np.ndarray) -> float:
     return float(np.sqrt((n - 1) / n * np.sum((jk - jk.mean()) ** 2)))
 
 
-def verdict(r: float, er: float, delta: float = 0.10) -> str:
-    lo, hi = r - 2 * er, r + 2 * er
-    return "match" if (lo >= 1 - delta and hi <= 1 + delta) else "differ" if (lo > 1 or hi < 1) else "inconclusive"
+def verdict(r: float, er: float, dof: int) -> dict:
+    """The 95% interval of r (t quantile, dof degrees of freedom) and its reading under age_sink_match."""
+    q = float(student_t.ppf(0.975, dof))
+    lo, hi = r - q * er, r + q * er
+    differ = lo > 1 or hi < 1
+    return dict(t=q, dof=dof, interval=[lo, hi], outcome="differ" if differ else "bound",
+                bound=None if differ else max(1 - lo, hi - 1))
 
 
 def main() -> int:
@@ -140,9 +147,11 @@ def main() -> int:
     for name, (g, e) in est.items():
         r = g / gs
         er = r * np.hypot(e / g, gs_err / gs)
-        res["routes"][name] = dict(mean_gamma=g, err=e, r=r, r_err=er, verdict=verdict(r, er))
+        v = verdict(r, er, len(blocks) - 1)
+        res["routes"][name] = dict(mean_gamma=g, err=e, r=r, r_err=er, verdict=v)
+        reading = "differ" if v["outcome"] == "differ" else f"|r - 1| <= {v['bound']:.3f}"
         print(f"route {name:2s}: <gamma_scalar> = {g:.4f} +- {e:.4f};  r = {r:.3f} +- {er:.3f} "
-              f"(2-sigma {r - 2 * er:.3f}-{r + 2 * er:.3f}): {verdict(r, er)}")
+              f"(95%, t = {v['t']:.2f}: {v['interval'][0]:.3f}-{v['interval'][1]:.3f}): {reading}")
     out.mkdir(parents=True, exist_ok=True)
     (out / "tail_sink.json").write_text(json.dumps(res, indent=1))
 
