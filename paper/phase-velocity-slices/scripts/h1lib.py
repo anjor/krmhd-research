@@ -34,7 +34,8 @@ from krmhd.physics import KRMHDState, poisson_bracket_3d  # noqa: E402
 
 SQRT2 = math.sqrt(2.0)
 
-__all__ = ["WhiteForcing", "make_accounting", "make_sampler", "dt_limits", "exact_slice_radius", "state_from",
+__all__ = ["WhiteForcing", "make_accounting", "make_sampler", "dt_limits", "limits_from_maxima", "exact_slice_radius",
+           "state_from",
            "gate_steady_state", "gate_energy_balance", "gate_budget_closure", "gate_spectral_sanity",
            "spectral_slope", "window_slice", "time_average"]
 
@@ -177,6 +178,53 @@ class WhiteForcing:
                 state = state_from(state, g=state.g.at[..., self.moment].add(F))
                 self.F_g_last = F
         return state
+
+    def jittable(self) -> bool:
+        """Whether every forcing that is on uses the perp_lowkz generator, which make_increments reproduces."""
+        return all(gen == "perp_lowkz" for gen, eps in ((self.gen_A, self.eps_A), (self.gen_g, self.eps_g)) if eps > 0)
+
+    def make_increments(self) -> Any:
+        """A traceable (key_A, key_g, aA, ag, dt) -> (F_A, F_g, key_A, key_g): one step's increments of Phi (added to
+        z+ and z-) and of g_mf, with the amplitudes of amplitudes(dt), for use inside a jitted step.  It makes the same
+        draws and the same arithmetic as apply(): krmhd.forcing.gaussian_white_noise_fourier_perp_lowkz, whose
+        argument checks and band set-up run here once, and whose jitted core (_gaussian_white_noise_fourier_perp_lowkz_
+        jit, GANDALF's own) is called on draws from the same split of the key.  A forcing with eps = 0 draws nothing
+        and leaves its key as it is, as apply() does.  Only for perp_lowkz generators (jittable())."""
+        if not self.jittable():
+            raise ValueError("make_increments reproduces only the perp_lowkz generator")
+        from krmhd.forcing import _gaussian_white_noise_fourier_perp_lowkz_jit as core, _mode_to_wavenumber
+        g = self.box.grid
+        shape = (g.Nz, g.Ny, g.Nx // 2 + 1)
+        k1 = 2.0 * jnp.pi / g.Lz
+        nz_int = jnp.round(jnp.abs(g.kz) / k1).astype(jnp.int32)
+
+        def band(n: tuple[int, int], max_nz: int, include_nz0: bool) -> tuple[float, float, Any]:
+            if n[0] <= 0 or n[1] < n[0] or max_nz < 0:
+                raise ValueError(f"invalid forcing band {n}, max_nz {max_nz}")
+            allowed = nz_int <= max_nz
+            if not include_nz0:
+                allowed = allowed & (nz_int != 0)
+            return float(_mode_to_wavenumber(n[0], g.Lx)), float(_mode_to_wavenumber(n[1], g.Lx)), allowed
+
+        bA = band(self.nA, self.max_nz_A, self.include_nz0_A) if self.eps_A > 0 else None
+        bg = band(self.ng, self.max_nz, self.include_nz0) if self.eps_g > 0 else None
+
+        def draw(key: Any, amp: Any, dt: Any, b: tuple[float, float, Any]) -> tuple[Any, Any]:
+            key, ka, kb = jax.random.split(key, 3)
+            re = jax.random.normal(ka, shape=shape)
+            im = jax.random.normal(kb, shape=shape)
+            F = core(g.kx, g.ky, g.kz, amp, b[0], b[1], b[2], dt, re, im, g.Nx)
+            return jnp.asarray(F, dtype=jnp.complex128), key
+
+        def increments(key_A: Any, key_g: Any, aA: Any, ag: Any, dt: Any) -> tuple[Any, Any, Any, Any]:
+            FA, Fg = None, None
+            if bA is not None:
+                FA, key_A = draw(key_A, aA, dt, bA)
+            if bg is not None:
+                Fg, key_g = draw(key_g, ag, dt, bg)
+            return FA, Fg, key_A, key_g
+
+        return increments
 
     def keys(self) -> dict[str, np.ndarray]:
         """The PRNG keys (for a restart file)."""
@@ -387,6 +435,11 @@ def dt_limits(box: P.Box, zp: Any, zm: Any, s: float, umax: float, v_A: float = 
     zpx, zpy = fx + sx, fy + sy
     zmx, zmy = fx - sx, fy - sy
     vp = max(float(np.sqrt(zpx ** 2 + zpy ** 2).max()), float(np.sqrt(zmx ** 2 + zmy ** 2).max()))
+    return limits_from_maxima(box, V, vp, v_A)
+
+
+def limits_from_maxima(box: P.Box, V: float, vp: float, v_A: float = 1.0) -> dict[str, float]:
+    """The limits of dt_limits from its two maxima, V_slice and v_perp_max (as make_fast_limits returns them)."""
     rho = box.kperp_max * V
     return dict(V_slice=V, rho_bound=rho, dt_slice=P.LAWSON_RK4_LIMIT / rho if rho > 0 else math.inf,
                 v_perp_max=vp, dt_alfven=(box.L / box.N) / max(v_A, vp))
@@ -400,8 +453,6 @@ def make_fast_limits(box: P.Box, s: float, umax: float, pad: int = 1) -> Any:
     N = box.N
     Np = pad * N
     h = N // 2
-    idx = jnp.ix_(jnp.r_[0:h, Np - h + 1:Np], jnp.r_[0:h, Np - h + 1:Np], jnp.arange(h))
-    src = jnp.ix_(jnp.r_[0:h, N - h + 1:N], jnp.r_[0:h, N - h + 1:N], jnp.arange(h))
     KX = jnp.asarray(box.KX)
     KY = jnp.asarray(box.KY)
     c = s * umax
@@ -409,8 +460,13 @@ def make_fast_limits(box: P.Box, s: float, umax: float, pad: int = 1) -> Any:
     def real(f: Any) -> Any:
         if pad == 1:
             return jnp.fft.irfftn(f, s=(N, N, N), axes=(0, 1, 2))
-        F = jnp.zeros((Np, Np, Np // 2 + 1), dtype=f.dtype).at[idx].set(f[src])
-        return jnp.fft.irfftn(F, s=(Np, Np, Np), axes=(0, 1, 2)) * pad ** 3
+        # zero-pad the spectrum to Np: indices 0..h-1 and N-h+1..N-1 of the two full axes go to 0..h-1 and
+        # Np-h+1..Np-1, and 0..h-1 of the half axis stays; the Nyquist entries are dropped.  Static slices and
+        # concatenations (a scatter with index arrays costs seconds a call on the GPU).
+        a = jnp.concatenate([f[:h], jnp.zeros((Np - 2 * h + 1,) + f.shape[1:], f.dtype), f[N - h + 1:]], axis=0)
+        a = jnp.concatenate([a[:, :h], jnp.zeros((Np, Np - 2 * h + 1, f.shape[2]), f.dtype), a[:, N - h + 1:]], axis=1)
+        a = jnp.concatenate([a[:, :, :h], jnp.zeros((Np, Np, Np // 2 + 1 - h), f.dtype)], axis=2)
+        return jnp.fft.irfftn(a, s=(Np, Np, Np), axes=(0, 1, 2)) * pad ** 3
 
     @jax.jit
     def limits(zp: Any, zm: Any) -> tuple[Any, Any]:

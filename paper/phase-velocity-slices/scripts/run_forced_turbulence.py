@@ -31,6 +31,7 @@ Usage (from the repository root):
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import math
 import os
@@ -212,6 +213,29 @@ def main() -> int:
     safety_A = float(tc.get("safety_alfven", safety))  # safety on the Alfvenic CFL limit (default: safety)
     fast_every = int(tc.get("limit_every", every))     # steps between cheap rescalings of both limits (H.make_fast_limits)
     fast = H.make_fast_limits(box, s, umax) if fast_every < every else None
+    full = H.make_fast_limits(box, s, umax, pad=2)     # the maxima of H.dt_limits (refined grid), on the device
+    inc = fo.make_increments() if fo.jittable() else None
+    after_step = None
+    if inc is not None:
+        @functools.partial(jax.jit, static_argnames=("with_limits",))
+        def after_step(zp_, zm_, g_, dt_, key_A, key_g, aA, ag, with_limits=False):
+            """What the loop does after gandalf_step, in one call with one transfer to the host: the accounting
+            (post), the forcing (the increments of fo.apply), the energies of the forced state (ea_wf) and, with
+            with_limits, the cheap limits of the forced state for the next step.  Returns the forced fields, the
+            density increment, the advanced keys, and the vector [E_A, loss_A, E_A forced, p_mf <g_mf^2> forced,
+            V_slice, v_perp_max, p_m <g_m^2> (M+1), loss_eta (M+1), loss_nu (M+1)] (V and v_perp are 0 without
+            with_limits)."""
+            EA1, pW1, lA, le, ln = post(zp_, zm_, g_, dt_)
+            FA, Fg, key_A, key_g = inc(key_A, key_g, aA, ag, dt_)
+            if FA is not None:
+                zp_, zm_ = zp_ + FA, zm_ + FA
+            if Fg is not None:
+                g_ = g_.at[..., mf].add(Fg)
+            EA2, wf2 = ea_wf(zp_, zm_, g_[..., mf])
+            V, vp = fast(zp_, zm_) if with_limits else (jnp.zeros(()), jnp.zeros(()))
+            vec = jnp.concatenate([jnp.stack([EA1, lA, EA2, wf2, V, vp]), pW1, le, ln])
+            return zp_, zm_, g_, Fg, key_A, key_g, vec
+    pending: tuple[float, float] | None = None         # cheap limits of the current state, from after_step
     ref: tuple[float, float, float, float] | None = None
     s_every = int(tc["sample_every"])
     p_every = int(tc.get("print_every", 200))
@@ -291,7 +315,7 @@ def main() -> int:
         record(sample(state.z_plus, state.z_minus, state.g, fo.F_g_last))
     while t < t_end - 1e-12:
         if n % every == 0:
-            lim = H.dt_limits(box, state.z_plus, state.z_minus, s, umax)
+            lim = H.limits_from_maxima(box, *(float(x) for x in full(state.z_plus, state.z_minus)))
             if dt_rule == "exact" and lim["rho_bound"] > 0:
                 rho = H.exact_slice_radius(box, state.z_plus, state.z_minus, s, umax, tol=1e-3)
                 lim.update(rho_exact=rho, dt_slice_exact=P.LAWSON_RK4_LIMIT / rho)
@@ -307,7 +331,7 @@ def main() -> int:
         elif fast is not None and ref is not None and n % fast_every == 0:
             # between full evaluations: scale both limits by the change of the (cheap) maxima since the last one
             dts_ref, vp_ref, V0, vp0 = ref
-            V1, vp1 = (float(x) for x in fast(state.z_plus, state.z_minus))
+            V1, vp1 = pending if pending is not None else (float(x) for x in fast(state.z_plus, state.z_minus))
             dt_A = (box.L / box.N) / max(sp.v_A, vp_ref * vp1 / max(vp0, 1e-300))
             dt = min(dt_max, safety * dts_ref * V0 / max(V1, 1e-300), safety_A * dt_A)
         dt_step = min(dt, t_end - t) if t_end - t < 1.5 * dt else dt
@@ -315,8 +339,25 @@ def main() -> int:
         state = gandalf_step(state, dt_step, eta=sp.eta, v_A=sp.v_A, nu=sp.nu, hyper_r=sp.hyper_r,
                              hyper_n=sp.hyper_n, scheme=sp.scheme, eta_z=sp.eta_z, hyper_rz=sp.hyper_rz,
                              closure=sp.closure)
-        EA1, pW1, lA, le, ln = (np.asarray(x) for x in post(state.z_plus, state.z_minus, state.g, dt_step))
-        wall_steps += time.time() - tw
+        if after_step is None:
+            EA1, pW1, lA, le, ln = (np.asarray(x) for x in post(state.z_plus, state.z_minus, state.g, dt_step))
+            wall_steps += time.time() - tw
+            state = fo.apply(state, dt_step)
+            EA2, wf2 = (float(x) for x in ea_wf(state.z_plus, state.z_minus, state.g[..., mf]))
+        else:
+            # one call and one transfer; the step timer then covers the forcing and the energies as well
+            lim_next = fast is not None and (n + 1) % fast_every == 0 and (n + 1) % every != 0
+            aA, ag = fo.amplitudes(dt_step)
+            zp_, zm_, g_, Fg, fo.key_A, fo.key_g, vec = after_step(state.z_plus, state.z_minus, state.g, dt_step,
+                                                                    fo.key_A, fo.key_g, aA, ag, with_limits=lim_next)
+            v = np.asarray(vec)
+            wall_steps += time.time() - tw
+            state = H.state_from(state, zp=zp_, zm=zm_, g=g_)
+            if Fg is not None:
+                fo.F_g_last = Fg
+            EA1, lA, EA2, wf2 = v[0], v[1], float(v[2]), float(v[3])
+            pending = (float(v[4]), float(v[5])) if lim_next else None
+            pW1, le, ln = v[6:7 + M], v[7 + M:8 + 2 * M], v[8 + 2 * M:9 + 3 * M]
         acc["err_A"] += float(EA1 + lA - EA_s)
         errm = pW1 + le + ln - pW_s
         acc_errm += errm
@@ -324,8 +365,6 @@ def main() -> int:
         acc["loss_A"] += float(lA)
         acc_le += le
         acc_ln += ln
-        state = fo.apply(state, dt_step)
-        EA2, wf2 = (float(x) for x in ea_wf(state.z_plus, state.z_minus, state.g[..., mf]))
         acc["inj_A"] += EA2 - float(EA1)
         acc["inj_g"] += wf2 - float(pW1[mf])
         EA_s = EA2
