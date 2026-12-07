@@ -1,0 +1,4 @@
+scalar, with <W_0>/eps_cfg over its parent's final 50 tau_A instead: T_ps = 2.644, <gamma_sc> = 0.3955
+streaming (5 tails): T = 1.848, <gamma_perp> = 0.3863 +- 0.0085
+scalar (10 tails): T_ps = 2.636, <gamma_sc> = 0.3964 +- 0.0207
+route W: r_dir = 1.026 +- 0.058
