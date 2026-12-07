@@ -38,6 +38,10 @@ These are measured at 64³ only, and the paper says so:
 7. The sink grows with the age of the free energy, as the same function of age at every β_i. [A] It switches on in the time the cascade takes to reach the dissipation range of these runs, so this is a property of the 64³ dissipation range. [A5] At 64³ a passive scalar in the same flow (s = 0) has a residence time of 2.04 ± 0.06 τ_A (block range 1.92–2.15). The age-dependent sink, fitted to the β_i = 0.1 run before the s = 0 run was made, predicts 2.09.
 8. At β_i = 0.05, m_* grows faster than χ⁻² as χ falls. [A] The η of these runs changes with χ, so the runs do not separate χ from the dissipation. This stays out of the abstract.
 
+**[A6], proposed 2026-12-07, waiting for Anjor's sign-off.** Study 05 (claims C1 and C2, accepted at its check-in of 7 December 2026) carries the passive-scalar test of result 7 to 128³ and 256³ at β_i = 0.3:
+9. A passive scalar (s = 0) in the same flows has a residence time T_ps of 2.04 ± 0.06, 2.64 ± 0.11 and 3.17 ± 0.15 τ_A at 64³, 128³ and 256³. Like T, it grows with the resolution, as hyperdissipation normalised to the grid forces.
+10. With the scalar's forcing switched off, its free energy is removed over ages 0–3 τ_A at the rate that the age model, fitted to the β_i = 0.3 streaming runs at the same resolution, infers for the streaming moments. The ratio of the two rates is 0.96 ± 0.05, 1.06 ± 0.08 and 1.05 ± 0.09 at 64³, 128³ and 256³, and each 95% interval contains 1. This bounds the difference between the two sinks at each resolution. It does not show that they are equal, and it rests on the model's map from m to age.
+
 One thing is open. T has not converged. It grows by about the same amount with each doubling of the resolution up to 256³, so whether the break becomes independent of the dissipation is not settled.
 
 ## Key figure
@@ -55,5 +59,6 @@ The key figure is fig:flux (h1_flux). It compares the field-aligned flux with th
 
 - The slice decomposition, which is in the companion paper.
 - Any statement that T or m_* is independent of the dissipation.
+- [A6] A direct comparison of T with T_ps: T samples free energy of fixed ages and T_ps averages over all ages. Nor any statement that the streaming moments and a passive scalar share one sink.
 - A χ⁻⁴ law. It rests on two points at one resolution, with η changed between the runs.
 - The fall of the collisional share with M as evidence about a physical collisional cutoff. M = 32 and 64 is a property of the runs.
