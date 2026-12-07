@@ -212,6 +212,7 @@ def main() -> int:
     safety_A = float(tc.get("safety_alfven", safety))  # safety on the Alfvenic CFL limit (default: safety)
     fast_every = int(tc.get("limit_every", every))     # steps between cheap rescalings of both limits (H.make_fast_limits)
     fast = H.make_fast_limits(box, s, umax) if fast_every < every else None
+    full = H.make_fast_limits(box, s, umax, pad=2)     # the maxima of H.dt_limits (refined grid), on the device
     ref: tuple[float, float, float, float] | None = None
     s_every = int(tc["sample_every"])
     p_every = int(tc.get("print_every", 200))
@@ -291,7 +292,7 @@ def main() -> int:
         record(sample(state.z_plus, state.z_minus, state.g, fo.F_g_last))
     while t < t_end - 1e-12:
         if n % every == 0:
-            lim = H.dt_limits(box, state.z_plus, state.z_minus, s, umax)
+            lim = H.limits_from_maxima(box, *(float(x) for x in full(state.z_plus, state.z_minus)))
             if dt_rule == "exact" and lim["rho_bound"] > 0:
                 rho = H.exact_slice_radius(box, state.z_plus, state.z_minus, s, umax, tol=1e-3)
                 lim.update(rho_exact=rho, dt_slice_exact=P.LAWSON_RK4_LIMIT / rho)

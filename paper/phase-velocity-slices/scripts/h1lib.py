@@ -34,7 +34,8 @@ from krmhd.physics import KRMHDState, poisson_bracket_3d  # noqa: E402
 
 SQRT2 = math.sqrt(2.0)
 
-__all__ = ["WhiteForcing", "make_accounting", "make_sampler", "dt_limits", "exact_slice_radius", "state_from",
+__all__ = ["WhiteForcing", "make_accounting", "make_sampler", "dt_limits", "limits_from_maxima", "exact_slice_radius",
+           "state_from",
            "gate_steady_state", "gate_energy_balance", "gate_budget_closure", "gate_spectral_sanity",
            "spectral_slope", "window_slice", "time_average"]
 
@@ -387,6 +388,11 @@ def dt_limits(box: P.Box, zp: Any, zm: Any, s: float, umax: float, v_A: float = 
     zpx, zpy = fx + sx, fy + sy
     zmx, zmy = fx - sx, fy - sy
     vp = max(float(np.sqrt(zpx ** 2 + zpy ** 2).max()), float(np.sqrt(zmx ** 2 + zmy ** 2).max()))
+    return limits_from_maxima(box, V, vp, v_A)
+
+
+def limits_from_maxima(box: P.Box, V: float, vp: float, v_A: float = 1.0) -> dict[str, float]:
+    """The limits of dt_limits from its two maxima, V_slice and v_perp_max (as make_fast_limits returns them)."""
     rho = box.kperp_max * V
     return dict(V_slice=V, rho_bound=rho, dt_slice=P.LAWSON_RK4_LIMIT / rho if rho > 0 else math.inf,
                 v_perp_max=vp, dt_alfven=(box.L / box.N) / max(v_A, vp))
