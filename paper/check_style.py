@@ -2,7 +2,9 @@
 
 Usage: uv run python paper/check_style.py paper/<name>
 
-It reads every .tex file in the folder except sections/parked/. It flags
+It reads every .tex file in the folder except those under sections/parked/,
+.loop/ (the paper's working notes and old drafts) and data/ (downloaded
+sources of other papers and run output). It flags
 theorem-style environments anywhere, and terms the style rules keep out of
 the main text. Appendix files (named like A-branches.tex) may use the terms.
 It exits with 1 if it found anything, so it can gate a build.
@@ -25,6 +27,7 @@ TERMS: dict[str, re.Pattern[str]] = {
     "classical solution": re.compile(r"classical solution", re.IGNORECASE),
 }
 COMMENT = re.compile(r"(?<!\\)%.*$")
+SKIP = {"parked", ".loop", "data"}
 
 
 def is_appendix(path: Path) -> bool:
@@ -36,7 +39,7 @@ def check(folder: Path) -> list[str]:
     """Return one line per style problem found in the folder's .tex files."""
     flags: list[str] = []
     for path in sorted(folder.rglob("*.tex")):
-        if "parked" in path.parts:
+        if SKIP.intersection(path.relative_to(folder).parts):
             continue
         for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             line = COMMENT.sub("", raw)
