@@ -10,7 +10,7 @@ D_perp,0 the accumulated exact hyper-diffusive loss of g_0 per unit time), its f
 Prints PASS or FAIL per check and exits 1 on any FAIL.
 
 Usage, from the repository root:
-  uv run python studies/05-drain-time/derivations/t-ps-check.py <run folder> [<run folder> ...] --width 75
+  uv run python studies/05-drain-time/derivations/t-ps-check.py <run folder> [<run folder> ...] --width 50
   uv run python studies/05-drain-time/derivations/t-ps-check.py paper/phase-velocity-slices/data/P1_forced-s0dt_20261126_195653 --width 100 --expect 2.0434
 """
 from __future__ import annotations
@@ -59,7 +59,7 @@ def measure(folder: Path, width: float) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="+")
-    ap.add_argument("--width", type=float, default=75.0)
+    ap.add_argument("--width", type=float, default=50.0)
     ap.add_argument("--expect", type=float, default=None)
     a = ap.parse_args()
     print("route 1   run                                         window        T_ps     se      W0/eps")
