@@ -12,27 +12,29 @@ gates:
   steady_state:
     limit: 0.15        # std/mean of E_A and W
     window: 50         # final tau_A
-    decided: 2026-12-05
+    applies_to: forced runs   # not forcing-off tails, whose g_0 decays by design (check-in of 6 December)
+    decided: 2026-12-06
   block_check:
     limit: 0.20        # (max - min)/mean over 4 blocks of the averages used, per injection rate
-    decided: 2026-12-05
+    averages: [T_ps, E_A]   # the averages the check is read on (check-in of 6 December, decision 2(a))
+    decided: 2026-12-06
   kperp_resolution:
     limit: 0.001       # fraction of E_A and W in shells n >= nmax
     decided: 2026-12-05
   hermite_resolution:
     limit: 0.02        # fraction of W at m > 3M/4
     decided: 2026-12-05
-  age_sink_match:             # check-in of 5 December (2), decision 1(a); replaces T_tracks_Tps
+  age_sink_match:             # check-in of 5 December (2), decision 1(a); pass rule from the check-in of 6 December, 1(a)
     beta_i: 0.3               # the streaming runs whose gamma(theta) is compared, M = 64
     M: 64
     ages: [0.0, 3.0]          # tau_A: the ages over which the scalar's sink and gamma(theta) are compared
-    tail_length: 15.0         # tau_A of each forcing-off tail of a control
-    tails: [2, 3]             # tails per control, from different states
+    tail_length: 4.0          # tau_A of each forcing-off tail of a control at 128^3 and 256^3 (the 64^3 tails ran 15)
+    tails: 10                 # tails per control, from different states
     T_ps_prediction_N: [64, 96]   # N at which the gamma(theta)-predicted T_ps is also compared
     statistic: 1              # r = <gamma_scalar>/<gamma_streaming>, the mean sink rates over the ages above
-    delta: 0.10               # match at N: the whole 2-sigma interval of r lies inside [1 - delta, 1 + delta];
-    sigma_band: 2.0           # differ: the 2-sigma interval excludes 1; inconclusive otherwise
-    decided: 2026-12-05
+    interval: 0.95            # report r with its 95% interval: t quantile, (jackknife blocks - 1) degrees of freedom
+    quantile: t               # differ: the interval excludes 1; otherwise report the bound it sets on |r - 1|
+    decided: 2026-12-06
 near_misses:
   - gate: steady_state
     run: P1_forced-beta0p3-m64_20261018_144656
@@ -50,6 +52,26 @@ near_misses:
     run: P1_forced-s0dt_20261126_195653
     value: 0.233          # W std/mean over 100 tau_A; accepted on the block check (T_ps 11.5%, W_0/eps 13%, E_A 6%)
     decided: 2026-12-18
+  - gate: steady_state
+    run: 05_control-s0-n128_20261206_005640
+    value: 0.169          # W std/mean over the final 50 tau_A; E_A passes
+    decided: 2026-12-06
+  - gate: steady_state
+    run: 05_control-s0-n256_20261206_005640
+    value: 0.185          # W std/mean over the final 50 tau_A; E_A passes
+    decided: 2026-12-06
+  - gate: block_check
+    run: 05_control-s0-n256_20261206_005640
+    value: 0.244          # on W_0/eps, the second route of T_ps (0.218-0.244 by block count); T_ps 0.12
+    decided: 2026-12-06
+  - gate: energy_balance
+    run: 05_pilot2-tail-n64-t010_20261206_005559
+    value: 0.054          # E_A; the flow's stored energy fell over the tail
+    decided: 2026-12-06
+  - gate: energy_balance
+    run: 05_pilot2-tail-n64-t015_20261206_005559
+    value: 0.059          # E_A; the flow's stored energy fell over the tail
+    decided: 2026-12-06
 #   - gate: <gate>
 #     run: <run ID>
 #     value: <number>
