@@ -24,7 +24,7 @@ where $F_0$ is the three-dimensional Maxwellian. Quasineutrality and perpendicul
   \overline{(v_\perp^2/\vth^2)\,g}=-\frac{Z}{\tau}\frac{\delta n}{n}-2\Big(1+\frac{1}{\beta_i}\Big)\frac{\delta B}{B},
   \qquad \overline{(\cdots)}\equiv\frac{1}{n_i}\int\dd^3v\,(\cdots).
 \end{equation}
-These relations are algebraic: $\delta n/n$ and $\delta B/B$ at a point are linear functionals of $g$ at that point, with coefficients that do not depend on the wavenumber. At finite $k_\perp\rho_i$ they contain gyroaveraging operators.
+These relations are algebraic: $\delta n/n$ and $\delta B/B$ at a point are linear functionals of $g$ at that point, with coefficients that do not depend on the wavenumber.
 
 We expand $g$ in Laguerre polynomials of $v_\perp^2/\vth^2$ with coefficients $G_l(v_\parallel)$ (S09 eq.~205; CMM eq.~B8; appendix~\ref{app:branches}). The source term in (\ref{mod:kinetic}) is linear in $v_\perp^2$, so the coefficients with $l\ge2$ obey $\dd G_l/\dd t+v_\parallel\gradpar G_l=0$ (CMM eq.~B10; S09 eqs~210 and~212). The coefficients with $l=0,1$ are coupled through $\delta n/n$ and $\delta B/B$; the combinations $G^\pm$ of CMM's eqs~(B5)--(B6) (S09 eqs~183--184) obey CMM's eq.~(B4) (S09 eq.~181),
 \begin{equation}\label{mod:Gpm}
@@ -50,7 +50,7 @@ where
 \end{equation}
 combines the streaming of the particles with the Landau coupling. It acts on the velocity dependence of $G$ at each point, and for $\Lambda=\infty$ it is multiplication by $u$. It contains no wavenumber, because the field relations (\ref{mod:fields}) are algebraic.
 
-For given $\Phi$ and $\Psi$, equation (\ref{eq:branch}) is linear in $G$. Its nonlinear terms are the advection $\{\Phi,G\}$ and the part $s\{\Psi,LG\}$ of the streaming, which follows the perturbed field lines. The Alfv\'enic fields obey (\ref{eq:rmhd}) whatever $G$ does, so the compressive sector is passive. At finite $k_\perp\rho_i$ this fails; the induction equation, for example, contains $\gradpar(\delta n/n)$ (CMM, \S3.1).
+For given $\Phi$ and $\Psi$, equation (\ref{eq:branch}) is linear in $G$. Its nonlinear terms are the advection $\{\Phi,G\}$ and the part $s\{\Psi,LG\}$ of the streaming, which follows the perturbed field lines. The Alfv\'enic fields obey (\ref{eq:rmhd}) whatever $G$ does, so the compressive sector is passive.
 
 \subsection{Hermite moments}\label{mod:hermite}
 
@@ -73,7 +73,7 @@ The free energy of the branch, in units of $n_iT_i/2$, is $\sum_mW(m)$, where
 \begin{equation}\label{eq:fe}
   W(m)=p_m\langle g_m^2\rangle,\qquad p_0=1-\frac1\Lambda,\quad p_m=1\ \ (m\ge1),
 \end{equation}
-is the Hermite spectrum and $\langle\cdot\rangle$ is the average over the periodic box. In terms of $G$, $\sum_mW(m)=\langle\int G^2/F_M\,\dd u-M_0[G]^2/\Lambda\rangle$, which is S09's invariant $W^\pm_{\rm compr}$ (their eq.~198; CMM eq.~B13) up to the factor $n_iT_i/2$. It is positive because $\Lambda^+>1$, $\Lambda^-<0$ and $\Lambda=\infty$ for the other branches (S09, \S6.2.3). Since $p_mA_{m,m+1}=p_{m+1}A_{m+1,m}$, what the streaming term removes from one moment it adds to its neighbour, so that without forcing and dissipation the free energy is conserved; the same holds for the free energy at each field-aligned wavenumber.
+is the Hermite spectrum and $\langle\cdot\rangle$ is the average over the periodic box. In terms of $G$, $\sum_mW(m)=\langle\int G^2/F_M\,\dd u-M_0[G]^2/\Lambda\rangle$, which is S09's invariant $W^\pm_{\rm compr}$ (their eq.~198; CMM eq.~B13) up to the factor $n_iT_i/2$. It is positive because $\Lambda^+>1$, $\Lambda^-<0$ and $\Lambda=\infty$ for the other branches (S09, \S6.2.3). Since $p_mA_{m,m+1}=p_{m+1}A_{m+1,m}$, what the streaming term removes from one moment it adds to its neighbour, so that without forcing and dissipation the free energy is conserved; the same holds for the free energy at each field-aligned wavenumber, the wavenumber along the perturbed field that section~\ref{fr:kpar} defines.
 
 We truncate the hierarchy at $m=M$ with the closure $g_{M+1}=0$, which keeps the first $M+1$ rows and columns of $A$. GANDALF \citep{Kanekar2025} integrates (\ref{eq:rmhd}) in Elsasser form together with (\ref{mod:hierarchy}) for one branch, with dissipation, hypercollisions and forcing. We checked to round-off that its right-hand side without dissipation and hypercollisions is (\ref{mod:hierarchy}) for both signs of $\Lambda$.
 
@@ -92,7 +92,7 @@ With forcing of $g_0$ at the rate $\eps$, dissipation that acts on every $g_m$ i
 \begin{equation}\label{eq:budget}
   \frac{\dd W(m)}{\dd t}=\Pi_{m-1/2}-\Pi_{m+1/2}+\eps\,\delta_{m0}-D_\perp(m)-D_\nu(m),\qquad \Pi_{-1/2}=0,
 \end{equation}
-where $D_\perp(m)$ and $D_\nu(m)$ are the rates at which the spatial dissipation and the hypercollisions remove free energy from moment $m$. The brackets and the hyperdissipation of GANDALF act on all moments alike, so (\ref{eq:budget}) holds for its equations up to the error of the dealiased brackets, with the flux (\ref{eq:fluxCD}) evaluated with the same brackets. In the simulations of section~\ref{sec:simulations} each term of (\ref{eq:budget}) is measured separately (appendix~\ref{app:methods}). We say that the budget closes when the measured terms, averaged over time, satisfy (\ref{eq:budget}). With the flux (\ref{eq:fluxCD}) they do so to better than $10^{-3}\,\eps$ in every moment of every run. The $k_z$-only flux omits part of the streaming, so by construction it cannot close the budget. The residual it leaves, up to 8\% of $\eps$ in our runs, measures the part of the flux carried by the streaming along the tilt of the field lines.
+where $D_\perp(m)$ and $D_\nu(m)$ are the rates at which the spatial dissipation and the hypercollisions remove free energy from moment $m$. The brackets and the hyperdissipation of GANDALF act on all moments alike, so (\ref{eq:budget}) holds for its equations up to the error of the dealiased brackets, with the flux (\ref{eq:fluxCD}) evaluated with the same brackets. In the simulations of section~\ref{sec:simulations} each term of (\ref{eq:budget}) is measured separately (appendix~\ref{app:methods}). We say that the budget closes when the measured terms, averaged over time, satisfy (\ref{eq:budget}). With the flux (\ref{eq:fluxCD}) they do so to better than $10^{-3}\,\eps$ in every moment of every run. The $k_z$-only flux omits part of the streaming, so by construction it cannot close the budget. The residual it leaves measures the part of the flux carried by the streaming along the tilt of the field lines. It is largest in the runs at $\beta_i=1$, where it reaches 8\% of $\eps$, and 2\% at $\beta_i=0.1$.
 
 For one Fourier mode whose density moment is driven by white noise that injects free energy at the rate $\eps$, the steady state of linear phase mixing is known exactly \citep[eq.~4.10]{Kanekar2015}. At $\Lambda=\infty$ it is
 \begin{equation}\label{eq:linforced}
