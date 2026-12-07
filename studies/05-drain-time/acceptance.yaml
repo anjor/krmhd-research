@@ -5,7 +5,8 @@
 gates:
   energy_conservation:
     limit: 0.01        # time-stepping error / injected energy, E_A and W
-    decided: 2026-12-05
+    tail_W_denominator: loss   # a forcing-off tail injects no W: its W error is divided by W's loss over the tail (check-in of 7 December (2), decision 5)
+    decided: 2026-12-07
   energy_balance:
     limit: 0.05        # |<inj> - <diss>| / <inj> over the window, E_A and W
     applies_to: forced runs   # not forcing-off tails: over 4 tau_A it measures the flow's stored-energy change; a tail's budget is judged by energy_conservation (check-in of 7 December)
@@ -63,7 +64,7 @@ near_misses:
     decided: 2026-12-06
   - gate: block_check
     run: 05_control-s0-n256_20261206_005640
-    value: 0.244          # on W_0/eps, the second route of T_ps (0.218-0.244 by block count); T_ps 0.12
+    value: 0.244          # on W_0/eps, the second route of T_ps (0.202-0.244 by where the blocks start); T_ps 0.12
     decided: 2026-12-06
   - gate: energy_balance
     run: 05_pilot2-tail-n64-t010_20261206_005559

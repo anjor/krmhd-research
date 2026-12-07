@@ -9,7 +9,7 @@
 - Evidence: runs `05_control-s0-n128_20261206_005640` and `05_control-s0-n256_20261206_005640`, and P1's s = 0 run `P1_forced-s0dt_20261126_195653` at 64³; `derivations/t-ps-check.py --width 50` (⟨W₀⟩/⟨D⊥,₀⟩; `--width 100` at 64³) and `derivations/t-ps-route2.py` (W₀/ε, which differs by the storage term); the shell split in `reviews/2026-12-07-referee-c1-tps-r1/spectra.py`.
 - Falsified by: a rerun with other forcing seeds, or a longer window, whose T_ps at 128³ or 256³ lies outside these values by more than the larger of the two error estimates.
 - Checkers: critic round 1 REFUTED on the gates only (`reviews/2026-12-06-critic-tps-controls-r1.md`); critic round 2 SUPPORTED, after the PI accepted the near misses (`reviews/2026-12-07-critic-tps-controls-r2.md`); referee round 1 REFUTED the rise as a finding (`reviews/2026-12-07-referee-c1-tps-r1.md`); restated as a measurement, referee round 2 SUPPORTED, with two corrections made here (`reviews/2026-12-07-referee-c1-tps-r2.md`).
-- Result: not yet
+- Result: accepted at the check-in of 7 December 2026 (2)
 
 ## C2. Over ages 0–3 τ_A, the s ≈ 0 scalar in the β_i = 0.3 flows is removed as fast as P1's age model infers the M = 64 streaming moments are, to within the bound each N's forcing-off tails set: r = ⟨γ_scalar⟩/⟨γ_streaming⟩ = 0.956 ± 0.048 at 64³ (a method check), 1.060 ± 0.081 at 128³ and 1.050 ± 0.085 at 256³ (route A′). Each 95% interval contains 1, so no N gives "differ", and no trend with N is resolved.
 
@@ -25,4 +25,4 @@
 - Evidence: runs `05_pilot2-tail-n64-t*`, `05_tail-n128-t*_20261207_104926`, `05_tail-n256-t*_20261207_111734` (`runs.md`); `code/tail_sink.py` → `runs/pilot-tails-n64-20/`, `-b1/`, `runs/tails-n128/`, `runs/tails-n256/` and the `-b2/` folders; `code/r_vs_n.py` → `runs/r_vs_n/`; gates by `code/tail_gates.py` (all pass under the check-in of 7 December).
 - Falsified by: an interval of r at any N that excludes 1, from more tails, other seeds, or blocks spanning 20 τ_A or more; forcing-off tails of the streaming runs themselves (their summed D⊥/ε by age), which measure the streaming survival without the age map and would separate the sink from the map; or a dependence of r on the time step or on the resolution at fixed N, not tested.
 - Checkers: critic on 64³, round 1 REFUTED and round 2 SUPPORTED (`reviews/2026-12-06-critic-pilot20-r1.md`, `-r2.md`); critic on 128³ and 256³, round 1 SUPPORTED, with the block dependence of the bound (`reviews/2026-12-07-critic-r-tails-r1.md`); referee round 1 SUPPORTED, with three changes to the text, all made here, and the age-by-age comparison added (`reviews/2026-12-07-referee-c2-age-sink-r1.md`).
-- Result: not yet
+- Result: accepted at the check-in of 7 December 2026 (2)

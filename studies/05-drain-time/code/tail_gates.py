@@ -2,7 +2,8 @@
 lab/checks/gates.py's own judgment over the whole tail, with the two readings a tail needs because its density forcing
 is off and g_0 decays by design:
   - W conservation: the time-stepping error of W against W's loss (hyper-resistive plus hypercollisional) over the
-    tail, since the injection into W is zero; limit energy_conservation (0.01);
+    tail, since the injection into W is zero (energy_conservation.tail_W_denominator: loss, check-in of 7 December (2));
+    limit energy_conservation (0.01);
   - W balance: not gated, |<inj> - <diss>|/<inj> has no injection to divide by; the W budget closes through the
     conservation reading above;
   - steady state: not gated (applies_to: forced runs, check-in of 6 December);
@@ -51,6 +52,8 @@ def judge_tail(run_dir: Path) -> list[tuple[str, bool, str]]:
     errA, injA = float(ts["acc_err_A"][sel].sum()), float(ts["acc_inj_A"][sel].sum())
     lossA = float(ts["acc_loss_A"][sel].sum())
     errW = float(ts["acc_err_W"][sel].sum())
+    if ACC["energy_conservation"].get("tail_W_denominator") != "loss":
+        raise SystemExit("acceptance.yaml: energy_conservation.tail_W_denominator is not 'loss'; this script reads only that term")
     cA, cW = abs(errA) / injA, abs(errW) / lossg
     tol = lim["conservation_tol"]
     res = [("energy conservation", cA < tol and cW < tol,
