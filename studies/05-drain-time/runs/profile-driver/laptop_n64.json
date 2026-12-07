@@ -1,0 +1,37 @@
+{
+ "config": "studies/05-drain-time/configs/pilot_tail_n64_t020.yaml",
+ "N": 64,
+ "M": 2,
+ "backend": "cpu",
+ "device": "TFRT_CPU_0",
+ "steps": 40,
+ "dt": 0.001,
+ "loop_body": 0.07746527602430434,
+ "timed_step": 0.06895680832676589,
+ "first_call": 1.455083708744496,
+ "parts": {
+  "gandalf_step": 0.06759900102624669,
+  "post + transfer": 0.0013578073005191982,
+  "fo.apply": 0.0072657708311453465,
+  "ea_wf + transfer": 0.0008552708546631038,
+  "cheap limits (pad 1) + transfer": 0.004774796869605779
+ },
+ "occasional": {
+  "full limits, host numpy (pad 2)": {
+   "per_call": 0.08645670861005783,
+   "every": 25,
+   "per_step": 0.003458268344402313
+  },
+  "full limits, device (pad 2)": {
+   "per_call": 0.05336357280611992,
+   "every": 25,
+   "per_step": 0.0021345429122447968
+  },
+  "sample": {
+   "per_call": 0.016575666493736207,
+   "every": 20,
+   "per_step": 0.0008287833246868104
+  }
+ },
+ "whole_run_estimate": 0.08175232769339345
+}
