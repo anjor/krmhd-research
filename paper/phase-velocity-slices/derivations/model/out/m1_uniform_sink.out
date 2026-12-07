@@ -1,0 +1,44 @@
+====================================================================================================
+A  the equations as printed
+  [PASS] eq:Wbalance as printed in sections/06-twochannel.tex is the form checked here :: tex: \frac{\dd\Pi}{\dd m}=-\frac{W(m)}{T}=-\frac{\Pi(m)}{s\kappa T\sqrt{2m}} .
+  [PASS] eq:Wmodel as printed in sections/06-twochannel.tex is the form checked here :: tex: W(m)=\frac{\eps}{s\kappa\sqrt{2m}}\exp\!\Big(-\frac{\sqrt{2m}}{s\kappa T}\Big).
+  [PASS] eq:intro-W as printed in sections/01-intro.tex is the form checked here :: tex: W(m)=\frac{\eps}{s\kappa\sqrt{2m}}\exp\!\Big(-\frac{\sqrt{2m}}{s\kappa T}\Big),
+  [PASS] eq:age as printed in sections/06-twochannel.tex is the form checked here :: tex: \vartheta_m=\frac{\sqrt{2m}}{s\kappa} .
+  [PASS] eq:mstar as printed in sections/06-twochannel.tex is the form checked here :: tex: m_*=\frac{\ell_*^2}{2}=\frac{(s\kappa T)^2}{2},
+====================================================================================================
+B  SymPy: the continuity equation, its solution, limits, age and slope
+  [PASS] B1 dPi/dm + W/T = 0 with Pi = s kappa sqrt(2m) W :: residual 0
+  [PASS] B1 W/T = Pi/(s kappa T sqrt(2m))
+  [PASS] B2 Pi(0) = eps
+  [PASS] B2 ln[Pi/Pi(0)] = -sqrt(2m)/(s kappa T)
+  [PASS] B3 dsolve of eq:Wbalance with Pi(0) = eps gives eq:Wmodel :: Pi(m) = epsilon*exp(-sqrt(2)*sqrt(m)/(T*kappa*s))
+  [PASS] B4 T -> inf: W -> eps/(s kappa sqrt(2m)) (m^{-1/2} of linear phase mixing)
+  [PASS] B4 eq:linforced / [eps/(s kappa sqrt(2m))] -> 1 as m -> inf
+  [PASS] B4 m >> m_*: d ln W/d sqrt(m) -> -sqrt2/(s kappa T) :: limit -sqrt(2)/(T*kappa*s)
+  [PASS] B5 dm/dt = s kappa sqrt(2m), m(0) = 0 gives m = (s kappa t)^2/2 :: [C1**2/4 + sqrt(2)*C1*kappa*s*t/2 + kappa**2*s**2*t**2/2]
+  [PASS] B5 theta_m = sqrt(2m)/(s kappa) inverts m = (s kappa theta)^2/2
+  [PASS] B5 exp(-theta_m/T) is the exponential of eq:Wmodel
+  [PASS] B5 sqrt(2m) W falls by e over ell_* = s kappa T in sqrt(2m)
+  [PASS] B6 m_* = (s kappa T)^2/2 is reached at the age T
+  [PASS] B6 d ln W/d ln m = -(1 + sqrt(m/m_*))/2 :: slope = -1/2 - sqrt(2)*sqrt(m)/(2*T*kappa*s)
+  [PASS] B6 slope = -1 at m = m_*
+  [PASS] B6 slope = -3/2 at m = 4 m_*
+  [PASS] B6 |slope + 1| <= 0.15 for 0.49 <= m/m_* <= 1.69, a factor 3.4 in m (single kappa) :: 0.4900 .. 1.6900, factor 3.4490
+====================================================================================================
+C  the forced linear hierarchy with the uniform sink (appD:linear)
+  [PASS] C1 ladder matrix = GANDALF's compute_streaming_matrix (M = 10, Lambda = sqrt5); symmetric at Lambda = inf
+  [PASS] C2 Lambda = inf, ell = 4, M = 900: Lyapunov W(m) = closed form, m <= 60 :: max rel diff 1.47e-07 (truncation at M)
+  [PASS] C3 Pi_{m+1/2} - Pi_{m-1/2} = -W(m)/T with Pi of appendix D and Pi_{-1/2} = eps :: max residual 9.3e-15
+  [PASS] C3 same at Lambda = +2.2361 (injection rate p_0 q = eps; with D_nu = 2 nu_m W) :: max residual 1.3e-14
+  [PASS] C3 same at Lambda = -2.2361 (injection rate p_0 q = eps; with D_nu = 2 nu_m W) :: max residual 6.0e-15
+    ell_* =  4: hierarchy / eq:Wmodel on [m_*/4, 4 m_*] = 0.92373 .. 1.00376
+    ell_* =  8: hierarchy / eq:Wmodel on [m_*/4, 4 m_*] = 0.98054 .. 1.00097
+    ell_* = 16: hierarchy / eq:Wmodel on [m_*/4, 4 m_*] = 0.99512 .. 1.00024
+    ell_* = 32: hierarchy / eq:Wmodel on [m_*/4, 4 m_*] = 0.99878 .. 1.00006
+    ell_* = 64: hierarchy / eq:Wmodel on [m_*/4, 4 m_*] = 0.99969 .. 1.00002
+  [PASS] C4 Lambda = inf: hierarchy / eq:Wmodel -> 1 on [m_*/4, 4 m_*], error falling as 1/ell_*^2 :: max |ratio - 1| = 7.6e-02, 1.9e-02, 4.9e-03, 1.2e-03, 3.1e-04
+  [PASS] C5 Lambda = +2.2361: hierarchy / eq:Wmodel flat on [m_*, 4 m_*] (within 2%), offset from 1 falling as 1/ell_* :: offset +0.0873 at ell_* = 6, +0.0467 at 12 (ratio 0.53); spread 0.0122
+  [PASS] C5 Lambda = -2.2361: hierarchy / eq:Wmodel flat on [m_*, 4 m_*] (within 2%), offset from 1 falling as 1/ell_* :: offset -0.0281 at ell_* = 6, -0.0135 at 12 (ratio 0.48); spread 0.0054
+  [PASS] C6 exact c_m, T -> inf: W(m) = Gamma(m+1/2)/(sqrt2 m!) (eq:linforced), m < 200 :: max rel diff 1.2e-15
+  [PASS] C6 exact c_m, finite T: W(m)/eq:Wmodel -> 1 on [m_*/4, 4 m_*] as ell_* grows :: max |ratio - 1| = 2.4e-02, 7.5e-03, 2.2e-03 at ell_* = 8, 16, 32
+== m1_uniform_sink: 32/32 checks passed (20.7 s)

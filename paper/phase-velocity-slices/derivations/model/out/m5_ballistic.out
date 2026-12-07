@@ -1,0 +1,15 @@
+====================================================================================================
+A  the equation as printed
+  [PASS] lag:ballistic as printed in sections/05-frozen.tex is the form checked here :: tex: G\big(\boldsymbol X_t(\boldsymbol\xi),u,t\big)=G\big(\boldsymbol\xi_{-sut},u,0\big),
+====================================================================================================
+B  helical initial field lines (exact derivatives)
+  [PASS] B  helical lines (q = 0.9): kinetic-equation residual vanishes :: max |residual| 1.0e-15 against terms of size 0.80
+  [PASS] B  straight initial field (q = 0): G(xi - sut zhat, u, 0): kinetic-equation residual vanishes :: max |residual| 5.0e-16 against terms of size 1.03
+====================================================================================================
+C  a general initial field, numerical field lines
+  [PASS] C  general Psi0: residual of the ballistic formula at the level of the differencing error :: max |residual| 1.3e-10, largest term 1.44
+====================================================================================================
+D  controls that must fail to solve the equation
+  [PASS] D  straight-line formula G(xi - sut zhat, u, 0) in the curved field of C does not solve it :: max |residual| 0.05
+  [PASS] D  Eulerian formula G(x - sut zhat, u, 0), ignoring the flow does not solve it :: max |residual| 1.09
+== m5_ballistic: 6/6 checks passed (0.6 s)

@@ -8,7 +8,7 @@ this ratio fall as m grows.  We give, from a delete-one-snapshot jackknife:
   - the ratio at m = 8 and at m = M/2 with its standard error;
   - the change of the ratio from m = 8 to m = M/2, D = R(M/2)/R_model(M/2) - R(8)/R_model(8), with its error;
   - the least-squares slope of R/R_model against m over 8 <= m <= M/2, per 10 moments, with its error.
-The jackknife over snapshots treats snapshots 5-10 tau_A apart as independent; the free energy's correlation time
+The jackknife over snapshots treats snapshots 5-50 tau_A apart as independent; the free energy's correlation time
 is a few tau_A (data/h1_s0.json gives 4.8 tau_A for the passive scalar), so the errors are if anything small.
 
 Reads what h1_noecho.py reads.  Writes data/h1_noecho_spread.json and prints one line per run.

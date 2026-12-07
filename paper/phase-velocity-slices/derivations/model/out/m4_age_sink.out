@@ -1,0 +1,25 @@
+====================================================================================================
+A  the equations as printed
+  [PASS] eq:Wage as printed in sections/06-twochannel.tex is the form checked here :: tex: W(m)=\frac{\eps}{s\kappa\sqrt{2m}}\exp\!\Big(-\int_0^{\sqrt{2m}/(s\kappa)}\gamma(\vartheta)\,\dd\vartheta\Big),
+  [PASS] unlabelled equation containing 'E_m(\\vartheta;\\kappa)' as printed in sections/07-simulations.tex is the form checked here :: tex: W(m)=\eps\int P(\kappa)\int_0^\infty E_m(\vartheta;\kappa)\,S(\vartheta)\,\dd\vartheta\,\dd\kappa ,
+====================================================================================================
+B  SymPy: eq:Wage
+  [PASS] B1 gamma = 1/T: eq:Wage = eq:Wmodel
+  [PASS] B2 dPi/dm = -gamma(theta_m) W with Pi = s kappa sqrt(2m) W, theta_m = sqrt(2m)/(s kappa) :: residual 0
+  [PASS] B2 Pi(0) = eps
+====================================================================================================
+C  the section 5.5 equation and the forced hierarchy with a sink
+  [PASS] C1 S = 1: int_0^inf Poisson_m((s kappa theta)^2/2) s kappa d theta = Gamma(m+1/2)/(sqrt2 m!) (eq:linforced) :: integral = sqrt(2)*gamma(m + 1/2)/(2*gamma(m + 1))
+  [PASS] C2 gamma = 1/T: age integral by quadrature = Lyapunov steady state of appD:linear :: max rel diff 4.0e-14
+  [PASS] C2 gamma = 1/T: direct time integration of dC/dt = -L C - C L^H + q e_0 e_0^T to t = 60 T -> same W(m) :: max rel diff 2.6e-10 (1052 steps)
+  [PASS] C3 age-dependent gamma: age integral by quadrature = direct integration through age of the hierarchy with the sink (W) :: max rel diff 2.0e-13
+  [PASS] C3 same for D_perp(m) :: max rel diff 2.0e-13
+  [PASS] C4 sum_m D_perp + sum_m D_nu = eps (all injected free energy is removed) :: 0.942629 + 0.057371 = 1.0000000000
+  [PASS] C4 g0 < D_perp(m)/W(m) < g1 at every m :: 0.315 .. 0.670; m = 0, 1, 2: [0.315 0.453 0.514]
+  [PASS] C5 Lambda = inf, large m: the section 5.5 integral -> eq:Wage as ell_c = s kappa tc grows :: max |ratio - 1| = 4.7e-02, 1.2e-02, 2.9e-03, 7.3e-04 at ell_c = 5, 10, 20, 40
+====================================================================================================
+D  residence time of a passive scalar (s = 0)
+  [PASS] D  s = 0: int gamma S = 1, so W(0)/D_perp(0) = int S d theta :: int gamma S = 1.000000000000, W(0)/D_perp(0) = 2.0813
+  [PASS] D  int S d theta = mean age at removal int theta gamma S d theta :: 2.081265 and 2.081265
+  [PASS] D  printed g0, g1, tc give int S = 2.081 tau_A; over their rounding intervals 2.061-2.102, which contains the 2.09 tau_A of the text :: int S = 2.0813; range 2.0610 .. 2.1019
+== m4_age_sink: 16/16 checks passed (12.2 s)

@@ -1,0 +1,11 @@
+====================================================================================================
+A  the equation as printed
+  [PASS] eq:mstar-scaling as printed in sections/06-twochannel.tex is the form checked here :: tex: m_*\approx\frac{c_T^2}{2}\,\frac{\beta_i}{\chi^2} .
+====================================================================================================
+B  SymPy: the estimate
+  [PASS] B1 s kappa T = c_T beta_i^(1/2)/chi (kappa = k_z,out, T = c_T tau_nl) :: s kappa T = sqrt(beta_i)*c_T*k_z*v_A/(k_perp*u)
+  [PASS] B2 m_* = (s kappa T)^2/2 = (c_T^2/2) beta_i/chi^2
+  [PASS] B3 c_T = 1: sqrt(2 m_*) = kappa v_th/(k_perp u) (threshold kappa v_th ~ sqrt(m) k_perp u_perp) :: sqrt(2 m_*) = kappa*v_th/(k_perp*u)
+  [PASS] B3 c_T = 1, chi = 1: m_* = beta_i/2 ~ beta_i
+  [PASS] B4 c_T = 11-16 at chi = 1: m_*/beta_i = 60.5-128, printed as 60 to 130 :: 121/2 and 128
+== m3_mstar_scaling: 6/6 checks passed (0.1 s)

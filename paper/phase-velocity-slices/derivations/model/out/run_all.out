@@ -1,0 +1,7 @@
+paper/phase-velocity-slices/derivations/model: 2026-12-07 23:14:31, Python 3.13.12
+m1_uniform_sink: PASS (exit 0; checks passed 32, failed 0), started 20261207_231431, wall 22 s
+m2_spread: PASS (exit 0; checks passed 8, failed 0), started 20261207_231453, wall 2 s
+m3_mstar_scaling: PASS (exit 0; checks passed 6, failed 0), started 20261207_231455, wall 0 s
+m4_age_sink: PASS (exit 0; checks passed 16, failed 0), started 20261207_231455, wall 13 s
+m5_ballistic: PASS (exit 0; checks passed 6, failed 0), started 20261207_231508, wall 1 s
+overall: PASS, total wall 38 s
