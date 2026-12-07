@@ -4,7 +4,7 @@ MAIN = main
 
 all: $(MAIN).pdf
 
-$(MAIN).pdf: $(MAIN).tex refs.bib figures/*.pdf
+$(MAIN).pdf: $(MAIN).tex macros.tex refs.bib sections/*.tex figures/*.pdf
 	latexmk -pdf -interaction=nonstopmode $(MAIN).tex
 
 clean:
