@@ -2,7 +2,7 @@
 
 The control runs (s ≈ 10⁻⁴, M = 2) are described in `configs/control_s0_n128.yaml` and `control_s0_n256.yaml`. P1's 64³ control is `P1_forced-s0dt_20261126_195653`. Units v_A = L = 1, τ_A = 1.
 
-1. **Window.** The final W τ_A of the run: W = 50 for this study's controls (t = 40–90, the steady-state window; 75 was the plan before the controls were set to 90 τ_A, and gives 2.60 and 3.12), and W = 100 for P1's 64³ control, which this check reproduces. Averages are time-weighted over the samples in the window.
+1. **Window.** The final W τ_A of the run: W = 50 for this study's controls (t = 40–90), the steady-state gate's window, as first used on 6 December; the controls' config headers name the final 75 τ_A, which give 2.60 and 3.12, within 0.5σ, and W = 100 for P1's 64³ control, which this check reproduces. Averages are time-weighted over the samples in the window.
 2. **The scalar's free energy.** W₀ is the time average of p₀⟨g₀²⟩. With s ≈ 0, g₁ and g₂ hold less than 10⁻⁵ of the free energy, so W₀ is all of it.
 3. **The sink.** D⊥,₀ is the free energy of g₀ removed by the hyper-diffusion per unit time over the window, from the exact per-step loss that the run accumulates.
 4. **The residence time.** T_ps = W₀/D⊥,₀, as in P1 (`paper/phase-velocity-slices/analysis/h1_s0.py`).
