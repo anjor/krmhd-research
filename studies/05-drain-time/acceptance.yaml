@@ -25,7 +25,8 @@ gates:
     decided: 2026-12-05
   hermite_resolution:
     limit: 0.02        # fraction of W at m > 3M/4
-    decided: 2026-12-05
+    tail_reading: start   # a forcing-off tail is judged at its start state (first sample): over the tail the fraction rises by design as the young, low-m free energy decays first (check-in of 7 December, answer on #physics)
+    decided: 2026-12-07
   age_sink_match:             # check-in of 5 December (2), decision 1(a); pass rule from the check-in of 6 December, 1(a)
     beta_i: 0.3               # the streaming runs whose gamma(theta) is compared, M = 64
     M: 64

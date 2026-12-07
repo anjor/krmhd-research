@@ -8,8 +8,11 @@ is off and g_0 decays by design:
     conservation reading above;
   - steady state: not gated (applies_to: forced runs, check-in of 6 December);
   - E_A balance: reported, not gated (applies_to: forced runs, check-in of 7 December): over a tail it measures the
-    change of the flow's stored energy, and the conservation reading closes the budget with that storage term.
-E_A conservation and spectral sanity are gates.py's, unchanged.
+    change of the flow's stored energy, and the conservation reading closes the budget with that storage term;
+  - Hermite resolution (W at m > 3M/4 below hermite_resolution's limit): judged at the tail's start state, its first
+    sample, when hermite_resolution.tail_reading is "start" (check-in of 7 December): over a tail the fraction rises by
+    design as the young, low-m free energy decays first. The whole-tail value is reported.
+E_A conservation and the rest of spectral sanity are gates.py's, unchanged.
 Usage (from the repository root):
     uv run python studies/05-drain-time/code/tail_gates.py <run folder> [<run folder> ...]
 Prints PASS or FAIL per gate and per run, and exits 1 when any run fails.
@@ -40,6 +43,9 @@ def judge_tail(run_dir: Path) -> list[tuple[str, bool, str]]:
     lim = dict(conservation_tol=ACC["energy_conservation"]["limit"], balance_tol=ACC["energy_balance"]["limit"],
                steady_tol=1.0, steady_window=width, res_tol=ACC["kperp_resolution"]["limit"],
                m_tol=ACC["hermite_resolution"]["limit"])
+    at_start = ACC["hermite_resolution"].get("tail_reading") == "start"
+    if at_start:
+        lim["m_tol"] = float("inf")       # spectral sanity without its m-resolution part, judged at the start below
     # gates.py's judge() stops when a sector has no injection, so the spectral gate is judged on a copy whose
     # W injection is replaced by W's loss; the W budget gates it would print are not read.
     sel = np.zeros(len(T), dtype=bool)
@@ -65,6 +71,16 @@ def judge_tail(run_dir: Path) -> list[tuple[str, bool, str]]:
     else:
         res.append(("energy balance (E_A)", bA["pass"], f"E_A {bA['rel_diff']:.4f} (limit {lim['balance_tol']})"))
     res.append(("spectral sanity", *out["spectral sanity"]))
+    if at_start:
+        pW = ts["pWm"]
+        M = pW.shape[1] - 1
+        f0 = float(pW[0, 3 * M // 4 + 1:].sum() / pW[0].sum())
+        dtk = ts["acc_sum_dt"][1:]
+        pWt = (pW[1:] * dtk[:, None]).sum(0) / dtk.sum()
+        ft = float(pWt[3 * M // 4 + 1:].sum() / pWt.sum())
+        m_lim = ACC["hermite_resolution"]["limit"]
+        res.append(("Hermite resolution at the start state", f0 < m_lim,
+                    f"W at m > 3M/4 {f0:.1e} (limit {m_lim}); over the tail {ft:.1e}, not gated"))
     return res
 
 
