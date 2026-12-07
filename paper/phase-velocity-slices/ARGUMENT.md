@@ -8,6 +8,11 @@
 - the growing high-κ tail is stated;
 - the χ trend is stated together with its caveat.
 
+**Amended 2026-12-07 after the third referee read, for Anjor to confirm or veto on his read.** [A7] narrows three results:
+- Result 1: at β_i = 0.3 the flux lies 0–2% below the model at 64³ to 128³ and 2–4% below it at 256³, with no deficit that grows with m at any resolution. "No return flux" stands; the paper now reports the offset run by run.
+- Result 2: the tail beyond 4k₁ is small at the resolutions tested but grows with the resolution, so the frozen-wavenumber test holds for the bulk of the spectrum, not for the tail.
+- Result 6: the error ±0.04 is the scatter of the block fits only. The three points scatter about the power law by about twice that (χ² = 4.5 for one degree of freedom), and fitting the β_i = 0.3 run over 2 ≤ m ≤ 32 instead of its own window raises the exponent by 0.15. The comparison with the uniform-sink model's 1.31 is therefore not decisive; the age-dependent sink accounts for most of the difference.
+
 **Amended 2026-12-05.** [A5] adds the s = 0 control to result 7: its residence time and the age-dependent sink's prediction of it. Signed off at the check-in of 5 December 2026 ("1. a", study 05-drain-time).
 
 ## Claim
