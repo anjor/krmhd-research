@@ -1,0 +1,74 @@
+[
+ {
+  "n": 512,
+  "M": 64,
+  "devices": 2,
+  "path": "in_place",
+  "dtype": "complex128",
+  "steps": 5,
+  "rounds": 3,
+  "jax": "0.9.1",
+  "status": "ok",
+  "device_kind": "NVIDIA B200",
+  "dt": 0.00029296875,
+  "device_path": "in_place",
+  "g_bytes": 70065848320,
+  "pool_bytes": 181937193953,
+  "init_peak_bytes": [
+   73400730368,
+   70099540480
+  ],
+  "first_call_s": 8.839411558000002,
+  "ms_per_step_median": 1471.8982720000006,
+  "ms_min": 1471.5591426000003,
+  "ms_max": 1473.4990398000007,
+  "peak_bytes": [
+   145050040320,
+   145049938176
+  ],
+  "finite": true,
+  "all_to_all_pair_ms": 105.38133200000033,
+  "reference": "n512_M64_D2_in_place",
+  "speedup_vs_reference": 1.0,
+  "g_rel_diff": 0.0,
+  "zp_rel_diff": 0.0
+ },
+ {
+  "n": 512,
+  "M": 64,
+  "devices": 4,
+  "path": "in_place",
+  "dtype": "complex128",
+  "steps": 5,
+  "rounds": 3,
+  "jax": "0.9.1",
+  "status": "ok",
+  "device_kind": "NVIDIA B200",
+  "dt": 0.00029296875,
+  "device_path": "in_place",
+  "g_bytes": 70065848320,
+  "pool_bytes": 181937193953,
+  "init_peak_bytes": [
+   38350962432,
+   35049772544,
+   35049772544,
+   35049772544
+  ],
+  "first_call_s": 6.166140601000002,
+  "ms_per_step_median": 820.0302007999994,
+  "ms_min": 819.3359821999991,
+  "ms_max": 820.0318225999993,
+  "peak_bytes": [
+   75792644096,
+   75792541952,
+   75792541952,
+   75792541952
+  ],
+  "finite": true,
+  "all_to_all_pair_ms": 55.72018799999512,
+  "reference": "n512_M64_D2_in_place",
+  "speedup_vs_reference": 1.7949317849075024,
+  "g_rel_diff": 0.0,
+  "zp_rel_diff": 0.0
+ }
+]
