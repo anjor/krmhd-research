@@ -14,7 +14,7 @@ Two ranges of $m$ are found by iteration. For the window fit of table~\ref{tab:m
 
 \begin{table}[t]
   \centering
-  \caption{Fluctuations and convergence of the runs of table~\ref{tab:runs} (upper part, in the same order) and of table~\ref{tab:mstar} (lower part). std/mean is that of $E_A$ and $W$ over the window; the block spread is the largest relative spread of the four block means of $W(m)$, $\Pi$, $D_\perp(m)$ and $D_\nu(m)$; $W_{>}$ is the fraction of the free energy at $m>3M/4$.}
+  \caption{Fluctuations and convergence of the runs of table~\ref{tab:runs} (upper part, in the same order) of table~\ref{tab:mstar} (middle part), and of the runs with $s=0$ and $M=2$ of section~\ref{sim:beta} (lower part). std/mean is that of $E_A$ and $W$ over the window; the block spread is the largest relative spread of the four block means of $W(m)$, $\Pi$, $D_\perp(m)$ and $D_\nu(m)$; $W_{>}$ is the fraction of the free energy at $m>3M/4$.}
   \label{tab:checks}
   \begin{tabular}{cccccc}
     \toprule
@@ -40,11 +40,17 @@ Two ranges of $m$ are found by iteration. For the window fit of table~\ref{tab:m
     0.05, 0.75 & 64 & 128 & 0.135, 0.139 & 0.18 & \\
     0.05, 0.56 & 64 & 256 & 0.150, 0.143 & 0.12 & \\
     0.05, 0.40 & 64 & 512 & 0.102, 0.107 & 0.16 & \\
+    \midrule
+    $s$ & $N$ & $M$ & std/mean ($E_A$, $W$) & block spread$^f$ & \\
+    \midrule
+    0 & 64 & 2 & 0.122, 0.233 & 0.115 & \\
+    0 & 128 & 2 & 0.112, 0.169 & 0.151 & \\
+    0 & 256 & 2 & 0.113, 0.185 & 0.121 & \\
     \bottomrule
   \end{tabular}
 
   \smallskip
-  {\footnotesize $^a$ $D_\perp(m)$ at the forced moment: at $m=0$ (31\% and 24\%; 20\% at $m=1$ for $\beta_i=1$), and at $m=1$ in the run with $g_1$ forced (32\%, and 29\% for $W(1)$); at most 19\% for every other average and $m$. $^b$ $W(m)$ at $m=47$ and $D_\nu(m)$ at $m=51$, in the collisional range. $^c$ $g_1$ forced in place of $g_0$. $^d$ $W(m)$ and $D_\nu(m)$ at $m=65$, in the collisional range, from the slow fluctuation of $W$; on the fit range the four block fits of $\ell_*$ agree to within 15\%. $^e$ $D_\perp$ at $m=0$; every other average within 19\%.}
+  {\footnotesize $^a$ $D_\perp(m)$ at the forced moment: at $m=0$ (31\% and 24\%; 20\% at $m=1$ for $\beta_i=1$), and at $m=1$ in the run with $g_1$ forced (32\%, and 29\% for $W(1)$); at most 19\% for every other average and $m$. $^b$ $W(m)$ at $m=47$ and $D_\nu(m)$ at $m=51$, in the collisional range. $^c$ $g_1$ forced in place of $g_0$. $^d$ $W(m)$ and $D_\nu(m)$ at $m=65$, in the collisional range, from the slow fluctuation of $W$; on the fit range the four block fits of $\ell_*$ agree to within 15\%. $^e$ $D_\perp$ at $m=0$; every other average within 19\%. $^f$ Of the residence time $W(0)/D_\perp(0)$, over the window $t=3$--103 at $64^3$ and the final $50\,\tau_A$ of $90\,\tau_A$ at $128^3$ and $256^3$.}
 \end{table}
 
 Table~\ref{tab:checks} gives the fluctuations and convergence of every run. Energy is conserved by the time step and balanced between injection and dissipation, in every run to within $2.1\times10^{-3}$ of the injection and to within 2\%. The Alfv\'enic energy fluctuates by 8--16\% about its mean. The free energy fluctuates more slowly as $\beta_i$ decreases, so its averages are less certain at low $\beta_i$. We split each window into four consecutive blocks of equal length and quote the spread of the four block means of each average, each divided by the injection rate of its block, as its uncertainty; table~\ref{tab:checks} gives the largest spread in each run. In every run at most $1.5\times10^{-4}$ of the Alfv\'enic energy and $7\times10^{-5}$ of the free energy lie in the shells at and beyond the largest dealiased $k_\perp$, and at most 2.2\% of the free energy lies at $m>3M/4$.
