@@ -6,11 +6,12 @@ One row per channel. When cloud sessions need a different channel from laptop se
 
 | Urgency | Channel | How to send | Works in cloud sessions | How to read replies |
 |---|---|---|---|---|
-| Blocks a thread | Slack DM to the PI's own user. The Slack connector is logged in as the PI. | `slack_send_message` with the PI's own user ID as the channel. The tool's description names the logged-in user's ID, and `lab/access.local.md` holds it on the PI's laptop. | yes | `slack_read_channel` on that DM |
+| Blocks a thread | Slack channel #physics. The Slack connector is logged in as the PI, so the message is posted from the PI's account. | `slack_send_message` with the channel's ID. `lab/access.local.md` holds it on the PI's laptop; elsewhere, `slack_search_channels` with "physics" finds it. | yes | `slack_read_channel` on #physics, and `slack_read_thread` on the message for a reply in its thread |
+| Not used for questions | Slack DM to the PI's own user, the channel for blocking questions from 2026-12-04 to 2026-12-07 | `slack_send_message` with the PI's own user ID as the channel. The tool's description names the logged-in user's ID, and `lab/access.local.md` holds it. | yes | `slack_read_channel` on that DM |
 | Not used for questions | Push notification to the PI's terminal, and to the phone when Remote Control is on | the `PushNotification` tool | no | none |
 | Doesn't block work | "Waiting for the PI" in the study's `STATE.md` | Edit the file | yes | The PI answers at a check-in |
 
-The PI chose the Slack DM on 2026-12-04, and a test message went through that day. A message on it comes from the PI's own account, so Slack may not raise a notification. The PI sees it on opening the DM.
+The PI moved blocking questions to #physics on 2026-12-07; before that they went by Slack DM, chosen on 2026-12-04, when a test message went through. A message posted as the PI may raise no notification for the PI. The PI sees it on opening the channel.
 
 There is no email channel. The PI asked for no status emails on 2026-10-01.
 
