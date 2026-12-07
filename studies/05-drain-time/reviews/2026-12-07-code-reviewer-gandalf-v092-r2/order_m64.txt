@@ -1,0 +1,4 @@
+t 0.012 0.012 0.012
+zp: d(dt/2,dt) 4.010e-05  d(dt/4,dt/2) 1.401e-05  order 1.52  R=2d 8.02e-05  R at measured order 6.16e-05  error of dt run vs dt/4 extrapolated 5.34e-05
+zm: d(dt/2,dt) 1.725e-05  d(dt/4,dt/2) 7.708e-06  order 1.16  R=2d 3.45e-05  R at measured order 3.12e-05  error of dt run vs dt/4 extrapolated 2.47e-05
+g: d(dt/2,dt) 1.039e-04  d(dt/4,dt/2) 5.196e-05  order 1.00  R=2d 2.08e-04  R at measured order 2.08e-04  error of dt run vs dt/4 extrapolated 1.56e-04

@@ -1,0 +1,4 @@
+["  Lambda: '1.01*(-1 + 10/3 + sqrt(4 + 100/9))'", '  nu: 30*sqrt(0.5)*sqrt(0.3)']
+Lambda zp 0.0
+Lambda zm 0.0
+Lambda g 7.645463829632286e-05

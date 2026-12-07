@@ -1,0 +1,6 @@
+new_m64 zp (64, 64, 33) k=0 |Im|max 0.0 kx=0 Hermitian rel 5.7e-17
+new_m64 g (64, 64, 33, 65) k=0 |Im|max 0.0 kx=0 Hermitian rel 7.7e-16
+new_m64-in-place zp (64, 64, 33) k=0 |Im|max 0.0 kx=0 Hermitian rel 5.7e-17
+new_m64-in-place g (64, 64, 33, 65) k=0 |Im|max 0.0 kx=0 Hermitian rel 7.7e-16
+new_m64-fft-chunk zp (64, 64, 33) k=0 |Im|max 0.0 kx=0 Hermitian rel 5.7e-17
+new_m64-fft-chunk g (64, 64, 33, 65) k=0 |Im|max 0.0 kx=0 Hermitian rel 7.7e-16

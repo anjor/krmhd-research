@@ -1,0 +1,62 @@
+label: xver-m64
+box:
+  L: 1.0
+  N: 64
+velocity:
+  M: 64
+  Lambda: '1.01*(-1 + 10/3 + sqrt(4 + 100/9))'
+  beta_i: 0.3
+  closure: zero
+stepper:
+  scheme: lawson_rk4
+  eta: 300.0
+  hyper_r: 2
+  nu: 30*sqrt(0.5)*sqrt(0.3)
+  hyper_n: 6
+  eta_z: 0.0
+  hyper_rz: 1
+  closure: zero
+forcing:
+  alfven:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261015
+  density:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261016
+init:
+  type: file
+  path: /var/folders/xv/zygc0k2d0ld7547qvntds4gm0000gn/T/gandalf_xver_hsial9d2/m64_state.npz
+  keep_g: true
+  keep_time: false
+  keep_keys: true
+time:
+  t_end: 0.012
+  dt_max: 0.005
+  dt_rule: exact
+  safety: 0.8
+  safety_alfven: 0.4
+  recompute_every: 4
+  limit_every: 1
+  sample_every: 1
+  print_every: 5
+  snapshot_every: 1.0
+  restart_every: 1.0
+diagnostics:
+  n_outer: 2
+gates:
+  steady_window: 0.012
+  steady_tol: 0.15
+  balance_tol: 0.05
+  conservation_tol: 0.01
+  resolution_tol: 0.001
+  m_tol: 0.01
