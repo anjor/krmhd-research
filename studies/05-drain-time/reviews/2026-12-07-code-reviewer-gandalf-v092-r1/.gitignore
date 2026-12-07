@@ -1,0 +1,2 @@
+# Run outputs of the review checks (npz); the scripts and logs are kept.
+*.npz

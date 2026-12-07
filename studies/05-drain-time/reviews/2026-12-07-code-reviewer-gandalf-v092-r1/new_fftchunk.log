@@ -1,0 +1,2 @@
+W1207 19:20:54.532690 30657394 cpp_gen_intrinsics.cc:74] Empty bitcode string provided for eigen. Optimizations relying on this IR will be disabled.
+fftchunk done 0.9.2

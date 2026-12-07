@@ -1,0 +1,4 @@
+Lambda 6.2206: cond(P) = 1.097, max|Im lam| = 0.0e+00
+Lambda 2.2361: cond(P) = 1.384, max|Im lam| = 0.0e+00
+zp successive differences 8.21e-03, 3.50e-03, 1.64e-03 orders 1.23, 1.09
+g successive differences 2.28e-02, 9.76e-03, 4.67e-03 orders 1.22, 1.06
