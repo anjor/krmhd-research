@@ -5,8 +5,10 @@ is off and g_0 decays by design:
     tail, since the injection into W is zero; limit energy_conservation (0.01);
   - W balance: not gated, |<inj> - <diss>|/<inj> has no injection to divide by; the W budget closes through the
     conservation reading above;
-  - steady state: not gated (applies_to: forced runs, check-in of 6 December).
-E_A conservation, E_A balance and spectral sanity are gates.py's, unchanged.
+  - steady state: not gated (applies_to: forced runs, check-in of 6 December);
+  - E_A balance: reported, not gated (applies_to: forced runs, check-in of 7 December): over a tail it measures the
+    change of the flow's stored energy, and the conservation reading closes the budget with that storage term.
+E_A conservation and spectral sanity are gates.py's, unchanged.
 Usage (from the repository root):
     uv run python studies/05-drain-time/code/tail_gates.py <run folder> [<run folder> ...]
 Prints PASS or FAIL per gate and per run, and exits 1 when any run fails.
@@ -55,7 +57,10 @@ def judge_tail(run_dir: Path) -> list[tuple[str, bool, str]]:
             f"E_A error / injected {cA:.2e}; W error / W's loss {cW:.2e} (limit {tol})")]
     bA = G.H.gate_energy_balance("E_A", injA, lossA, float(ts["E"][-1] - ts["E"][0]),
                                  float(ts["acc_sum_dt"][sel].sum()), lim["balance_tol"])
-    res.append(("energy balance (E_A)", bA["pass"], f"E_A {bA['rel_diff']:.4f} (limit {lim['balance_tol']})"))
+    if ACC["energy_balance"].get("applies_to") == "forced runs":
+        print(f"  info  E_A balance, not gated on a tail: {bA['rel_diff']:.4f}")
+    else:
+        res.append(("energy balance (E_A)", bA["pass"], f"E_A {bA['rel_diff']:.4f} (limit {lim['balance_tol']})"))
     res.append(("spectral sanity", *out["spectral sanity"]))
     return res
 
