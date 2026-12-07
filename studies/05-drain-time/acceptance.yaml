@@ -8,7 +8,8 @@ gates:
     decided: 2026-12-05
   energy_balance:
     limit: 0.05        # |<inj> - <diss>| / <inj> over the window, E_A and W
-    decided: 2026-12-05
+    applies_to: forced runs   # not forcing-off tails: over 4 tau_A it measures the flow's stored-energy change; a tail's budget is judged by energy_conservation (check-in of 7 December)
+    decided: 2026-12-07
   steady_state:
     limit: 0.15        # std/mean of E_A and W
     window: 50         # final tau_A
