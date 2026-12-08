@@ -15,8 +15,11 @@ snapshots, and the gates on the whole run. The same form as the scalar tails (co
          t = 70, 75, ..., 115 of configs/fext_m192.yaml, which continues P1's M = 192 run from its final restart file
          (t = 66, with g, the time and the forcing keys kept, so the forcing goes on as if the run had) to t = 116,
          with a snapshot every 5 tau_A. This script writes that config too.
-Writes studies/05-drain-time/configs/stail_<case>_t<TTT>.yaml, <case> = n64, n128, m192, m192x, and
-configs/fext_m192.yaml.
+  64^3, M = 64, ten more (check-in of 8 December, decision 2(a)): the same, for P1's M = 64 run: configs/fext_m64.yaml
+         continues P1_forced-beta0p3-m64_20261018_144656 from its final restart file (t = 66) to t = 116, and the tails
+         start from its states at t = 70, 75, ..., 115.
+Writes studies/05-drain-time/configs/stail_<case>_t<TTT>.yaml, <case> = n64, n128, m192, m192x, n64x, and
+configs/fext_m192.yaml, configs/fext_m64.yaml.
 Usage: uv run python studies/05-drain-time/code/make_streaming_tail_configs.py
 """
 from pathlib import Path
@@ -28,14 +31,17 @@ CFG = ROOT / "studies/05-drain-time/configs"
 BASE = {"n64": "paper/phase-velocity-slices/configs/forced_beta0p3_m64.yaml",
         "n128": "paper/phase-velocity-slices/configs/forced_beta0p3_n128.yaml",
         "m192": "paper/phase-velocity-slices/configs/forced_beta0p3_m192.yaml",
-        "m192x": "paper/phase-velocity-slices/configs/forced_beta0p3_m192.yaml"}
+        "m192x": "paper/phase-velocity-slices/configs/forced_beta0p3_m192.yaml",
+        "n64x": "paper/phase-velocity-slices/configs/forced_beta0p3_m64.yaml"}
 TIMES = {"n64": list(range(20, 66, 5)), "n128": list(range(20, 61, 10)), "m192": list(range(20, 61, 10)),
-         "m192x": list(range(70, 116, 5))}
-SEED0 = {"n64": 20261407, "n128": 20261507, "m192": 20261607, "m192x": 20261612}   # Alfvenic seeds: SEED0[case] + k for the k-th state
+         "m192x": list(range(70, 116, 5)), "n64x": list(range(70, 116, 5))}
+SEED0 = {"n64": 20261407, "n128": 20261507, "m192": 20261607, "m192x": 20261612, "n64x": 20261712}   # Alfvenic seeds: SEED0[case] + k for the k-th state
 STATES = {"n64": "stail-states-n64/n64", "n128": "stail-states-n128/n128", "m192": "stail-states-m192/n64",
-          "m192x": "stail-states-m192x/n64"}
-EXT = dict(parent="/results/p1-mstar/beta0p3-m192/P1_forced-beta0p3-m192_20261110_110132/restart.npz",
-           t_end=116.0, snapshot_every=5.0)       # the M = 192 run's extension (configs/fext_m192.yaml)
+          "m192x": "stail-states-m192x/n64", "n64x": "stail-states-n64x/n64"}
+EXT = {"m192": dict(base="m192", parent="/results/p1-mstar/beta0p3-m192/P1_forced-beta0p3-m192_20261110_110132/restart.npz",
+                   t_end=116.0, snapshot_every=5.0, checkin="7 December (4), decision 2(a)"),
+       "m64": dict(base="n64", parent="/results/p1-m64-r2/beta0p3/P1_forced-beta0p3-m64_20261018_144656/restart.npz",
+                   t_end=116.0, snapshot_every=5.0, checkin="8 December, decision 2(a)")}   # the extensions
 TAIL = 4.0                                          # tau_A, as the scalar tails (acceptance.yaml, age_sink_match)
 HEADER = ("# 05-drain-time: a forcing-off tail of P1's {N}^3 beta_i = 0.3, M = {M} streaming run ({base}),\n"
           "# restarted from its state at t = {t} tau_A (code/tail_states_modal.py, on the volume) with g kept and the "
@@ -43,27 +49,30 @@ HEADER = ("# 05-drain-time: a forcing-off tail of P1's {N}^3 beta_i = 0.3, M = {
           "code/make_streaming_tail_configs.py.\n")
 
 
-def write_extension() -> None:
-    """configs/fext_m192.yaml: P1's 64^3 M = 192 config, continued from its run's final restart file (t = 66) with g,
+def write_extension(name: str) -> None:
+    """configs/fext_<name>.yaml: P1's 64^3 config for that M, continued from its run's final restart file (t = 66) with g,
     the time and the forcing PRNG keys kept, to t = 116, with a snapshot every 5 tau_A; the gate window is its own
     50 tau_A, t = 66..116. Nothing else changes."""
-    base_path = BASE["m192"]
+    e = EXT[name]
+    base_path = BASE[e["base"]]
     c = yaml.safe_load((ROOT / base_path).read_text())
-    c["label"] = "fext-m192"
-    c["init"] = dict(type="file", path=EXT["parent"], keep_g=True, keep_time=True, keep_keys=True)
-    c["time"].update(t_end=EXT["t_end"], snapshot_every=EXT["snapshot_every"])
+    M = c["velocity"]["M"]
+    c["label"] = f"fext-{name}"
+    c["init"] = dict(type="file", path=e["parent"], keep_g=True, keep_time=True, keep_keys=True)
+    c["time"].update(t_end=e["t_end"], snapshot_every=e["snapshot_every"])
     c.pop("analysis", None)
-    path = CFG / "fext_m192.yaml"
-    path.write_text(f"# 05-drain-time: P1's 64^3 beta_i = 0.3, M = 192 run ({base_path}) continued from its final restart\n"
-                    f"# file (t = 66) to t = {EXT['t_end']:g}, with g, the time and the forcing keys kept, and a snapshot every "
-                    f"{EXT['snapshot_every']:g} tau_A\n# (start states for ten more forcing-off tails; check-in of 7 December "
-                    "(4), decision 2(a)). Written by\n# code/make_streaming_tail_configs.py.\n"
+    path = CFG / f"fext_{name}.yaml"
+    path.write_text(f"# 05-drain-time: P1's 64^3 beta_i = 0.3, M = {M} run ({base_path}) continued from its final restart\n"
+                    f"# file (t = 66) to t = {e['t_end']:g}, with g, the time and the forcing keys kept, and a snapshot every "
+                    f"{e['snapshot_every']:g} tau_A\n# (start states for ten more forcing-off tails; check-in of {e['checkin']}). Written by\n"
+                    "# code/make_streaming_tail_configs.py.\n"
                     + yaml.safe_dump(c, sort_keys=False))
     print(path.relative_to(ROOT))
 
 
 def main() -> None:
-    write_extension()
+    for name in EXT:
+        write_extension(name)
     for case, base_path in BASE.items():
         base = yaml.safe_load((ROOT / base_path).read_text())
         N, M = base["box"]["N"], base["velocity"]["M"]

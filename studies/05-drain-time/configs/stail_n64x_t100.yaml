@@ -1,0 +1,65 @@
+# 05-drain-time: a forcing-off tail of P1's 64^3 beta_i = 0.3, M = 64 streaming run (paper/phase-velocity-slices/configs/forced_beta0p3_m64.yaml),
+# restarted from its state at t = 100 tau_A (code/tail_states_modal.py, on the volume) with g kept and the density
+# forcing off; the Alfvenic forcing continues with seed 20261718. Written by code/make_streaming_tail_configs.py.
+box:
+  L: 1.0
+  N: 64
+diagnostics:
+  n_outer: 2
+forcing:
+  alfven:
+    eps: 0.3
+    generator: perp_lowkz
+    include_nz0: false
+    max_nz: 1
+    n_max: 2
+    n_min: 1
+    seed: 20261718
+  density:
+    eps: 0.0
+    generator: perp_lowkz
+    include_nz0: false
+    max_nz: 1
+    n_max: 2
+    n_min: 1
+    seed: 20261016
+gates:
+  balance_tol: 0.05
+  conservation_tol: 0.01
+  m_tol: 0.01
+  resolution_tol: 0.001
+  steady_tol: 0.15
+  steady_window: 4.0
+init:
+  type: file
+  path: /results/05-drain-time/stail-states-n64x/n64_t100.npz
+  keep_g: true
+  keep_time: false
+  keep_keys: false
+label: stail-n64x-t100
+stepper:
+  closure: zero
+  eta: 300.0
+  eta_z: 0.0
+  hyper_n: 6
+  hyper_r: 2
+  hyper_rz: 1
+  nu: 30*sqrt(0.5)*sqrt(0.3)
+  scheme: lawson_rk4
+time:
+  dt_max: 0.005
+  dt_rule: exact
+  limit_every: 1
+  print_every: 500
+  recompute_every: 25
+  restart_every: 1.0
+  safety: 0.8
+  safety_alfven: 0.4
+  sample_every: 20
+  snapshot_every: 4.0
+  t_end: 4.0
+velocity:
+  Lambda: -1 + 10/3 + sqrt(4 + 100/9)
+  M: 64
+  beta_i: 0.3
+  closure: zero
