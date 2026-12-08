@@ -47,7 +47,7 @@ These are measured at 64³ only, and the paper says so:
 
 **[A6], signed off by Anjor on 2026-12-07 ("Yes, I do.").** Study 05 (claims C1 and C2, accepted at its check-in of 7 December 2026) carries the passive-scalar test of result 7 to 128³ and 256³ at β_i = 0.3:
 9. A passive scalar (s = 0) in the same flows has a residence time T_ps of 2.04 ± 0.06, 2.64 ± 0.11 and 3.17 ± 0.15 τ_A at 64³, 128³ and 256³. Like T, it grows with the resolution, as hyperdissipation normalised to the grid forces.
-10. With the scalar's forcing switched off, its free energy is removed over ages 0–3 τ_A at the rate that the age model, fitted to the β_i = 0.3 streaming runs at the same resolution, infers for the streaming moments. The ratio of the two rates is 0.96 ± 0.05, 1.06 ± 0.08 and 1.05 ± 0.08 at 64³, 128³ and 256³, and each 95% interval contains 1. This bounds the difference between the two sinks at each resolution. It does not show that they are equal, and it rests on the model's map from m to age.
+10. With the scalar's forcing switched off, its free energy is removed over ages 0–3 τ_A at the rate that the age model, fitted to the β_i = 0.3 streaming runs at the same resolution, infers for the streaming moments. The ratio of the two rates is 0.96 ± 0.05, 1.06 ± 0.10 and 1.05 ± 0.09 at 64³, 128³ and 256³ (the [A7] errors; corrected at Study 05's check-in of 8 December 2026), and each 95% interval contains 1. This bounds the difference between the two sinks at each resolution. It does not show that they are equal, and it rests on the model's map from m to age.
 
 One thing is open. T has not converged. It grows by about the same amount with each doubling of the resolution up to 256³, so whether the break becomes independent of the dissipation is not settled.
 
