@@ -2,13 +2,13 @@
 
 "Phase mixing against a passive-scalar cascade: the Hermite spectrum of kinetic reduced magnetohydrodynamic turbulence". Anjor signed it off on 2026-11-26 ("argument ok"). It is written for the reframe he agreed that day.
 
-**Amended 2026-11-26 after the second referee read, for Anjor to confirm or veto on his read.** Each amendment narrows a claim and is marked [A]:
+**Amended 2026-11-26 after the second referee read ([A1]–[A4], in the order below). Signed off by Anjor on 2026-12-08 ("Yes. That's fine").** Each amendment narrows a claim and is marked [A]:
 - the prefactor of m_* is now given as a 64³ value whose size depends on the time unit;
 - the age dependence of the sink is now a property of the 64³ dissipation range;
 - the growing high-κ tail is stated;
 - the χ trend is stated together with its caveat.
 
-**Amended 2026-12-07 after the third referee read, for Anjor to confirm or veto on his read.** [A7] narrows three results:
+**Amended 2026-12-07 after the third referee read. Signed off by Anjor on 2026-12-08 ("Yes. That's fine").** [A7] narrows three results:
 - Result 1: at β_i = 0.3 the flux lies 0–2% below the model at 64³ to 128³ and 2–4% below it at 256³, with no deficit that grows with m at any resolution. "No return flux" stands; the paper now reports the offset run by run.
 - Result 2: the tail beyond 4k₁ is small at the resolutions tested but grows with the resolution, so the frozen-wavenumber test holds for the bulk of the spectrum, not for the tail.
 - Result 6: the error ±0.04 is the scatter of the block fits only. The three points scatter about the power law by about twice that (χ² = 4.5 for one degree of freedom), and fitting the β_i = 0.3 run over 2 ≤ m ≤ 32 instead of its own window raises the exponent by 0.15. The comparison with the uniform-sink model's 1.31 is therefore not decisive; the age-dependent sink accounts for most of the difference.
@@ -41,7 +41,7 @@ These hold at every resolution tested, 64³ to 256³:
 These are measured at 64³ only, and the paper says so:
 4. D⊥(m)/W(m) is independent of m, to within 20% at β_i = 1. T is its median, so this checks the model's assumption. It is not an independent prediction.
 5. The value of c_T, and with it m_*.
-6. m_* ∝ β_i^{1.09} for 0.05 ≤ β_i ≤ 0.3, at χ ≈ 1.
+6. m_* ∝ β_i^{1.09} for 0.05 ≤ β_i ≤ 0.3, at χ ≈ 1. [A7] β_i^{1.1} to β_i^{1.24}, depending on the fit range.
 7. The sink grows with the age of the free energy, as the same function of age at every β_i. [A] It switches on in the time the cascade takes to reach the dissipation range of these runs, so this is a property of the 64³ dissipation range. [A5] At 64³ a passive scalar in the same flow (s = 0) has a residence time of 2.04 ± 0.06 τ_A (block range 1.92–2.15). The age-dependent sink, fitted to the β_i = 0.1 run before the s = 0 run was made, predicts 2.09.
 8. At β_i = 0.05, m_* grows faster than χ⁻² as χ falls. [A] The η of these runs changes with χ, so the runs do not separate χ from the dissipation. This stays out of the abstract.
 
