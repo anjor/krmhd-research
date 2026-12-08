@@ -1,0 +1,66 @@
+# 05-drain-time: P1's 64^3 beta_i = 0.3, M = 192 run (paper/phase-velocity-slices/configs/forced_beta0p3_m192.yaml) continued from its final restart
+# file (t = 66) to t = 116, with g, the time and the forcing keys kept, and a snapshot every 5 tau_A
+# (start states for ten more forcing-off tails; check-in of 7 December (4), decision 2(a)). Written by
+# code/make_streaming_tail_configs.py.
+label: fext-m192
+box:
+  L: 1.0
+  N: 64
+velocity:
+  M: 192
+  Lambda: -1 + 10/3 + sqrt(4 + 100/9)
+  beta_i: 0.3
+  closure: zero
+stepper:
+  scheme: lawson_rk4
+  eta: 300.0
+  hyper_r: 2
+  nu: 30*sqrt(1/6)*sqrt(0.3)
+  hyper_n: 6
+  eta_z: 0.0
+  hyper_rz: 1
+  closure: zero
+forcing:
+  alfven:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261015
+  density:
+    eps: 0.3
+    generator: perp_lowkz
+    n_min: 1
+    n_max: 2
+    max_nz: 1
+    include_nz0: false
+    seed: 20261016
+init:
+  type: file
+  path: /results/p1-mstar/beta0p3-m192/P1_forced-beta0p3-m192_20261110_110132/restart.npz
+  keep_g: true
+  keep_time: true
+  keep_keys: true
+time:
+  t_end: 116.0
+  dt_max: 0.005
+  dt_rule: exact
+  safety: 0.8
+  safety_alfven: 0.4
+  recompute_every: 25
+  limit_every: 1
+  sample_every: 20
+  print_every: 500
+  snapshot_every: 5.0
+  restart_every: 2.0
+diagnostics:
+  n_outer: 2
+gates:
+  steady_window: 50.0
+  steady_tol: 0.15
+  balance_tol: 0.05
+  conservation_tol: 0.01
+  resolution_tol: 0.001
+  m_tol: 0.01
