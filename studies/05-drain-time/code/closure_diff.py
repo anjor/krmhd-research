@@ -8,6 +8,10 @@ the smaller ensemble's jackknife blocks - 1 degrees of freedom, as for r_dir (th
 accepted at the check-in of 7 December (4)). "Resolved" when the interval excludes 0.
 Usage (from the repository root):
     uv run python studies/05-drain-time/code/closure_diff.py <M = 64 stail_sink dir> <M = 192 stail_sink dir>
+        [--labels <first>,<second>]
+With --labels the two ensembles are named as given (the same difference between any two independent ensembles, such
+as the M = 64 tails of two windows of the forced run, check-in of 8 December, decision 2(a)); the default names are
+M = 64 and M = 192.
 Each dir holds stail_sink.json, and route_w.txt when route W was run there.
 """
 from __future__ import annotations
@@ -30,11 +34,18 @@ def route_w(d: Path) -> tuple[float, float] | None:
 
 
 def main() -> int:
-    d64, d192 = Path(sys.argv[1]), Path(sys.argv[2])
+    args = sys.argv[1:]
+    names = ["M = 64", "M = 192"]
+    if "--labels" in args:
+        k = args.index("--labels")
+        names = args[k + 1].split(",")
+        del args[k:k + 2]
+    d64, d192 = Path(args[0]), Path(args[1])
+    n1, n2 = names
     j64, j192 = (json.loads((d / "stail_sink.json").read_text()) for d in (d64, d192))
     dof = min(j64["blocks"], j192["blocks"]) - 1
     t95 = float(student_t.ppf(0.975, dof))
-    print(f"M = 64: {len(j64['tails'])} tails in {j64['blocks']} blocks; M = 192: {len(j192['tails'])} tails in "
+    print(f"{n1}: {len(j64['tails'])} tails in {j64['blocks']} blocks; {n2}: {len(j192['tails'])} tails in "
           f"{j192['blocks']} blocks; dof {dof}, t = {t95:.3f}")
     pairs = {name: ((j64["routes"][name]["gamma_perp"], j64["routes"][name]["err"]),
                     (j192["routes"][name]["gamma_perp"], j192["routes"][name]["err"])) for name in ("A'", "A")}
@@ -45,7 +56,7 @@ def main() -> int:
         delta, err = g1 - g2, (e1 ** 2 + e2 ** 2) ** 0.5
         lo, hi = delta - t95 * err, delta + t95 * err
         tag = "resolved" if lo > 0 or hi < 0 else "not resolved"
-        print(f"route {name}: <gamma_perp> {g1:.4f} +- {e1:.4f} (M = 64), {g2:.4f} +- {e2:.4f} (M = 192); "
+        print(f"route {name}: <gamma_perp> {g1:.4f} +- {e1:.4f} ({n1}), {g2:.4f} +- {e2:.4f} ({n2}); "
               f"Delta = {delta:+.4f} +- {err:.4f}, 95% {lo:+.4f} to {hi:+.4f}: {tag}")
     return 0
 

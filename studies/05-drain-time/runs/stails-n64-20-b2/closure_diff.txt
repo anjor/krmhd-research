@@ -1,0 +1,3 @@
+M = 64: 20 tails in 10 blocks; M = 192: 15 tails in 5 blocks; dof 4, t = 2.776
+route A': <gamma_perp> 0.4971 +- 0.0083 (M = 64), 0.5005 +- 0.0226 (M = 192); Delta = -0.0034 +- 0.0241, 95% -0.0702 to +0.0634: not resolved
+route A: <gamma_perp> 0.4942 +- 0.0168 (M = 64), 0.4971 +- 0.0364 (M = 192); Delta = -0.0029 +- 0.0400, 95% -0.1141 to +0.1083: not resolved
