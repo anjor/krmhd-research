@@ -1,0 +1,5 @@
+parent P1_forced-beta0p3-m192_20261110_110132,P1_fext-m192_20261208_072810: eps = 0.3060 +- 0.0069, T_st = 1.878 +- 0.028, D_nu share 0.100
+15 tails in 5 blocks of 3; scalar 5 blocks; dof 4; max |W error|/W loss 6.7e-09
+route A': S(0) = 0.964, C(0) = 0.091, S(3) = 0.2045; <gamma_tot> = 0.5290, <gamma_nu> = 0.0285, <gamma_perp> = 0.5005 +- 0.0226; <gamma_sc> = 0.4887 +- 0.0168; r_dir = 0.976 +- 0.055, 95% 0.823-1.130: bound 0.177
+route A: S(0) = 0.974, C(0) = 0.092, S(3) = 0.2066; <gamma_tot> = 0.5256, <gamma_nu> = 0.0285, <gamma_perp> = 0.4971 +- 0.0364; <gamma_sc> = 0.4834 +- 0.0422; r_dir = 0.972 +- 0.111, 95% 0.665-1.280: bound 0.335
+S_perp(a), route A': 0.5: 0.847, 1.0: 0.673, 1.5: 0.523, 2.0: 0.391, 2.5: 0.287, 3.0: 0.223

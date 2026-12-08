@@ -1,0 +1,5 @@
+parent P1_fext-m192_20261208_072810: eps = 0.2973 +- 0.0090, T_st = 1.821 +- 0.027, D_nu share 0.089
+15 tails in 15 blocks of 1; scalar 20 blocks; dof 14; max |W error|/W loss 6.7e-09
+route A': S(0) = 0.935, C(0) = 0.088, S(3) = 0.1983; <gamma_tot> = 0.5394, <gamma_nu> = 0.0285, <gamma_perp> = 0.5109 +- 0.0200; <gamma_sc> = 0.4887 +- 0.0169; r_dir = 0.957 +- 0.050, 95% 0.849-1.064: bound 0.151
+route A: S(0) = 1.003, C(0) = 0.094, S(3) = 0.2127; <gamma_tot> = 0.5160, <gamma_nu> = 0.0285, <gamma_perp> = 0.4875 +- 0.0320; <gamma_sc> = 0.4834 +- 0.0297; r_dir = 0.992 +- 0.089, 95% 0.801-1.183: bound 0.199
+S_perp(a), route A': 0.5: 0.821, 1.0: 0.653, 1.5: 0.507, 2.0: 0.379, 2.5: 0.278, 3.0: 0.216
