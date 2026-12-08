@@ -1,0 +1,12 @@
+streaming (M = 64): <gamma_perp> = 0.4971 +- 0.0077; scalar (20 tails): <gamma_sc> = 0.4887 +- 0.0169; r_dir = 0.983; dof 19, t = 2.093
+scalar split on each half's T_ps: 0.5368 +- 0.0243 (t = 10-55) against 0.4544 +- 0.0162 (t = 60-103); Delta = +0.0824 +- 0.0292, 2.8 sigma; Birge ratio 2.82
+scalar split on pooled T_ps: 0.5191 +- 0.0232 (t = 10-55) against 0.4688 +- 0.0149 (t = 60-103); Delta = +0.0503 +- 0.0275, 1.8 sigma; Birge ratio 1.83
+as measured: scalar error 0.0169; r_dir = 0.983 +- 0.037, 95% 0.905-1.061, bound 0.095; P(interval excludes 1 | r = 0.90) = 0.72, | r = 0.93) = 0.41
+scalar error scaled by the split on each half's T_ps: scalar error 0.0476; r_dir = 0.983 +- 0.097, 95% 0.780-1.186, bound 0.220; P(interval excludes 1 | r = 0.90) = 0.14, | r = 0.93) = 0.09
+scalar error scaled by the split on pooled T_ps: scalar error 0.0308; r_dir = 0.983 +- 0.064, 95% 0.849-1.117, bound 0.151; P(interval excludes 1 | r = 0.90) = 0.30, | r = 0.93) = 0.16
+streaming (M = 64): <gamma_perp> = 0.4971 +- 0.0083; scalar (20 tails): <gamma_sc> = 0.4887 +- 0.0168; r_dir = 0.983; dof 4, t = 2.776
+scalar split on each half's T_ps: 0.5368 +- 0.0243 (t = 10-55) against 0.4544 +- 0.0162 (t = 60-103); Delta = +0.0824 +- 0.0292, 2.8 sigma; Birge ratio 2.82
+scalar split on pooled T_ps: 0.5191 +- 0.0232 (t = 10-55) against 0.4688 +- 0.0149 (t = 60-103); Delta = +0.0503 +- 0.0275, 1.8 sigma; Birge ratio 1.83
+as measured: scalar error 0.0168; r_dir = 0.983 +- 0.038, 95% 0.879-1.087, bound 0.121; P(interval excludes 1 | r = 0.90) = 0.45, | r = 0.93) = 0.18
+scalar error scaled by the split on each half's T_ps: scalar error 0.0474; r_dir = 0.983 +- 0.097, 95% 0.715-1.252, bound 0.285; P(interval excludes 1 | r = 0.90) = 0.04, | r = 0.93) = 0.02
+scalar error scaled by the split on pooled T_ps: scalar error 0.0307; r_dir = 0.983 +- 0.064, 95% 0.806-1.161, bound 0.194; P(interval excludes 1 | r = 0.90) = 0.11, | r = 0.93) = 0.05
