@@ -35,3 +35,4 @@
 ## Runs in flight
 
 - `05_fext-m64_20261208_140107` (Modal A100, call fc-01M9AZART63YXS44HEXB0P6VWW): P1's 64³ M = 64 run continued to t = 116, into `gandalf-results:05-drain-time/fext-m64/`. If the session ends, resume with `uv run python paper/phase-velocity-slices/scripts/modal_chain.py studies/05-drain-time/configs/fext_m64.yaml --subdir 05-drain-time/fext-m64 --app gandalf-krmhd` (it resumes from the last restart file), and fetch with `uv run modal volume get gandalf-results 05-drain-time/fext-m64/<run folder>`.
+- `05_stail-n64x-t070 … t085_20261208_142526` (Modal A100, four 4 τ_A tails): output in `gandalf-results:05-drain-time/stails-n64x/tTTT/`; logs `studies/05-drain-time/data/stails-n64x/chain-tTTT.out`. Fetch each run folder with `uv run modal volume get gandalf-results 05-drain-time/stails-n64x/tTTT/<run folder> studies/05-drain-time/data/stails-n64x/`.
