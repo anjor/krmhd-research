@@ -1,4 +1,5 @@
 t = 20-65: 10 tails in 10 blocks; t = 70-115: 10 tails in 10 blocks; dof 9, t = 2.262
-route A': <gamma_perp> 0.5070 +- 0.0101 (t = 20-65), 0.4877 +- 0.0095 (t = 70-115); Delta = +0.0193 +- 0.0139, 95% -0.0120 to +0.0507: not resolved
-route A: <gamma_perp> 0.5079 +- 0.0149 (t = 20-65), 0.4810 +- 0.0203 (t = 70-115); Delta = +0.0269 +- 0.0252, 95% -0.0301 to +0.0839: not resolved
+shared parent: the normalisation's error (0.0040 in route A', 0.0058 in route A) is taken out of each side
+route A': <gamma_perp> 0.5070 +- 0.0092 (t = 20-65), 0.4877 +- 0.0086 (t = 70-115); Delta = +0.0193 +- 0.0126, 95% -0.0093 to +0.0479: not resolved
+route A: <gamma_perp> 0.5079 +- 0.0138 (t = 20-65), 0.4810 +- 0.0195 (t = 70-115); Delta = +0.0269 +- 0.0238, 95% -0.0270 to +0.0808: not resolved
 route W: <gamma_perp> 0.5008 +- 0.0089 (t = 20-65), 0.4797 +- 0.0087 (t = 70-115); Delta = +0.0211 +- 0.0124, 95% -0.0071 to +0.0493: not resolved

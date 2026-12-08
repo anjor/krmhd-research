@@ -8,10 +8,14 @@ the smaller ensemble's jackknife blocks - 1 degrees of freedom, as for r_dir (th
 accepted at the check-in of 7 December (4)). "Resolved" when the interval excludes 0.
 Usage (from the repository root):
     uv run python studies/05-drain-time/code/closure_diff.py <M = 64 stail_sink dir> <M = 192 stail_sink dir>
-        [--labels <first>,<second>]
+        [--labels <first>,<second>] [--shared-parent]
 With --labels the two ensembles are named as given (the same difference between any two independent ensembles, such
 as the M = 64 tails of two windows of the forced run, check-in of 8 December, decision 2(a)); the default names are
 M = 64 and M = 192.
+With --shared-parent the two ensembles were normalised by the same forced parent (the same T_st for route A', the same
+eps for route A), so that normalisation's error is common to both and cancels in Delta: it is taken out of each
+ensemble's error before the quadrature, leaving the jackknife errors (critic on the M = 64 windows, 8 December, point
+7). Route W's errors are jackknife errors only, so it is unchanged.
 Each dir holds stail_sink.json, and route_w.txt when route W was run there.
 """
 from __future__ import annotations
@@ -22,6 +26,8 @@ import sys
 from pathlib import Path
 
 from scipy.stats import t as student_t
+
+AGES = 3.0   # tau_A: the ages 0..3 over which <gamma_perp> is averaged (stail_sink.py's A)
 
 
 def route_w(d: Path) -> tuple[float, float] | None:
@@ -36,6 +42,9 @@ def route_w(d: Path) -> tuple[float, float] | None:
 def main() -> int:
     args = sys.argv[1:]
     names = ["M = 64", "M = 192"]
+    shared = "--shared-parent" in args
+    if shared:
+        args.remove("--shared-parent")
     if "--labels" in args:
         k = args.index("--labels")
         names = args[k + 1].split(",")
@@ -49,6 +58,15 @@ def main() -> int:
           f"{j192['blocks']} blocks; dof {dof}, t = {t95:.3f}")
     pairs = {name: ((j64["routes"][name]["gamma_perp"], j64["routes"][name]["err"]),
                     (j192["routes"][name]["gamma_perp"], j192["routes"][name]["err"])) for name in ("A'", "A")}
+    if shared:
+        if j64["parent"] != j192["parent"]:
+            raise SystemExit(f"--shared-parent: the parents differ ({j64['parent']} against {j192['parent']})")
+        pr = j64["parent_rates"]
+        common = {"A'": pr["T_st_err"] / pr["T_st"] / AGES, "A": pr["eps_err"] / pr["eps"] / AGES}
+        pairs = {name: ((g1, (e1 ** 2 - common[name] ** 2) ** 0.5), (g2, (e2 ** 2 - common[name] ** 2) ** 0.5))
+                 for name, ((g1, e1), (g2, e2)) in pairs.items()}
+        print(f"shared parent: the normalisation's error ({common["A'"]:.4f} in route A', {common['A']:.4f} in route A) "
+              "is taken out of each side")
     w64, w192 = route_w(d64), route_w(d192)
     if w64 and w192:
         pairs["W"] = (w64, w192)
