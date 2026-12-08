@@ -9,7 +9,8 @@ S(tau) = [D_perp + D_nu](tau)/eps (step 6), and with C(tau) = D_nu(tau)/eps the 
 <gamma_perp> = -ln S_perp(3)/3, and r_dir = <gamma_sc>/<gamma_perp> (step 10).
 The rates are averaged over bins of width 2 DD about each age on a grid of spacing 2 DD (one-sided at age 0), and the
 integral is the sum of (C_{k+1} - C_k) over the mean of S at the two ends, on the ensemble sums.
-  Route A': eps_eff = sum_i W_i(0) / (n T_st), with T_st = <W>/eps of the forced parent over its final 50 tau_A: each
+  Route A': eps_eff = sum_i W_i(0) / (n T_st), with T_st = <W>/eps of the forced parent over its final 50 tau_A (pooled
+            with its continuation's 50 tau_A when the tails start from both): each
             tail's own content at the switch-off as a control variate, as the scalar's route A'. The integral does not
             depend on T_st; -ln S(3) does, so T_st's block error enters <gamma_perp> as (dT_st/T_st)/3.
   Route A:  eps of the forced parent over its window; its block error enters as (d eps/eps)/3.
@@ -20,7 +21,7 @@ excludes 1, otherwise the bound it sets on |r_dir - 1| (acceptance.yaml, age_sin
 Age by age: S_perp(a) and S(a) at a = 0.5, 1, ..., 3, and, given the scalar's tail folders with --scalar-runs, the
 scalar's S_sc(a) = T_ps sum_i D_i(a) / sum_i W0_i(0) on the same bins.
 Usage (from the repository root):
-    uv run python studies/05-drain-time/code/stail_sink.py <parent run dir> <scalar tail_sink.json> <out dir>
+    uv run python studies/05-drain-time/code/stail_sink.py <parent run dir[,its continuation]> <scalar tail_sink.json> <out dir>
         [--block K] [--scalar-runs <dir with the scalar tails' run folders>] <tail run dir> [<tail run dir> ...]
 Writes <out dir>/stail_sink.json and <out dir>/stail_sink.{pdf,png}.
 """
@@ -46,24 +47,30 @@ def load_ts(run_dir: Path) -> dict:
     return {k[4:]: z[k] for k in z.files if k.startswith("ts__")}
 
 
-def parent_rates(run_dir: Path) -> dict:
-    """eps (injection into W) and T_st = <W>/eps over the parent's final WINDOW tau_A, with block errors."""
-    ts = load_ts(run_dir)
-    t = ts["t"]
-    sel = t >= t[-1] - WINDOW
-    dt, inj, W = ts["acc_sum_dt"][sel], ts["acc_inj_g"][sel], ts["pWm"][sel].sum(1)
+def parent_rates(run_dirs: list[Path]) -> dict:
+    """eps (injection into W) and T_st = <W>/eps over the final WINDOW tau_A of the forced parent, with block errors.
+    The parent is one run folder, or a run and its continuation (the 64^3 M = 192 run and configs/fext_m192.yaml):
+    then each folder's final WINDOW tau_A are pooled, which for the continuation spans the start times of all the
+    tails, and each folder gives PARENT_BLOCKS blocks."""
+    dt, inj, W, Dp, Dn, eb, tb = [], [], [], [], [], [], []
+    for run_dir in run_dirs:
+        ts = load_ts(run_dir)
+        t = ts["t"]
+        sel = t >= t[-1] - WINDOW
+        d, i, w = ts["acc_sum_dt"][sel], ts["acc_inj_g"][sel], ts["pWm"][sel].sum(1)
+        dt.append(d); inj.append(i); W.append(w)
+        Dp.append(ts["acc_loss_eta"][sel].sum()); Dn.append(ts["acc_loss_nu"][sel].sum())
+        edges = np.linspace(t[sel][0], t[sel][-1] + 1e-9, PARENT_BLOCKS + 1)
+        for lo, hi in zip(edges[:-1], edges[1:]):
+            b = (t[sel] >= lo) & (t[sel] < hi)
+            e = i[b].sum() / d[b].sum()
+            eb.append(e)
+            tb.append(np.sum(w[b] * d[b]) / d[b].sum() / e)
+    dt, inj, W = np.concatenate(dt), np.concatenate(inj), np.concatenate(W)
     eps = float(inj.sum() / dt.sum())
     Wbar = float(np.sum(W * dt) / dt.sum())
-    edges = np.linspace(t[sel][0], t[sel][-1] + 1e-9, PARENT_BLOCKS + 1)
-    eb, tb = [], []
-    for lo, hi in zip(edges[:-1], edges[1:]):
-        b = (t[sel] >= lo) & (t[sel] < hi)
-        e = inj[b].sum() / dt[b].sum()
-        eb.append(e)
-        tb.append(np.sum(W[b] * dt[b]) / dt[b].sum() / e)
     se = lambda x: float(np.std(x, ddof=1) / np.sqrt(len(x)))  # noqa: E731
-    Dp = float(ts["acc_loss_eta"][sel].sum() / dt.sum())
-    Dn = float(ts["acc_loss_nu"][sel].sum() / dt.sum())
+    Dp, Dn = float(sum(Dp) / dt.sum()), float(sum(Dn) / dt.sum())
     return dict(eps=eps, eps_err=se(eb), T_st=Wbar / eps, T_st_err=se(tb), D_perp=Dp, D_nu=Dn, nu_share=Dn / (Dp + Dn))
 
 
@@ -128,7 +135,8 @@ def verdict(r: float, err: float, dof: int) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("parent", type=Path)
+    ap.add_argument("parent", help="the forced parent's run folder, or folders joined by commas (a run and its "
+                    "continuation)")
     ap.add_argument("scalar_json", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("runs", type=Path, nargs="+")
@@ -137,7 +145,8 @@ def main() -> int:
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
 
-    par = parent_rates(a.parent)
+    parents = [Path(x) for x in a.parent.split(",")]
+    par = parent_rates(parents)
     tails = sorted((tail(r) for r in a.runs), key=lambda s: int(re.search(r"-t(\d+)_", s["name"]).group(1)))
     n = len(tails)
     blocks = [tails[k:k + a.block] for k in range(0, n, a.block)]
@@ -164,7 +173,7 @@ def main() -> int:
                             S_profile={str(p): float(np.interp(p, est["ages"], est["S"])) for p in PROFILE})
         if name == "A'":
             curve = est
-    res = dict(parent=a.parent.name, parent_rates=par, block=a.block, blocks=len(blocks), tails=[s["name"] for s in tails],
+    res = dict(parent=",".join(x.name for x in parents), parent_rates=par, block=a.block, blocks=len(blocks), tails=[s["name"] for s in tails],
                scalar_json=str(a.scalar_json), scalar_blocks=sc_blocks, dof=dof, routes=routes,
                budget_max_err_over_loss=max(s["errW"] / s["lossW"] for s in tails))
     if a.scalar_runs is not None:
@@ -174,7 +183,7 @@ def main() -> int:
                                          for p, v in zip(PROFILE, Ssc)}
     (a.out / "stail_sink.json").write_text(json.dumps(res, indent=1) + "\n")
 
-    print(f"parent {a.parent.name}: eps = {par['eps']:.4f} +- {par['eps_err']:.4f}, T_st = {par['T_st']:.3f} +- "
+    print(f"parent {res['parent']}: eps = {par['eps']:.4f} +- {par['eps_err']:.4f}, T_st = {par['T_st']:.3f} +- "
           f"{par['T_st_err']:.3f}, D_nu share {par['nu_share']:.3f}")
     print(f"{n} tails in {len(blocks)} blocks of {a.block}; scalar {sc_blocks} blocks; dof {dof}; "
           f"max |W error|/W loss {res['budget_max_err_over_loss']:.1e}")

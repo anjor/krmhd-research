@@ -14,7 +14,7 @@ scalar tail_sink.json's T_ps: <W_0>/<inj> past the spin-up). <W_0>/eps_cfg over 
 printed beside it: the 64^3 scalar parent injected 11% above eps_cfg over that window, so that reading is biased there.
 r_dir = <gamma_sc>/<gamma_perp>. Errors: jackknife over single tails, each side, in quadrature.
 Usage (from the repository root):
-    uv run python studies/05-drain-time/code/stail_route_w.py <streaming parent dir> <streaming tail config> \\
+    uv run python studies/05-drain-time/code/stail_route_w.py <streaming parent dir[,its continuation]> <streaming tail config> \\
         <scalar parent dir> <scalar tail_sink.json> <data root> <tail run dir> [<tail run dir> ...]
 The streaming tail config gives nu, n, M and eps_cfg; the scalar tail_sink.json gives the names of the scalar's tails,
 found under <data root>. Prints one line per side and r_dir.
@@ -38,16 +38,23 @@ def ts_of(run: Path) -> dict:
     return {k[4:]: np.asarray(z[k]) for k in z.files if k.startswith("ts__")}
 
 
-def parent_T(run: Path, m_only0: bool) -> float:
+def parent_T(runs: list[Path], m_only0: bool) -> float:
     """<W>/eps_cfg over the parent's final WINDOW tau_A, time-weighted by the sample spacing, with eps_cfg the
-    configured density-forcing rate in the parent's own record (<run>/<run>.json, config.forcing.density.eps)."""
-    eps_cfg = float(json.loads((run / f"{run.name}.json").read_text())["config"]["forcing"]["density"]["eps"])
-    ts = ts_of(run)
-    t = ts["t"]
-    W = ts["pWm"][:, 0] if m_only0 else ts["pWm"].sum(axis=1)
-    keep = t >= t[-1] - WINDOW
-    tk, Wk = t[keep], W[keep]
-    return float(np.trapezoid(Wk, tk) / (tk[-1] - tk[0]) / eps_cfg)
+    configured density-forcing rate in the parent's own record (<run>/<run>.json, config.forcing.density.eps). For a
+    run and its continuation, given as two folders, the two windows are pooled."""
+    num, den, eps = 0.0, 0.0, set()
+    for run in runs:
+        eps.add(float(json.loads((run / f"{run.name}.json").read_text())["config"]["forcing"]["density"]["eps"]))
+        ts = ts_of(run)
+        t = ts["t"]
+        W = ts["pWm"][:, 0] if m_only0 else ts["pWm"].sum(axis=1)
+        keep = t >= t[-1] - WINDOW
+        tk, Wk = t[keep], W[keep]
+        num += float(np.trapezoid(Wk, tk))
+        den += float(tk[-1] - tk[0])
+    if len(eps) != 1:
+        raise SystemExit(f"the parent's folders configure different injection rates: {sorted(eps)}")
+    return num / den / eps.pop()
 
 
 def on_grid(run: Path, grid: np.ndarray, rates: np.ndarray | None) -> tuple[np.ndarray, np.ndarray]:
@@ -86,7 +93,8 @@ def side(runs: list[Path], T: float, rates: np.ndarray | None) -> tuple[float, f
 
 
 def main() -> int:
-    par, cfg_path, sc_par, sc_json, root = (Path(x) for x in sys.argv[1:6])
+    par = [Path(x) for x in sys.argv[1].split(",")]
+    cfg_path, sc_par, sc_json, root = (Path(x) for x in sys.argv[2:6])
     runs = [Path(x) for x in sys.argv[6:]]
     cfg = yaml.safe_load(cfg_path.read_text())
     M = int(cfg["velocity"]["M"])
@@ -102,7 +110,7 @@ def main() -> int:
     sc_runs = [found[x] for x in sc["tails"]]
     T_sc = float(sc["T_ps"])
     gs, es, ns = side(sc_runs, T_sc, None)
-    T_w = parent_T(sc_par, m_only0=True)
+    T_w = parent_T([sc_par], m_only0=True)
     gw = side(sc_runs, T_w, None)[0]
     print(f"scalar, with <W_0>/eps_cfg over its parent's final 50 tau_A instead: T_ps = {T_w:.3f}, <gamma_sc> = {gw:.4f}")
     r = gs / g
