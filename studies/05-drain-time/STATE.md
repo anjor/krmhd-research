@@ -28,4 +28,4 @@
 
 ## Runs in flight
 
-- `05_fext-m192_20261208_071920`: P1's 64³ M = 192 run continued from t = 66 to 116 on the B200 (`configs/fext_m192.yaml`), the start states for ten more M = 192 tails. Chain: `uv run python paper/phase-velocity-slices/scripts/modal_chain.py studies/05-drain-time/configs/fext_m192.yaml --subdir 05-drain-time/fext-m192 --app gandalf-krmhd-b200-cu13` (a rerun of the same command resumes it in place). Fetch: `modal volume get gandalf-results 05-drain-time/fext-m192/P1_fext-m192_20261208_071938`.
+- `05_fext-m192_20261208_072531`: P1's 64³ M = 192 run continued from t = 66 to 116 on the A100 (`configs/fext_m192.yaml`), the start states for ten more M = 192 tails (the B200 try, `05_fext-m192_20261208_071920`, was stopped: too slow). Chain: `uv run python paper/phase-velocity-slices/scripts/modal_chain.py studies/05-drain-time/configs/fext_m192.yaml --subdir 05-drain-time/fext-m192-a100 --app gandalf-krmhd` (a rerun of the same command resumes it in place). Fetch the time series: `uv run python studies/05-drain-time/code/fetch_runs.py studies/05-drain-time/data/fext-m192 05-drain-time/fext-m192-a100`.
