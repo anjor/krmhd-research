@@ -6,7 +6,7 @@ This note says where the study's three accepted claims bear on P1 (`paper/phase-
 
 - **C1** (the scalar's residence time T_ps at 64³, 128³ and 256³) is already in P1 as result 9 and in §7.5, with the same numbers. Two small gaps: the s = 0 runs are in `tab:checks` but not in `tab:runs`, and P1 gives no upper bracket on the errors.
 - **C2** (the ratio r, which rests on P1's map from m to age) is already in P1 as result 10, §7.5, the scorecard and the introduction, with the numbers for neighbouring tails grouped. ARGUMENT.md contradicts itself on its errors.
-- **C3** (the same ratio measured without the map, r_dir) is not in P1. It bears on six places: it removes the dependence on the map that §7.5, result 10 and the scorecard state; it tests the map's γ(ϑ) directly at 64³ and 128³; it narrows the list of causes in §7.5; it brings the prior work that the C3 referee named; and it needs the hypercollisions' share of the loss, which P1 does not give at β_i = 0.3. This stretch's update to C3, from 15 tails at M = 192, finds no dependence of the 64³ result on the closure, within about 0.06 in ⟨γ⊥⟩. The update is not yet accepted (below).
+- **C3** (the same ratio measured without the map, r_dir) is not in P1. It bears on six places: it removes the dependence on the map that §7.5, result 10 and the scorecard state; it tests the map's γ(ϑ) directly at 64³ and 128³; it narrows the list of causes in §7.5; it brings the prior work that the C3 referee named; and it needs the hypercollisions' share of the loss, which P1 does not give at β_i = 0.3. This stretch's update to C3, from 15 tails at M = 192, resolves no dependence of the 64³ result on the closure: |Δ| ≲ 0.06 in ⟨γ⊥⟩ at 95%. The update is not yet accepted (below).
 
 ## C1: the scalar's residence time
 
@@ -38,7 +38,7 @@ Suggestion:
 
 ## C3: the ratio measured directly, without the map
 
-C3: over ages 0–3 τ_A, from forcing-off tails of the β_i = 0.3 streaming runs themselves, r_dir = ⟨γ_sc⟩/⟨γ⊥⟩ = 0.962 ± 0.040 at 64³ with M = 64 (95% 0.873–1.052), 0.976 ± 0.052 at 64³ with M = 192 (0.866–1.087; 15 tails, this stretch's update, not yet accepted), and 1.026 ± 0.069 at 128³ (0.833–1.218). Each interval contains 1. The two 64³ cases bound |r_dir − 1| at the size of the departure the setup referee expects, about 0.1–0.15. It is not a finding of equality. P1 has none of this.
+C3: over ages 0–3 τ_A, from forcing-off tails of the β_i = 0.3 streaming runs themselves, r_dir = ⟨γ_sc⟩/⟨γ⊥⟩ = 0.962 ± 0.040 at 64³ with M = 64 (95% 0.873–1.052), 0.976 ± 0.052 at 64³ with M = 192 (0.866–1.087; 15 tails, this stretch's update, not yet accepted), and 1.026 ± 0.069 at 128³ (0.833–1.218). Each interval contains 1. The 64³ M = 64 case bounds |r_dir − 1| at the size of the departure the setup referee expects, about 0.1–0.15. The M = 192 case does so only with its 15 tails pooled over two windows that disagree; with the error scaled by that disagreement its bound is about 0.24. It is not a finding of equality. P1 has none of this.
 
 Where it bears, and what I would change:
 
@@ -48,7 +48,7 @@ Where it bears, and what I would change:
 
 6. **The list of causes** (`sections/07-simulations.tex:201`). P1 lists four causes of a difference that the comparison does not separate: the streaming itself, the hyperresistive breaking of frozen flux, the κ-weighting of the sink by the map from m to age, and the hypercollisions' selection of the survivors. C3 removes the third, since it uses no map. It does not separate the other three. Its estimator takes the hypercollisions' share out of the budget, but not their selection of the survivors.
 
-7. **The power of the test** (`sections/01-intro.tex:22`, "allows a difference of up to a third"). The setup referee's rough estimate of the departure that streaming along tangled field lines gives is |r_dir − 1| ≈ O(β_i/2) ≈ 0.1–0.15, with the sign not fixed. C3's two 64³ bounds (0.13 at M = 64, and 0.13 at M = 192 with the update) are at that size. C2's bounds and C3's at 128³ are about twice it. If the paper takes C3, the introduction could say that the 64³ cases reach the size of the expected departure, and that the others could not have seen it. That is the honest form of "a difference of up to a third". `sections/06-twochannel.tex:13` already gives the physical reason a departure is possible (Rechester & Rosenbluth 1978), so the estimate would sit naturally there or in §7.5.
+7. **The power of the test** (`sections/01-intro.tex:22`, "allows a difference of up to a third"). The setup referee's rough estimate of the departure that streaming along tangled field lines gives is |r_dir − 1| ≈ O(β_i/2) ≈ 0.1–0.15, with the sign not fixed. Only C3's 64³ M = 64 bound (0.13) is firmly at that size; the M = 192 bound is 0.13 only with its two windows pooled, and about 0.24 otherwise. C2's bounds and C3's at 128³ are about twice it. If the paper takes C3, the introduction could say that one case reaches the size of the expected departure, and that the others could not have seen it. That is the honest form of "a difference of up to a third". `sections/06-twochannel.tex:13` already gives the physical reason a departure is possible (Rechester & Rosenbluth 1978), so the estimate would sit naturally there or in §7.5.
 
 8. **Prior work** (`sections/06-twochannel.tex:13`, `sections/07-simulations.tex:201`, `sections/08-discussion.tex:12`; ARGUMENT.md "What is new"). The referee on C3 named the qualitative precedent: Schekochihin et al. (2016, JPP 82, 905820212) and Parker et al. (2016) find in drift-kinetics that the echo suppresses phase mixing and the free energy cascades to small perpendicular scales; Meyrand et al. (2019, PNAS 116, 1185) find the same in collisionless turbulence, with the compressive fluctuations cascading like a fluid passive scalar. None gives a sink rate by age or this ratio. P1 cites Meyrand et al. (2019) for the echo and the parallel cascade and Schekochihin et al. (2016) for the functional form, but not for this point. The passive-scalar passage would be stronger with them cited as the qualitative result that the s = 0 runs make quantitative. I have not opened these papers; the referee read the abstracts and knew Meyrand et al. from the literature.
 
@@ -62,14 +62,14 @@ C3's update of 8 December adds ten forcing-off tails to the five at M = 192. The
 
 From 15 tails, ⟨γ⊥⟩ = 0.501 ± 0.020 at M = 192, against 0.508 ± 0.011 at M = 64. The difference is +0.007 ± 0.023, with a 95% interval of −0.045 to +0.059. Route W gives +0.017 ± 0.022.
 
-So at 64³ a change of closure that cuts the hypercollisions' share of the loss from 27% to 10% moves ⟨γ⊥⟩ by no more than about 0.06 (12%) at 95%. r_dir at M = 192 is 0.976 ± 0.052 (0.866–1.087).
+So at 64³ no effect is resolved of a change of closure that cuts the hypercollisions' share of the loss from 27% to 10%: |Δ| ≲ 0.06 (12% of ⟨γ⊥⟩) at 95% under the tail-to-tail errors, and about 0.13 with the error scaled by the split below. r_dir at M = 192 is 0.976 ± 0.052 (0.866–1.087).
 
 Three things limit this:
 - It is a check of how sensitive ⟨γ⊥⟩ is to the closure. It does not separate the hypercollisions' selection of the survivors from the physics, since the change of M also changes the echo return and the flow.
 - It says nothing about 128³, where the share is 38%.
-- The two groups of M = 192 tails disagree at 2–3σ. The first five give 0.446 ± 0.032 and the ten new ones 0.542 ± 0.016. The forced run's T_st also falls 6% between its two 50 τ_A windows. So the run varies on times of about 50 τ_A, and the pooled error may be somewhat low.
+- The two groups of M = 192 tails disagree at 2–3σ. The first five give 0.446 ± 0.032 and the ten new ones 0.542 ± 0.016. The forced run's T_st also falls 6% between its two 50 τ_A windows. The cause is not determined: the flow amplitude is the same in both groups, and one start state (t030) carries much of the split. So the pooled error may be low, and a firm statement on the closure needs about four times the tails.
 
-For P1 this changes suggestion 9. If the paper takes C3, one sentence can give the closure check: the 64³ result is the same at M = 64 and M = 192 to within the error. It would sit with the hypercollisions' shares.
+For P1 this changes suggestion 9. If the paper takes C3, one sentence can give the closure check: no difference between M = 64 and M = 192 is resolved at 64³, |Δ| ≲ 0.06 in ⟨γ⊥⟩. It would sit with the hypercollisions' shares.
 
 The update's verdicts are in `claims.md`, C3, and it is the PI's to accept.
 
