@@ -4211,12 +4211,12 @@ numbers:
     note: route A' mean perpendicular sink of the streaming tails over ages 0-3 tau_A (C3)
   - id: A8-dir-agefit
     tex: '07'
-    at: 'fitted on the same grids give 0.511 and 0.372'
-    value: ['0.511', '0.372']
+    at: 'fitted on the same grids give $0.511\pm0.018$ and $0.372\pm0.016$'
+    value: ['0.511', '0.018', '0.372', '0.016']
     from: {json: studies/05-drain-time/runs/age_fit_blocks.json, key: 'P1_forced-beta0p3-m64_20261018_144656'}
     with:
       n128: {json: studies/05-drain-time/runs/age_fit_blocks.json, key: 'P1_forced-beta0p3-n128_20261018_184515'}
-    expr: "[x['mean_gamma'], n128['mean_gamma']]"
+    expr: "[x['mean_gamma'], x['err'], n128['mean_gamma'], n128['err']]"
     note: mean rate over ages 0-3 tau_A of the gamma(theta) fitted to D_perp(m)/W(m) of the beta_i = 0.3, M = 64 runs
   - id: A8-dir-r
     tex: '07'
@@ -4247,23 +4247,16 @@ numbers:
     value: '2.8'
     from: {text: studies/05-drain-time/runs/scalar-n64-split/scalar_split.txt, regex: 'split on each half.s T_ps: .*?, ([\d.]+) sigma'}
     note: the scalar's 20 tails, t = 10-55 against t = 60-103, each on its own half's T_ps
-  - id: A8-beta-half
-    tex: '07'
-    at: '=\beta_i/2$, 0.15 here'
-    value: '0.15'
-    from: {json: runs}
-    expr: "max(r['beta'] for r in x.values() if r['N'] == 256) / 2"
-    note: beta_i/2 at the beta_i = 0.3 of the tails (the setup referee's estimate, Study 05 reviews/2026-12-07-referee-streaming-tails-setup-r2.md)
   - id: A8-nu-share
-    tex: '07'
-    at: 'the hypercollisions take 27\% of the loss of free energy at $64^3$ and 38\% at $128^3$'
+    tex: 'D'
+    at: 'the hypercollisions take 27\% of the loss of free energy in the forced run at $64^3$ and 38\% at $128^3$'
     value: ['27', '38']
     from: {json: studies/05-drain-time/runs/stails-n64-20/stail_sink.json, key: parent_rates}
     with:
       n128: {json: studies/05-drain-time/runs/stails-n128-b2/stail_sink.json, key: parent_rates}
     expr: "[100 * x['nu_share'], 100 * n128['nu_share']]"
   - id: A8-m192
-    tex: '07'
+    tex: 'D'
     at: 'raising $M$ to 192 cuts their share to 10\%'
     value: ['192', '10']
     from: {json: runs}
@@ -4271,8 +4264,8 @@ numbers:
       m192: {json: studies/05-drain-time/runs/stails-m192-15/stail_sink.json, key: parent_rates}
     expr: "[max(r['M'] for r in x.values() if r['N'] == 64 and r['beta'] == 0.3), 100 * m192['nu_share']]"
   - id: A8-closure
-    tex: '07'
-    at: 'unchanged to within 0.05 at 95\%'
+    tex: 'D'
+    at: 'unchanged to within $0.05\,\tau_A^{-1}$ at 95\%'
     value: ['0.05', '95']
     from: {text: studies/05-drain-time/runs/stails-n64-20/closure_diff.txt, regex: "route A': .*?, (\\d+)% (-?[\\d.]+) to \\+([\\d.]+)"}
     expr: '[max(abs(x[1]), abs(x[2])), x[0]]'
@@ -4291,7 +4284,16 @@ numbers:
     note: snapshot-paired R/R_mod over 2 <= m <= 7 in every run
   - id: A9-offset-3
     tex: '07'
-    at: 'A uniform return flux of about 3\% would give such'
+    at: 'A uniform return flux of about 3\% would give such an offset, and so would a bias of about 3\%'
+    value: ['3', '3']
+    cmp: approx
+    tol: 0.6
+    from: {json: data/h1_noecho_spread.json, key: b03_N256}
+    expr: "[100 * (1 - (x['r8'] + x['rtop']) / 2)] * 2"
+    note: the offset of R/R_mod below 1 at 256^3, beta_i = 0.3 (mean of m = 8 and m = 32)
+  - id: A9-offset-3-intro
+    tex: '01'
+    at: 'A uniform deficit grows with the resolution, to about 3\% at $256^3$'
     value: '3'
     cmp: approx
     tol: 0.6
@@ -5603,7 +5605,7 @@ numbers:
     expr: (x['predicted']['age_sink_T_ps'] - x['T_ps']) / x['blocks']['T_ps_se']
   - id: D-tail-spacing
     tex: '07'
-    at: taken about $5\,\tau_A$ apart
+    at: taken about $5\,\tau_A$ apart, we
     value: '5'
     from:
       yaml: configs/forced_s0dt.yaml
@@ -5614,6 +5616,77 @@ numbers:
         regex: TIMES = list\(range\(\d+, \d+, (\d+)\)\)
     expr: x if x == n128 else float('nan')
     note: start states every 5 tau_A (64^3, the s = 0 run's snapshots; 128^3 and 256^3, TIMES); at 64^3 the last start is t = 103, 3 tau_A after t = 100
+  - id: D-tail-spacing-D
+    tex: 'D'
+    at: 'taken about $5\,\tau_A$ apart. In each tail'
+    value: '5'
+    from:
+      yaml: configs/forced_s0dt.yaml
+      key: time.snapshot_every
+    with:
+      n128:
+        text: studies/05-drain-time/code/make_tail_configs_n.py
+        regex: TIMES = list\(range\(\d+, \d+, (\d+)\)\)
+    expr: x if x == n128 else float('nan')
+    note: start states every 5 tau_A (64^3, the s = 0 run's snapshots; 128^3 and 256^3, TIMES); at 64^3 the last start is t = 103, 3 tau_A after t = 100
+  - id: A8-dir-sigma
+    tex: '07'
+    at: 'within 0.7 standard errors of the direct values'
+    value: '0.7'
+    from: {json: studies/05-drain-time/runs/stails-n64-20/stail_sink.json, key: ['routes', "A'"]}
+    with:
+      n128: {json: studies/05-drain-time/runs/stails-n128-b2/stail_sink.json, key: ['routes', "A'"]}
+      a64: {json: studies/05-drain-time/runs/age_fit_blocks.json, key: 'P1_forced-beta0p3-m64_20261018_144656'}
+      a128: {json: studies/05-drain-time/runs/age_fit_blocks.json, key: 'P1_forced-beta0p3-n128_20261018_184515'}
+    expr: "max(abs(a64['mean_gamma'] - x['gamma_perp']) / math.hypot(a64['err'], x['err']), abs(a128['mean_gamma'] - n128['gamma_perp']) / math.hypot(a128['err'], n128['err']))"
+    note: difference of the fitted and direct mean streaming rates over 0-3 tau_A in units of their combined error (0.73 at 64^3, 0.68 at 128^3)
+  - id: A8-scalar-split-2
+    tex: '07'
+    at: 'error multiplied by 2.8, the bound'
+    value: '2.8'
+    from: {text: studies/05-drain-time/runs/scalar-n64-split/scalar_split.txt, regex: 'split on each half.s T_ps: .*?, ([\d.]+) sigma'}
+  - id: A8-fit-bound-cap
+    tex: '07'
+    at: 'upper bound of the fit, $20\,\tau_A$'
+    value: '20'
+    from: {text: studies/05-drain-time/code/age_fit.py, regex: 'bounds=\(\[([\d.]+), ([\d.]+), ([\d.]+)\], \[([\d.]+), ([\d.]+), ([\d.]+)\]\)'}
+    expr: x[5]
+  - id: A8-fit-bounds-D
+    tex: 'D'
+    at: 'with $0\le\gamma_0,\gamma_1\le3\,\tau_A^{-1}$ and $0.01\le\vartheta_c\le20\,\tau_A$'
+    value: ['3', '0.01', '20']
+    from: {text: studies/05-drain-time/code/age_fit.py, regex: 'bounds=\(\[([\d.]+), ([\d.]+), ([\d.]+)\], \[([\d.]+), ([\d.]+), ([\d.]+)\]\)'}
+    expr: '[x[3], x[2], x[5]]'
+  - id: A8-agemap-scales
+    tex: 'D'
+    at: 'rescaling every age of the model by 0.8 and 1.25'
+    value: ['0.8', '1.25']
+    from: {text: studies/05-drain-time/reviews/2026-12-07-referee-c2-age-sink-r1/agemap.py, regex: 'for f in \[([\d.]+), 1\.0, ([\d.]+)\]'}
+    expr: '[x[0], x[1]]'
+    note: agemap.py scales s by f = 0.8 and 1.25, which rescales every model age by 1/f (1.25 and 0.8)
+  - id: A8-m192-15
+    tex: 'D'
+    at: 'That rests on 15 tails'
+    value: '15'
+    from: {json: studies/05-drain-time/runs/stails-m192-15/stail_sink.json, key: tails}
+    expr: len(x)
+  - id: A8-ages-D1
+    tex: 'D'
+    at: '-\ln S_\perp(3\,\tau_A)/(3\,\tau_A)'
+    value: ['3', '3']
+    from: {json: studies/05-drain-time/runs/tails-n128/tail_sink.json, key: 'ages[1]'}
+    expr: '[x, x]'
+  - id: A8-ages-D2
+    tex: 'D'
+    at: 'mean rate over ages up to $3\,\tau_A$ is the scatter'
+    value: '3'
+    from: {json: studies/05-drain-time/runs/tails-n128/tail_sink.json, key: 'ages[1]'}
+  - id: A8-95-D
+    tex: 'D'
+    at: 'The 95\% intervals of the ratio use the $t$ distribution'
+    value: '95'
+    from: {text: studies/05-drain-time/code/stail_sink.py, regex: 'student_t\.ppf\(([\d.]+), dof\)'}
+    expr: (2 * x - 1) * 100
   - id: D-tail-ages
     tex: '07'
     at: 'over ages up to $3\,\tau_A$, which hold 81\%, 76\% and 68\% of the scalar''s residence at $64^3$, $128^3$ and $256^3$. There we compare the scalar''s mean rate $\langle\gamma\rangle=-\ln S(3\,\tau_A)/(3\,\tau_A)$'
@@ -5670,7 +5743,7 @@ numbers:
     note: route A', jackknife over blocks of two tails (tails-n256-b2)
   - id: D-tail-95
     tex: '07'
-    at: 'Each 95\% interval, from the $t$ distribution for five groups, contains 1'
+    at: 'Each 95\% interval contains 1, and they allow'
     value: '95'
     from:
       text: studies/05-drain-time/code/tail_sink.py
@@ -5686,7 +5759,7 @@ numbers:
     expr: (2 * x - 1) * 100
   - id: D-tail-contains1
     tex: '07'
-    at: 'Each 95\% interval, from the $t$ distribution for five groups, contains 1'
+    at: 'Each 95\% interval contains 1, and they allow'
     value: '1'
     tol: 0
     from:
@@ -5831,14 +5904,6 @@ numbers:
       script: analysis/h1_beta_exponent_range.py
       regex: 'with m_\* = [\d.]+ \(fit over 2\.\.32\) at beta_i = 0\.3: exponent ([\d.]+)'
     note: the exponent of the weighted fit with m_* = 30.1 (fit over 2 <= m <= 32) at beta_i = 0.3 (stdout of h1_beta_exponent_range.py, local data only)
-  - id: R3-s0n-band-edge
-    tex: '07'
-    at: lies at $k_\perp\le8\,k_1$, mostly in the forcing shells
-    value: '8'
-    from:
-      text: studies/05-drain-time/reviews/2026-12-07-referee-c1-tps-r1/spectra.py
-      regex: bands = \[\(0, 1\), \(2, 2\), \(3, 4\), \(5, (\d+)\), \(9, 16\)
-    note: the upper edge of the shell bands n <= 8 (k_perp = n k_1) against n >= 9 in the referee's split of W_0 by k_perp (spectra.py)
   - id: R3-tail-share
     tex: '07'
     at: which hold 81\%, 76\% and 68\% of the scalar's residence
@@ -6147,6 +6212,10 @@ equations:
     kind: checked
     scripts: [derivations/truncated/t4_dictionary.py, derivations/dynamics/d06_tilt_kz_decomposition.py, derivations/model/m1_uniform_sink.py, derivations/model/m4_age_sink.py]
     note: 'checks: t4 ''C2 GANDALF operator, outgoing closure, M = 600: W(m) -> eps_W/(|k| s sqrt(2m)) ...; Lam = inf matches Kanekar (4.10) exactly'' (forced linear hierarchy with GANDALF''s operator -i s k A, Lyapunov steady state, W = p_m C_mm, injection p_0 q, at 1/T = 0 and nu = 0). d06 ''T1 ... Pi_m = (2 lam/t) e^-lam lam^m/m!'' with the Fourier flux Pi_m(k) = -2 s k_par p_m A_{m,m+1} Im(g_m^* g_{m+1}) (the flux formula stated below the equation).. Partial. The equation defines the model; the checks cover its 1/T = 0, collisionless limit and the flux formula. Since 2026-12-07 m1 C2-C5 and m4 C2-C4 check the damping 1/(2T) and the hypercollisions nu_m (Lyapunov against a closed form, the budget with this flux formula, a direct time integration and the age integral), and m2 C the sum over P(kappa) at large m; the kappa = 0 treatment is not checked.'
+  - label: appD:sperp
+    kind: definition
+    scripts: []
+    note: 'Definition of the estimator of the survival through the perpendicular sink alone (Study 05, code/stail_sink.py step 9; derivations/streaming-tails.md). Checked by the critic on C3 at 64^3 and 128^3 (studies/05-drain-time/reviews/2026-12-07-critic-stails-n64-r1.md, -n128-r1.md).'
   - id: eq:age-model-5.5
     contains: 'E_m(\vartheta;\kappa)'
     kind: checked

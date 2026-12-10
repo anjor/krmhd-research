@@ -27,9 +27,11 @@
 
 **[A9], 10 December 2026, after the paper-referee's round 2 of the R8–R10 revision (`.loop/results/referee4-20261210-r2.md`). Signed off by Anjor the same day ("Narrow it").** Result 1 and the claim: "no return flux" becomes "no return flux that grows with m, and room for at most a few per cent of a uniform one". At 256³ and β_i = 0.3, 𝓡/𝓡_mod sits about 3% below 1 at every m (0.974 ± 0.009 at m = 8, 0.971 ± 0.007 at m = 32), which a uniform return flux of about 3% would give. This replaces [A7]'s "'No return flux' stands".
 
+**[A8] as written into the paper, 10 December 2026, after the paper-referee's round 1 on it (`.loop/results/referee5-20261210.md`). Judgment calls, provisional until Anjor accepts them:** (1) The β_i/2 estimate of the difference that streaming could make is left out. At 64³, §5.5 finds D⊥/W against age the same at β_i = 1, 0.3 and 0.1 to within 3.2% rms, and an effect of order β_i/2 would separate those curves by tens of per cent. The paper points to §5.5 instead. (2) The 128³ direct ratio is quoted with neighbouring tails grouped, 1.03 ± 0.09 (bound 27%), not 1.03 ± 0.07. (3) The causes the direct test does not separate, the hypercollisions' shares and the M = 192 check are in appendix B.7, with one sentence in §5.6.
+
 ## Claim
 
-While the magnetic field lines stay frozen into the E×B flow, the KRMHD nonlinearity moves no free energy between Hermite moments or between field-aligned wavenumbers. In turbulence the Hermite spectrum is therefore linear phase mixing at the injected field-aligned wavenumber, cut off by a perpendicular cascade that removes free energy from every moment alike. In forced turbulence from 64³ to 256³ grid points, the Hermite flux is the phase-mixing flux of W(m) at the measured field-aligned wavenumber, with no return flux. Over the same range, the field-aligned spectrum of the free energy stays at the injected wavenumbers.
+While the magnetic field lines stay frozen into the E×B flow, the KRMHD nonlinearity moves no free energy between Hermite moments or between field-aligned wavenumbers. In turbulence the Hermite spectrum is therefore linear phase mixing at the injected field-aligned wavenumber, cut off by a perpendicular cascade that removes free energy from every moment alike. In forced turbulence from 64³ to 256³ grid points, the Hermite flux is the phase-mixing flux of W(m) at the measured field-aligned wavenumber, with no return flux that grows with m and at most a few per cent of a uniform one [A9]. Over the same range, the field-aligned spectrum of the free energy stays at the injected wavenumbers.
 
 ## The argument
 
@@ -44,7 +46,7 @@ Write T = c_T τ_nl, with τ_nl ~ 1/(χ κ v_A) for κ of the order of the outer
 ## What the runs show
 
 These hold at every resolution tested, 64³ to 256³:
-1. The field-aligned Hermite flux equals the phase-mixing flux of W(m) at the measured field-aligned wavenumber. The comparison uses the exact linear coefficient. No deficit grows with m, so there is no return flux.
+1. The field-aligned Hermite flux equals the phase-mixing flux of W(m) at the measured field-aligned wavenumber. The comparison uses the exact linear coefficient. No deficit grows with m. [A9] A uniform deficit, which a return flux would give, is at most a few per cent; it grows with the resolution, to about 3% at 256³ and β_i = 0.3.
 2. The field-aligned spectrum of the free energy stays at the injected wavenumbers, apart from a tail. [A] The tail grows with the resolution but holds less than 0.5% of the free energy. Its share of the phase-mixing flux, a κ-weighted share, is given as well.
 3. With the T measured at each resolution, the model describes W(m).
 
@@ -69,7 +71,7 @@ The key figure is fig:flux (h1_flux). It compares the field-aligned flux with th
 
 - **S09 §6.3** compared Landau damping at a frozen parallel wavenumber with the perpendicular cascade. We make that comparison exact. With ideal induction the nonlinearity moves no free energy in m or in field-aligned wavenumber, for every volume-integrated single-point statistic.
 - **Zocco & Schekochihin (2011), Schekochihin et al. (2016) and Kawazura et al. (2019)** have the functional form and the break scale m ~ β_i. We test the form in turbulence, with diagnostics computed along the field, and we measure T. [A] At 64³ it is close to the energy-containing time of the turbulence, many outer eddy times. That puts the break well above m ~ β_i. T has not converged with the resolution.
-- **Meyrand et al. (2019)** attributed a steep spectrum and a small net flux to stochastic echoes. They argued that the compressive fluctuations inherit the parallel cascade. Along the field lines we find no return flux and no parallel cascade of the free energy at 64³ to 256³.
+- **Meyrand et al. (2019)** attributed a steep spectrum and a small net flux to stochastic echoes. They argued that the compressive fluctuations inherit the parallel cascade. Along the field lines we find [A9] no return flux that grows with m, at most a few per cent of a uniform one, and no parallel cascade of the free energy at 64³ to 256³.
 - **Chandran, Mallet & Meyrand (2026)** give the form of KRMHD that we use. Their subject is the gyrokinetic helicity and its conversion near the ion gyroscale, and they do not treat the Hermite spectrum. The argument here does not use their invariants. The companion paper discusses them.
 
 ## Not in this paper
