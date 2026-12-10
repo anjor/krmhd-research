@@ -2258,16 +2258,6 @@ numbers:
         key: 'table3'
     expr: '[min([x[a][''ell_c_over_model''] for a in scan + [''b01'']]), max([x[a][''ell_c_over_model''] for a in scan + [''b01'']])]'
     note: 'runs whose range spans at least one decay length: the m_* scan and beta_i = 0.1 at M = 32'
-  - id: C-fit-ell-beta3
-    tex: '07'
-    at: 'in the same way as the data, and agrees to within 10\% in all three runs'
-    value: '10'
-    cmp: le
-    from:
-      json: 'mrange'
-      key: 'runs'
-    expr: "100 * max(abs(x[a]['ell_c_over_model'] - 1) for a in ['b005', 'b01_M64', 'b03_M192'])"
-    note: 'decay length of the data over that of the model fitted the same way, in the three runs of the beta_i scan (0.92, 1.01, 1.05)'
   - id: 'C-fit-ell-ratio-blocks'
     tex: '07'
     at: 'times that of the model (block range 0.87--1.20)'
@@ -2877,17 +2867,9 @@ numbers:
       regex: 'def fit_decay_window\(W: np\.ndarray, M: int, efolds: float = ([\d.]+), m_lo: int = (\d+)'
     expr: '[x[1], math.sqrt(2*x[1]), x[0]]'
     note: 'm_lo, sqrt(2 m_lo) and efolds of h1lib.fit_decay_window'
-  - id: 'C-mstar-coll-top'
-    tex: '07'
-    at: 'the hypercollisional rate $2\nu_m$ is at most 13\% of $1/T$'
-    value: '13'
-    from:
-      json: 'mstar'
-    expr: '100*max([p[''coll_over_sink_at_m_max''] for p in x[''beta_scan''] + x[''chi_scan'']])'
-    cmp: 'le'
   - id: 'C-mb-ratio-blocks-b005'
     tex: '07'
-    at: '(block ranges 0.84--0.94, 0.95--1.14 and 1.17--1.39)'
+    at: '(block ranges 0.84--0.94, 0.95--1.14 and 1.17--1.39;'
     value: '0.84--0.94'
     from:
       json: 'blocks'
@@ -2895,7 +2877,7 @@ numbers:
     expr: '[min(x), max(x)]'
   - id: 'C-mb-ratio-blocks-b01_M64'
     tex: '07'
-    at: '(block ranges 0.84--0.94, 0.95--1.14 and 1.17--1.39)'
+    at: '(block ranges 0.84--0.94, 0.95--1.14 and 1.17--1.39;'
     value: '0.95--1.14'
     from:
       json: 'blocks'
@@ -2903,33 +2885,12 @@ numbers:
     expr: '[min(x), max(x)]'
   - id: 'C-mb-ratio-blocks-b03_M192'
     tex: '07'
-    at: '(block ranges 0.84--0.94, 0.95--1.14 and 1.17--1.39)'
+    at: '(block ranges 0.84--0.94, 0.95--1.14 and 1.17--1.39;'
     value: '1.17--1.39'
     from:
       json: 'blocks'
       key: 'claims[label=mstar_b03_M192].blocks_fixed'
     expr: '[min(x), max(x)]'
-  - id: 'C-mb-cT-b03m192'
-    tex: '07'
-    at: 'where $c_T$ is larger, 13.6 against 10.9 and 11.0'
-    value: '13.6'
-    from:
-      json: 'mstar'
-      key: 'beta_scan[run_id={b03m192}].T_over_tau_nl'
-  - id: 'C-mb-cT-b005'
-    tex: '07'
-    at: 'where $c_T$ is larger, 13.6 against 10.9 and 11.0'
-    value: '10.9'
-    from:
-      json: 'mstar'
-      key: 'beta_scan[run_id={b005}].T_over_tau_nl'
-  - id: 'C-mb-cT-b01m64'
-    tex: '07'
-    at: 'where $c_T$ is larger, 13.6 against 10.9 and 11.0'
-    value: '11.0'
-    from:
-      json: 'mstar'
-      key: 'beta_scan[run_id={b01m64}].T_over_tau_nl'
   - id: 'C-mc-T-over-EA'
     tex: '07'
     at: 'In these runs $T$ stays at 0.71--0.74 times $E_A/\eps_A$'
@@ -3397,12 +3358,6 @@ numbers:
     value: '0.92--0.97'
     from: {json: runs}
     expr: "[min([r['chi_out'] for r in x.values() if r['M'] == 64 and r['eta'] == 300 and (r['N'] > 64 or r['run_id'] in ['P1_forced-beta1-m64_20261018_144645', 'P1_forced-beta0p3-m64_20261018_144656'])]), max([r['chi_out'] for r in x.values() if r['M'] == 64 and r['eta'] == 300 and (r['N'] > 64 or r['run_id'] in ['P1_forced-beta1-m64_20261018_144645', 'P1_forced-beta0p3-m64_20261018_144656'])])]"
-  - id: D-res-cT
-    tex: '07'
-    at: '$c_T$ rises from 13.2 at $64^3$ to 24.6 at $256^3$ at $\beta_i=0.3$'
-    value: ['13.2', '24.6']
-    from: {json: resn}
-    expr: "[x['0.3']['T_of_N']['T_over_tau_nl'][x['0.3']['T_of_N']['N'].index(n)] for n in (64, 256)]"
   - id: D-res-T-doubling
     tex: '07'
     at: '$T$ grows by 5--6 outer eddy-turnover times with each doubling up to $256^3$'
@@ -3457,12 +3412,6 @@ numbers:
   # ------------------------------------------------------------------
   # 08-discussion, the paragraph "The main open question"
   # ------------------------------------------------------------------
-  - id: D-di-kpar3
-    tex: '08'
-    at: 'a tail that carries 3\% of the phase-mixing flux at $256^3$'
-    value: '3'
-    from: {json: kpar, key: 'nseries.{b03n256}.W_par.kw_share'}
-    expr: x * 100
   # ------------------------------------------------------------------
   # D-methods, tab:checks: caption and footnotes (table cells below, generated)
   # ------------------------------------------------------------------
@@ -4493,77 +4442,6 @@ numbers:
         - interval
     expr: 1 + max([max(i[0] - 1, 1 - i[1], 0) for i in [x, n128, n256]])
     note: '1 if every 95% interval contains 1 (0.82-1.09, 0.79-1.33, 0.81-1.29; the largest bound, 0.33, is the printed ''a third''): the paired tails at beta_i = 0.3, jackknife over blocks of four tails at 64^3 (pilot-tails-n64-20, block 4) and of two at 128^3 and 256^3 (tails-n128-b2, tails-n256-b2), route A'''
-  - id: A-model-budget-kz
-    tex: '02'
-    at: where it reaches 8\% of $\eps$
-    value: '8'
-    from:
-      json: data/{b1m32}/h1_analysis.json
-      key: P_a.budget_resid_kz_max_over_eps
-    with:
-      r_b1m32:
-        json: data/{b1m32}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b03m32:
-        json: data/{b03m32}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b01m32:
-        json: data/{b01m32}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b1m64:
-        json: data/{b1m64}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b03m64:
-        json: data/{b03m64}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b01m64:
-        json: data/{b01m64}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b03n96:
-        json: data/{b03n96}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b03n128:
-        json: data/{b03n128}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b03n256:
-        json: data/{b03n256}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b1n128:
-        json: data/{b1n128}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b1mf1:
-        json: data/{b1mf1}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b005:
-        json: data/{b005}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_b03m192:
-        json: data/{b03m192}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_chi075:
-        json: data/{chi075}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_chi056:
-        json: data/{chi056}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-      r_chi040:
-        json: data/{chi040}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-    expr: 100 * max([r_b1m32, r_b03m32, r_b01m32, r_b1m64, r_b03m64, r_b01m64, r_b03n96, r_b03n128, r_b03n256, r_b1n128, r_b1mf1, r_b005, r_b03m192, r_chi075, r_chi056, r_chi040])
-    note: largest per-moment budget residual with the k_z-only flux, over the 16 forced runs (8.00%, beta_i = 1 at 128^3; 7.99% in the 64^3 M = 32 run)
-  - id: P3-model-budget-kz-b01
-    tex: '02'
-    at: and 2\% at $\beta_i=0.1$
-    value: '2'
-    from:
-      json: data/{b01m32}/h1_analysis.json
-      key: P_a.budget_resid_kz_max_over_eps
-    with:
-      m64:
-        json: data/{b01m64}/h1_analysis.json
-        key: P_a.budget_resid_kz_max_over_eps
-    expr: 100 * max(x, m64)
-    note: largest per-moment budget residual with the k_z-only flux, runs at beta_i = 0.1 (1.89%, 1.91%)
   - id: A-model-cm1
     tex: '02'
     at: (1.67 against 1.60 at $m=1$ for $\Lambda=\sqrt5$)
@@ -5174,6 +5052,22 @@ numbers:
     from: {json: runs}
     expr: "[r['beta'] for r in x.values()]"
     note: 'beta_i of the forced runs (as label-beta); the scorecard''s beta_i <= 0.1 names the runs at 0.05 and 0.1'
+  - id: R10-brk-beta-le
+    tex: '07'
+    at: 'follows the measured one at $\beta_i\le0.1$ and lies above it'
+    value: '0.1'
+    cmp: in
+    from: {json: runs}
+    expr: "[r['beta'] for r in x.values()]"
+    note: 'as R10-sc-beta-le, in the opening of section 5.4'
+  - id: R10-sc-beta-le03
+    tex: '07'
+    at: 'at $64^3$ and $\beta_i\le0.3$ it lies below'
+    value: '0.3'
+    cmp: in
+    from: {json: runs}
+    expr: "[r['beta'] for r in x.values()]"
+    note: 'beta_i of the forced runs; the scorecard''s beta_i <= 0.3 names the 64^3 runs at 0.05, 0.1 and 0.3'
   - id: D-sc-ages
     tex: '07'
     at: 'Over ages up to $3\,\tau_A$ a passive scalar is'
@@ -5497,44 +5391,23 @@ numbers:
     expr: "100 * max([abs(x[a]['ell_c_over_model'] - 1) for a in scan + ['b01']])"
     note: largest |ell_data/ell_model - 1| over the same runs (0.92-1.10, C-fit-ell-ratio, 07:143)
   # ---- round 3 (R: section 5, lines 140 to the end), against the text at 3004088 ----
-  - id: C-mb-mstar-b005
-    tex: '07'
-    at: It grows from $m_*=3.7$ at $\beta_i=0.05$ to 6.6 and 24.2 at $\beta_i=0.1$ and 0.3
-    value: '3.7'
-    from:
-      json: mstar
-      key: beta_scan[run_id={b005}].m_star_win
-  - id: C-mb-mstar-b01m64
-    tex: '07'
-    at: It grows from $m_*=3.7$ at $\beta_i=0.05$ to 6.6 and 24.2 at $\beta_i=0.1$ and 0.3
-    value: '6.6'
-    from:
-      json: mstar
-      key: beta_scan[run_id={b01m64}].m_star_win
-  - id: C-mb-mstar-b03m192
-    tex: '07'
-    at: It grows from $m_*=3.7$ at $\beta_i=0.05$ to 6.6 and 24.2 at $\beta_i=0.1$ and 0.3
-    value: '24.2'
-    from:
-      json: mstar
-      key: beta_scan[run_id={b03m192}].m_star_win
   - id: C-mb-ratio-b005
     tex: '07'
-    at: 'The ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29'
+    at: 'the ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29'
     value: '0.88'
     from:
       json: blocks
       key: claims[label=mstar_b005].whole
   - id: C-mb-ratio-b01_M64
     tex: '07'
-    at: 'The ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29'
+    at: 'the ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29'
     value: '1.05'
     from:
       json: blocks
       key: claims[label=mstar_b01_M64].whole
   - id: C-mb-ratio-b03_M192
     tex: '07'
-    at: 'The ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29'
+    at: 'the ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29'
     value: '1.29'
     from:
       json: blocks
@@ -5600,34 +5473,6 @@ numbers:
     from:
       json: mstar
       key: fit_beta_model.exponent
-  - id: C-mc-mstar-b005
-    tex: '07'
-    at: It grows from $m_*=3.7$ at $\chi=0.96$ to 7.0, 14.9 and 60.5 at
-    value: '3.7'
-    from:
-      json: mstar
-      key: chi_scan[run_id={b005}].m_star_win
-  - id: C-mc-mstar-chi075
-    tex: '07'
-    at: It grows from $m_*=3.7$ at $\chi=0.96$ to 7.0, 14.9 and 60.5 at
-    value: '7.0'
-    from:
-      json: mstar
-      key: chi_scan[run_id={chi075}].m_star_win
-  - id: C-mc-mstar-chi056
-    tex: '07'
-    at: It grows from $m_*=3.7$ at $\chi=0.96$ to 7.0, 14.9 and 60.5 at
-    value: '14.9'
-    from:
-      json: mstar
-      key: chi_scan[run_id={chi056}].m_star_win
-  - id: C-mc-mstar-chi040
-    tex: '07'
-    at: It grows from $m_*=3.7$ at $\chi=0.96$ to 7.0, 14.9 and 60.5 at
-    value: '60.5'
-    from:
-      json: mstar
-      key: chi_scan[run_id={chi040}].m_star_win
   - id: C-age-collapse-rms
     tex: '07'
     at: 'they scatter by 3.2\% rms'
