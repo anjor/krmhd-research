@@ -4184,7 +4184,7 @@ numbers:
   # ---- [A8] in section 5.6 and the narrowed return flux ([A9]), 10 December 2026 ----
   - id: A8-dir-ntails
     tex: '07'
-    at: 'from 20 states at $64^3$ in two windows of the run and 5 at $128^3$'
+    at: 'from 20 states at $64^3$, ten in the forced run and ten in a continuation of it, and from 5 at $128^3$'
     value: ['20', '5']
     from: {json: studies/05-drain-time/runs/stails-n64-20/stail_sink.json, key: tails}
     with:
@@ -5642,7 +5642,7 @@ numbers:
     note: difference of the fitted and direct mean streaming rates over 0-3 tau_A in units of their combined error (0.73 at 64^3, 0.68 at 128^3)
   - id: A8-scalar-split-2
     tex: '07'
-    at: 'error multiplied by 2.8, the bound'
+    at: 'error multiplied by 2.8, the size'
     value: '2.8'
     from: {text: studies/05-drain-time/runs/scalar-n64-split/scalar_split.txt, regex: 'split on each half.s T_ps: .*?, ([\d.]+) sigma'}
   - id: A8-fit-bound-cap
@@ -5666,7 +5666,7 @@ numbers:
     note: agemap.py scales s by f = 0.8 and 1.25, which rescales every model age by 1/f (1.25 and 0.8)
   - id: A8-m192-15
     tex: 'D'
-    at: 'That rests on 15 tails'
+    at: 'on 15 tails from two windows'
     value: '15'
     from: {json: studies/05-drain-time/runs/stails-m192-15/stail_sink.json, key: tails}
     expr: len(x)
@@ -5687,9 +5687,20 @@ numbers:
     value: '95'
     from: {text: studies/05-drain-time/code/stail_sink.py, regex: 'student_t\.ppf\(([\d.]+), dof\)'}
     expr: (2 * x - 1) * 100
+  - id: A8-opener-3-95
+    tex: '07'
+    at: 'Over ages up to $3\,\tau_A$, the rates at which a passive scalar'
+    value: '3'
+    from: {json: studies/05-drain-time/runs/tails-n128/tail_sink.json, key: 'ages[1]'}
+  - id: A8-opener-95
+    tex: '07'
+    at: 'differ by at most about a tenth to a third at 95\%'
+    value: '95'
+    from: {text: studies/05-drain-time/code/tail_sink.py, regex: 'student_t\.ppf\(([\d.]+), dof\)'}
+    expr: (2 * x - 1) * 100
   - id: D-tail-ages
     tex: '07'
-    at: 'over ages up to $3\,\tau_A$, which hold 81\%, 76\% and 68\% of the scalar''s residence at $64^3$, $128^3$ and $256^3$. There we compare the scalar''s mean rate $\langle\gamma\rangle=-\ln S(3\,\tau_A)/(3\,\tau_A)$'
+    at: 'over ages up to $3\,\tau_A$; at $64^3$, $128^3$ and $256^3$, 81\%, 76\% and 68\% of the scalar''s free energy is younger than that. There we compare the scalar''s mean rate $\langle\gamma\rangle=-\ln S(3\,\tau_A)/(3\,\tau_A)$'
     value: '3'
     from:
       json: studies/05-drain-time/runs/tails-n128-b2/tail_sink.json
@@ -5906,7 +5917,7 @@ numbers:
     note: the exponent of the weighted fit with m_* = 30.1 (fit over 2 <= m <= 32) at beta_i = 0.3 (stdout of h1_beta_exponent_range.py, local data only)
   - id: R3-tail-share
     tex: '07'
-    at: which hold 81\%, 76\% and 68\% of the scalar's residence
+    at: '81\%, 76\% and 68\% of the scalar''s free energy is younger'
     value:
     - '81'
     - '76'
