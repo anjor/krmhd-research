@@ -22,6 +22,7 @@
 - Exact slice-radius limit at 512³: the gotcha and `lab/checks/dt_rule.py` are on main (anjor/krmhd-research#17). Every config past 256³ uses `bound`.
 - P1: [A5] is in ARGUMENT.md and the three INTEGRATE markers are filled (journal, 5 December, entry headed 22:40, committed 21:58). Next for P1, outside this assignment: the paper-referee before the PI's full read; the s = 0 runs are now in tab:runs's caption (e6e3dc7), still with no row in tab:checks.
 
+- C3's text gives the direct 128³ ⟨γ⊥⟩ as 0.385 ± 0.009 (claims.md, the ⟨γ⊥⟩ and age-model bullets; also P1's ARGUMENT.md [A8]). `runs/stails-n128-b2/stail_sink.json` gives 0.38446, which rounds to 0.384; P1 prints 0.384 (P1's check_numbers caught it, 10 December). A rounding slip in the text, not in the output. Next: correct the two bullets in C3's next update. Blocks nothing.
 ## Assignment
 
 - Goal: test whether the 64³ scalar's split between windows is a drift of its forced run or scatter between windows, with 20 more scalar tails from a 100 τ_A continuation of the s = 0 run; then r_dir at 64³ M = 64 against 40 scalar tails.

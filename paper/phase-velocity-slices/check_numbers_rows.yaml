@@ -4181,6 +4181,123 @@ numbers:
     tol: 5
     from: {script: analysis/h1_unsourced_numbers.py, regex: 'miss factor W/W_kz at m=8 \(N=64, the figure.s run\): ([\d.]+)'}
     note: 'the same number as U-frozen-factor80, repeated in appendix B.1'
+  # ---- [A8] in section 5.6 and the narrowed return flux ([A9]), 10 December 2026 ----
+  - id: A8-dir-ntails
+    tex: '07'
+    at: 'from 20 states at $64^3$ in two windows of the run and 5 at $128^3$'
+    value: ['20', '5']
+    from: {json: studies/05-drain-time/runs/stails-n64-20/stail_sink.json, key: tails}
+    with:
+      n128: {json: studies/05-drain-time/runs/stails-n128-b2/stail_sink.json, key: tails}
+    expr: '[len(x), len(n128)]'
+    note: streaming forcing-off tails (Study 05, C3 as updated 8 December (2), accepted 10 December)
+  - id: A8-dir-ages
+    tex: '07'
+    at: 'Its mean rate over ages up to $3\,\tau_A$ is'
+    value: '3'
+    from: {json: studies/05-drain-time/runs/tails-n128/tail_sink.json, key: 'ages[1]'}
+    with:
+      n64: {json: studies/05-drain-time/runs/pilot-tails-n64-20-b1/tail_sink.json, key: 'ages[1]'}
+      n256: {json: studies/05-drain-time/runs/tails-n256/tail_sink.json, key: 'ages[1]'}
+    expr: "x if x == n64 == n256 else float('nan')"
+  - id: A8-dir-gperp
+    tex: '07'
+    at: 'is $0.497\pm0.008$ at $64^3$ and $0.384\pm0.009$ at $128^3$'
+    value: ['0.497', '0.008', '0.384', '0.009']
+    from: {json: studies/05-drain-time/runs/stails-n64-20/stail_sink.json, key: ['routes', "A'"]}
+    with:
+      n128: {json: studies/05-drain-time/runs/stails-n128-b2/stail_sink.json, key: ['routes', "A'"]}
+    expr: "[x['gamma_perp'], x['err'], n128['gamma_perp'], n128['err']]"
+    note: route A' mean perpendicular sink of the streaming tails over ages 0-3 tau_A (C3)
+  - id: A8-dir-agefit
+    tex: '07'
+    at: 'fitted on the same grids give 0.511 and 0.372'
+    value: ['0.511', '0.372']
+    from: {json: studies/05-drain-time/runs/age_fit_blocks.json, key: 'P1_forced-beta0p3-m64_20261018_144656'}
+    with:
+      n128: {json: studies/05-drain-time/runs/age_fit_blocks.json, key: 'P1_forced-beta0p3-n128_20261018_184515'}
+    expr: "[x['mean_gamma'], n128['mean_gamma']]"
+    note: mean rate over ages 0-3 tau_A of the gamma(theta) fitted to D_perp(m)/W(m) of the beta_i = 0.3, M = 64 runs
+  - id: A8-dir-r
+    tex: '07'
+    at: 'directly measured one is $0.98\pm0.04$ at $64^3$ and $1.03\pm0.09$ at $128^3$'
+    value: ['0.98', '0.04', '1.03', '0.09']
+    from: {json: studies/05-drain-time/runs/stails-n64-20-b2/stail_sink.json, key: ['routes', "A'"]}
+    with:
+      n128: {json: studies/05-drain-time/runs/stails-n128-b2/stail_sink.json, key: ['routes', "A'"]}
+    expr: "[x['r_dir'], x['r_err'], n128['r_dir'], n128['r_err']]"
+    note: r_dir with neighbouring tails grouped (blocks of 2 streaming and 4 scalar at 64^3; scalar blocks of 2 at 128^3)
+  - id: A8-dir-95
+    tex: '07'
+    at: 'The 95\% intervals allow a difference of up to 12\% and 27\%'
+    value: '95'
+    from: {text: studies/05-drain-time/code/stail_sink.py, regex: 'student_t\.ppf\(([\d.]+), dof\)'}
+    expr: (2 * x - 1) * 100
+  - id: A8-dir-bounds
+    tex: '07'
+    at: 'The 95\% intervals allow a difference of up to 12\% and 27\%'
+    value: ['12', '27']
+    from: {json: studies/05-drain-time/runs/stails-n64-20-b2/stail_sink.json, key: ['routes', "A'", 'verdict', 'bound']}
+    with:
+      n128: {json: studies/05-drain-time/runs/stails-n128-b2/stail_sink.json, key: ['routes', "A'", 'verdict', 'bound']}
+    expr: '[100 * x, 100 * n128]'
+  - id: A8-scalar-split
+    tex: '07'
+    at: 'rates that differ by 2.8 standard errors'
+    value: '2.8'
+    from: {text: studies/05-drain-time/runs/scalar-n64-split/scalar_split.txt, regex: 'split on each half.s T_ps: .*?, ([\d.]+) sigma'}
+    note: the scalar's 20 tails, t = 10-55 against t = 60-103, each on its own half's T_ps
+  - id: A8-beta-half
+    tex: '07'
+    at: '=\beta_i/2$, 0.15 here'
+    value: '0.15'
+    from: {json: runs}
+    expr: "max(r['beta'] for r in x.values() if r['N'] == 256) / 2"
+    note: beta_i/2 at the beta_i = 0.3 of the tails (the setup referee's estimate, Study 05 reviews/2026-12-07-referee-streaming-tails-setup-r2.md)
+  - id: A8-nu-share
+    tex: '07'
+    at: 'the hypercollisions take 27\% of the loss of free energy at $64^3$ and 38\% at $128^3$'
+    value: ['27', '38']
+    from: {json: studies/05-drain-time/runs/stails-n64-20/stail_sink.json, key: parent_rates}
+    with:
+      n128: {json: studies/05-drain-time/runs/stails-n128-b2/stail_sink.json, key: parent_rates}
+    expr: "[100 * x['nu_share'], 100 * n128['nu_share']]"
+  - id: A8-m192
+    tex: '07'
+    at: 'raising $M$ to 192 cuts their share to 10\%'
+    value: ['192', '10']
+    from: {json: runs}
+    with:
+      m192: {json: studies/05-drain-time/runs/stails-m192-15/stail_sink.json, key: parent_rates}
+    expr: "[max(r['M'] for r in x.values() if r['N'] == 64 and r['beta'] == 0.3), 100 * m192['nu_share']]"
+  - id: A8-closure
+    tex: '07'
+    at: 'unchanged to within 0.05 at 95\%'
+    value: ['0.05', '95']
+    from: {text: studies/05-drain-time/runs/stails-n64-20/closure_diff.txt, regex: "route A': .*?, (\\d+)% (-?[\\d.]+) to \\+([\\d.]+)"}
+    expr: '[max(abs(x[1]), abs(x[2])), x[0]]'
+    note: route A' difference of <gamma_perp> between M = 64 (20 tails) and M = 192 (15 tails), 95% interval -0.049 to +0.043
+  - id: A9-noecho-below8
+    tex: '07'
+    at: 'Below $m=8$, nearer the forcing'
+    value: '8'
+    from: {text: analysis/h1_noecho.py, regex: 'paired_8_M2=rng\((\d+), M // 2, paired\)'}
+  - id: A9-noecho-small-m
+    tex: '07'
+    at: 'scatters more from run to run, between 0.95 and 1.04'
+    value: ['0.95', '1.04']
+    from: {json: noecho}
+    expr: "[min(min(r['paired'][m] / r['model'][m] for m in range(2, 8)) for r in x.values()), max(max(r['paired'][m] / r['model'][m] for m in range(2, 8)) for r in x.values())]"
+    note: snapshot-paired R/R_mod over 2 <= m <= 7 in every run
+  - id: A9-offset-3
+    tex: '07'
+    at: 'A uniform return flux of about 3\% would give such'
+    value: '3'
+    cmp: approx
+    tol: 0.6
+    from: {json: data/h1_noecho_spread.json, key: b03_N256}
+    expr: "100 * (1 - (x['r8'] + x['rtop']) / 2)"
+    note: the offset of R/R_mod below 1 at 256^3, beta_i = 0.3 (mean of m = 8 and m = 32)
   - id: U-W35-snapshots
     tex: 'D'
     at: '$W(35)$ is intermittent, 0.49 to 1.06 times its window mean'
@@ -4349,65 +4466,9 @@ numbers:
         key: ages[1]
     expr: x if x == n64 == n256 else float('nan')
     note: 'largest age of the tail comparison, the same in the three files: the paired tails at beta_i = 0.3, jackknife over blocks of four tails at 64^3 (pilot-tails-n64-20, block 4) and of two at 128^3 and 256^3 (tails-n128-b2, tails-n256-b2), route A'''
-  - id: D-in-r-range
-    tex: '01'
-    at: 'the scalar is removed at $0.96\pm0.05$, $1.06\pm0.10$ and $1.05\pm0.09$ times the rate'
-    value:
-    - '0.96'
-    - '1.06'
-    - '1.05'
-    from:
-      json: studies/05-drain-time/runs/pilot-tails-n64-20/tail_sink.json
-      key:
-      - routes
-      - A'
-      - r
-    with:
-      n128:
-        json: studies/05-drain-time/runs/tails-n128-b2/tail_sink.json
-        key:
-        - routes
-        - A'
-        - r
-      n256:
-        json: studies/05-drain-time/runs/tails-n256-b2/tail_sink.json
-        key:
-        - routes
-        - A'
-        - r
-    expr: '[x, n128, n256]'
-    note: 'scalar over streaming rate at 64^3, 128^3, 256^3: the paired tails at beta_i = 0.3, jackknife over blocks of four tails at 64^3 (pilot-tails-n64-20, block 4) and of two at 128^3 and 256^3 (tails-n128-b2, tails-n256-b2), route A'''
-  - id: P3-in-r-err
-    tex: '01'
-    at: 'the scalar is removed at $0.96\pm0.05$, $1.06\pm0.10$ and $1.05\pm0.09$ times the rate'
-    value:
-    - '0.05'
-    - '0.10'
-    - '0.09'
-    from:
-      json: studies/05-drain-time/runs/pilot-tails-n64-20/tail_sink.json
-      key:
-      - routes
-      - A'
-      - r_err
-    with:
-      n128:
-        json: studies/05-drain-time/runs/tails-n128-b2/tail_sink.json
-        key:
-        - routes
-        - A'
-        - r_err
-      n256:
-        json: studies/05-drain-time/runs/tails-n256-b2/tail_sink.json
-        key:
-        - routes
-        - A'
-        - r_err
-    expr: '[x, n128, n256]'
-    note: 'standard errors of the rate ratio (0.048, 0.098, 0.088): the paired tails at beta_i = 0.3, jackknife over blocks of four tails at 64^3 (pilot-tails-n64-20, block 4) and of two at 128^3 and 256^3 (tails-n128-b2, tails-n256-b2), route A'''
   - id: D-in-95
     tex: '01'
-    at: 'Each 95\% interval contains 1 but allows a difference of up to a third'
+    at: 'Each 95\% interval of the ratio contains 1 but allows a difference of up to a third'
     value: '95'
     from:
       text: studies/05-drain-time/code/tail_sink.py
@@ -4415,7 +4476,7 @@ numbers:
     expr: (2 * x - 1) * 100
   - id: D-in-contains1
     tex: '01'
-    at: 'Each 95\% interval contains 1 but allows a difference of up to a third'
+    at: 'Each 95\% interval of the ratio contains 1 but allows a difference of up to a third'
     value: '1'
     tol: 0
     from:
@@ -4440,7 +4501,21 @@ numbers:
         - A'
         - verdict
         - interval
-    expr: 1 + max([max(i[0] - 1, 1 - i[1], 0) for i in [x, n128, n256]])
+      d64:
+        json: studies/05-drain-time/runs/stails-n64-20-b2/stail_sink.json
+        key:
+        - routes
+        - A'
+        - verdict
+        - interval
+      d128:
+        json: studies/05-drain-time/runs/stails-n128-b2/stail_sink.json
+        key:
+        - routes
+        - A'
+        - verdict
+        - interval
+    expr: 1 + max([max(i[0] - 1, 1 - i[1], 0) for i in [x, n128, n256, d64, d128]])
     note: '1 if every 95% interval contains 1 (0.82-1.09, 0.79-1.33, 0.81-1.29; the largest bound, 0.33, is the printed ''a third''): the paired tails at beta_i = 0.3, jackknife over blocks of four tails at 64^3 (pilot-tails-n64-20, block 4) and of two at 128^3 and 256^3 (tails-n128-b2, tails-n256-b2), route A'''
   - id: A-model-cm1
     tex: '02'
