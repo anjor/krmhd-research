@@ -55,6 +55,18 @@ Status: closed. The abstract, the introduction, the scorecard of §5 and the dis
 Status (2026-12-07, third referee read): the introduction gives the s = 0 runs at 64³, 128³ and 256³ and separates the 64³ list from the 64³–256³ passive-scalar comparison; the flux-ratio trend with resolution (data/model 0.977–1.000 at 64³ to 0.964–0.979 at 256³, β_i = 0.3) and test (iv) as 'small but grows with resolution' are stated in the abstract, introduction, scorecard, §5.2, §5.3, §5.6 and discussion. Closed.
 Status (2026-12-07, referee round 2 of the third read): the introduction lists as holding at each resolution only the flux relation and the field-aligned spectrum with its growing tail, and states the uniform-sink spectrum separately with its misses at 64³ (20%, 42%); the abstract gives the flux to within 5%. Closed.
 
+**R8 (2026-12-10). Cite a paper for what the paper uses from it, and say nothing about what it does not use.**
+Anjor, on the introduction: "Why do we need this line in the intro - 'We use the form of KRMHD given by Chandran et al. (2026), whose subject is the gyrokinetic helicity and its conversion near the ion gyroscale. They do not treat the Hermite spectrum, and the argument here does not use their invariants.' ?"
+A citation says what this paper takes from the cited work, once, where it is used. Cut sentences that tell the reader what the paper does not take from another paper, unless a reader would otherwise expect it. Status: open.
+
+**R9 (2026-12-10). Each subsection earns its place by what later sections use from it.**
+Anjor, on section 3: "Is section 3 a bit too long? Why do we need to cover all of these subsections? (I dont hold this opinion strongly, so feel free to push back)"
+A derivation, check or aside that no later section uses goes to a footnote, an appendix or `sections/parked/`. Status: open; the proposed scope for section 3 is in the reply of 2026-12-10 and waits for Anjor.
+
+**R10 (2026-12-10). The story first; each number once.**
+Anjor: "I skimmed the rest of the paper, and yes it is a bit long. I suppose because we are reporting a lot of experimental results. We are losing some of the story in that reporting though."
+This sharpens R1 (length) and R3 (results organised by claim). A reader should be able to follow the argument from the abstract, the introduction and the first sentence of each subsection of section 5 alone. Each number appears once in the body, where its claim is made. The abstract, the introduction and the discussion carry only the headline number of each claim. Estimator choices, fit ranges, block ranges and jackknife details go to appendix B unless the claim depends on them. Status: open.
+
 ## Referee items for this round
 
 The second referee report (`.loop/results/referee2-20261126.md`) has 15 "can't follow" items, 12 "not supported" items, 5 "not physics" items, 10 cuts and the repeats under R1. The prose revision resolves each one or marks it `% INTEGRATE: <item>` in the source where it needs a number or figure from the parallel figures-and-numbers agent: 1.5, 1.6, 1.9, 1.10, 1.14, 2.2, 2.3, 2.4, 2.5 and the fig:wm(b) point of 2.12. The statements that the s = 0 run was not made also carry a marker, because commit 099b6f0 added its configuration.
