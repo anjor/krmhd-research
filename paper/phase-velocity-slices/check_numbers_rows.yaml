@@ -1939,13 +1939,6 @@ numbers:
     value: ['-0.27', '-0.37']
     from: {json: mrange, key: runs.b03_N256.new_T_old.split}
     expr: '[max(x), min(x)]'
-  - id: B-noecho-model-m2
-    tex: '07'
-    at: 'by up to 8\% at $m=2$ and $\beta_i=0.05$'
-    value: '8'
-    labels: ['2']
-    from: {json: noecho, key: 'b005.model[2]'}
-    expr: (1 - x) * 100
   - id: B-noecho-085-at35
     tex: 'D'
     at: 'The 0.85, at $m=35$ in the run'
@@ -2205,17 +2198,6 @@ numbers:
       text: 'data/P1_forced-beta0p1dt_20261016_234138/P1_forced-beta0p1dt_20261016_234138.json'
       regex: 'Lambda = ([\d.]+)'
     note: 'Lambda^+ as the run recorded it (the config gives the expression 9 + sqrt(104))'
-  - id: 'C-brk-mstar-b01-approx'
-    tex: '07'
-    at: '$m_*\approx6$--10, lies well below $M/2$'
-    value: '6--10'
-    from:
-      json: 'data/P1_forced-beta0p1dt_20261016_234138/h1_analysis.json'
-      key: 'm_star'
-    expr: '[x[''kF_z''], x[''kF_fa_rms'']]'
-    cmp: 'approx'
-    tol: 0.5
-    note: '(s kappa T)^2/2 with the measured T and kappa from k_1 (5.7) to the rms field-aligned wavenumber (9.9), beta_i = 0.1, M = 32; with the mean kappa_1 of the table it is 6.9-7.2'
   - id: 'C-fit-mlo-bias'
     tex: 'D'
     at: 'over a short range from $m=2$ it biases'
@@ -2276,6 +2258,16 @@ numbers:
         key: 'table3'
     expr: '[min([x[a][''ell_c_over_model''] for a in scan + [''b01'']]), max([x[a][''ell_c_over_model''] for a in scan + [''b01'']])]'
     note: 'runs whose range spans at least one decay length: the m_* scan and beta_i = 0.1 at M = 32'
+  - id: C-fit-ell-beta3
+    tex: '07'
+    at: 'in the same way as the data, and agrees to within 10\% in all three runs'
+    value: '10'
+    cmp: le
+    from:
+      json: 'mrange'
+      key: 'runs'
+    expr: "100 * max(abs(x[a]['ell_c_over_model'] - 1) for a in ['b005', 'b01_M64', 'b03_M192'])"
+    note: 'decay length of the data over that of the model fitted the same way, in the three runs of the beta_i scan (0.92, 1.01, 1.05)'
   - id: 'C-fit-ell-ratio-blocks'
     tex: '07'
     at: 'times that of the model (block range 0.87--1.20)'
@@ -4231,6 +4223,15 @@ numbers:
     tol: 5
     from: {script: analysis/h1_unsourced_numbers.py, regex: 'miss factor W/W_kz at m=8 \(N=64, the figure.s run\): ([\d.]+)'}
     note: 'W/W_kz at m = 8, t = 0.125, N = 64 (the run of figure fig:frozen a): 75.8 (75.7-77.5 at every N); about 80 at one significant figure'
+  - id: U-frozen-factor80-D
+    tex: 'D'
+    at: 'to a factor of about 80 at $m=8$'
+    value: '80'
+    labels: ['8']
+    cmp: approx
+    tol: 5
+    from: {script: analysis/h1_unsourced_numbers.py, regex: 'miss factor W/W_kz at m=8 \(N=64, the figure.s run\): ([\d.]+)'}
+    note: 'the same number as U-frozen-factor80, repeated in appendix B.1'
   - id: U-W35-snapshots
     tex: 'D'
     at: '$W(35)$ is intermittent, 0.49 to 1.06 times its window mean'
@@ -4347,25 +4348,15 @@ numbers:
       key: run_table
     expr: '[min(r[''cT2_beta_over_2chi2''] / r[''beta''] for r in [r for r in x.values() if r[''N''] == 64 and r[''chi''] > 0.9]), max(r[''cT2_beta_over_2chi2''] / r[''beta''] for r in [r for r in x.values() if r[''N''] == 64 and r[''chi''] > 0.9])]'
     note: 'm_*/beta_i = (c_T^2/2)/chi^2 (eq. mstar-scaling) over the 64^3 runs at chi ~ 1: 64.3--131.2, printed rounded to tens (tol 5)'
-  - id: P3-in-unif-W64
-    tex: '01'
-    at: describes $W(m)$ to within 7\% at $64^3$ and $\beta_i=1$
-    value: '7'
-    cmp: le
-    from:
-      json: mrange
-      key: runs
-    expr: 100 * max(x[k]['new_T_old']['W_over_model_maxdev'] for k in ['b1', 'b1_M64', 'b1_mf1'])
-    note: largest |W/model - 1| over 2 <= m <= m_c, T over 2..16, the 64^3 runs at beta_i = 1 (6.97%, M = 32)
   - id: P3-in-unif-W128
     tex: '01'
-    at: and to within 13\% at $128^3$ and $256^3$
+    at: 'to within 13\% at $\beta_i=1$ and at $128^3$ and $256^3$'
     value: '13'
     cmp: le
     from:
       json: mrange
       key: runs
-    expr: 100 * max(x[k]['new_T_old']['W_over_model_maxdev'] for k in ['b03_N128', 'b03_N256', 'b1_N128'])
+    expr: "100 * max(x[k]['new_T_old']['W_over_model_maxdev'] for k in ['b1', 'b1_M64', 'b1_mf1', 'b03_N128', 'b03_N256', 'b1_N128'])"
     note: largest |W/model - 1| over 2 <= m <= m_c in the 128^3 and 256^3 runs (13.07%, beta_i = 0.3 at 128^3)
   - id: P3-in-unif-above
     tex: '01'
@@ -4380,14 +4371,14 @@ numbers:
     note: largest W/model - 1 over 2 <= m <= m_c at 64^3, beta_i = 0.3 and 0.1, M = 32 and 64 (19.8%, 42.4%)
   - id: D-in-mstar-exp
     tex: '01'
-    at: 'The break grows as $\beta_i^{1.09}$ to $\beta_i^{1.24}$'
-    value: '1.09'
+    at: 'The break grows as $\beta_i^{1.1}$ to $\beta_i^{1.24}$'
+    value: '1.1'
     from:
       json: mstar
       key: fit_beta.exponent
   - id: P3-in-exp-range
     tex: '01'
-    at: 'The break grows as $\beta_i^{1.09}$ to $\beta_i^{1.24}$'
+    at: 'The break grows as $\beta_i^{1.1}$ to $\beta_i^{1.24}$'
     value: '1.24'
     from:
       script: analysis/h1_beta_exponent_range.py
@@ -5241,7 +5232,7 @@ numbers:
     note: unmixing over phase-mixing part of the k_z-split flux, pilot, 2 <= m <= m_c = 9 (source -0.1050 to -0.1171)
   - id: B-noecho-m8-103
     tex: '07'
-    at: 'We quote both for $8\le m\le M/2$, since a return flux'
+    at: 'which lies a little below 1. We quote both for $8\le m\le M/2$.'
     value: '8'
     from: {text: analysis/h1_noecho.py, regex: 'paired_8_M2=rng\((\d+), M // 2, paired\)'}
     note: lower end of the m-range of the quoted no-echo ratio (h1_noecho.py)
@@ -5372,7 +5363,7 @@ numbers:
     note: model over W - 1 with kappa = k_1 + b_perp.k_perp, Gaussian tilt, beta_i = 1, 64^3, M = 32, over 2 <= m <= m_c = 9 (index = m)
   - id: Q3-noecho-model-below1
     tex: '07'
-    at: '$\mathcal R_{\rm mod}(m)$, which lies below 1'
+    at: '$\mathcal R_{\rm mod}(m)$, which lies a little below 1'
     value: '1'
     cmp: le
     from: {json: noecho}
@@ -5597,14 +5588,14 @@ numbers:
     note: m_* of the run at beta_i = 0.3, M = 192 from the fit over its own window (the value that 30.1 replaces)
   - id: C-mb-exp-again
     tex: '07'
-    at: and the exponent becomes 1.24. The measured exponent therefore lies between 1.09 and 1.24, below the model's 1.31
+    at: 'and the exponent becomes 1.24, an upper value because of that bias. The measured exponent therefore lies between 1.09 and 1.24, below the model''s 1.31'
     value: '1.09'
     from:
       json: mstar
       key: fit_beta.exponent
   - id: C-mb-exp-model-again
     tex: '07'
-    at: and the exponent becomes 1.24. The measured exponent therefore lies between 1.09 and 1.24, below the model's 1.31
+    at: 'and the exponent becomes 1.24, an upper value because of that bias. The measured exponent therefore lies between 1.09 and 1.24, below the model''s 1.31'
     value: '1.31'
     from:
       json: mstar
@@ -5647,7 +5638,7 @@ numbers:
     expr: 100*x
   - id: C-age-collapse-blocks
     tex: '07'
-    at: scatter by 3.2\% rms (block range 3.8--6.9\%)
+    at: '(block range 3.8--6.9\%, larger because each block'
     value: 3.8--6.9
     from:
       json: blocks
@@ -5759,7 +5750,15 @@ numbers:
     note: route A', jackknife over blocks of two tails (tails-n256-b2)
   - id: D-tail-95
     tex: '07'
-    at: Each 95\% interval contains 1
+    at: 'Each 95\% interval, from the $t$ distribution for five groups, contains 1'
+    value: '95'
+    from:
+      text: studies/05-drain-time/code/tail_sink.py
+      regex: student_t\.ppf\(([\d.]+), dof\)
+    expr: (2 * x - 1) * 100
+  - id: D-tail-95-D
+    tex: 'D'
+    at: 'and the 95\% intervals use the $t$ distribution'
     value: '95'
     from:
       text: studies/05-drain-time/code/tail_sink.py
@@ -5767,7 +5766,7 @@ numbers:
     expr: (2 * x - 1) * 100
   - id: D-tail-contains1
     tex: '07'
-    at: Each 95\% interval contains 1
+    at: 'Each 95\% interval, from the $t$ distribution for five groups, contains 1'
     value: '1'
     tol: 0
     from:
@@ -5906,7 +5905,7 @@ numbers:
     note: chi^2 of the weighted power-law fit of m_* against beta_i (3 points, 1 degree of freedom)
   - id: R3-mb-exp-alt
     tex: '07'
-    at: and the exponent becomes 1.24. The measured exponent therefore lies between 1.09 and 1.24, below the model's 1.31
+    at: 'and the exponent becomes 1.24, an upper value because of that bias. The measured exponent therefore lies between 1.09 and 1.24, below the model''s 1.31'
     value: '1.24'
     from:
       script: analysis/h1_beta_exponent_range.py
@@ -5969,7 +5968,7 @@ numbers:
     note: r(128^3) - r(64^3) with the paired errors (blocks of four tails at 64^3, of two at 128^3) added in quadrature
   - id: R3-tail-change-upper
     tex: '07'
-    at: so a change of about 0.2 across the series is not excluded
+    at: 'so a change with resolution of about 0.2 is not excluded'
     value: '0.2'
     cmp: approx
     tol: 0.05
