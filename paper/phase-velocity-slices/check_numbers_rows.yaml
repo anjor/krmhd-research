@@ -200,11 +200,11 @@ numbers:
     pattern: '(?<![\d.])\d+\^3(?:\$--\$\d+\^3)?'
     from: {json: runs}
     expr: "[r['N'] for r in x.values()]"
-    exclude: ['they ran at $256^3$ to $512^3$ with $M=32$ to 128']
+    exclude: ['They ran at $256^3$ to $512^3$ with $M=32$ to 128']
     note: grid sizes N^3 of the forced runs (h1_run_numbers.json, from each run's config)
   - id: label-beta
     tex: all
-    pattern: '\\beta_i=(?:0\.\d+|1)(?![\d.])\$?(?:,\s*(?:0\.\d+|1)(?![\d.]))*(?:,?\s*and\s*(?:0\.\d+|1)(?![\d.]))?(?!\s*\\%)'
+    pattern: '\\beta_i=(?:0\.\d+|1)(?!\.?\d)\$?(?:,\s*(?:0\.\d+|1)(?!\.?\d))*(?:,?\s*and\s*(?:0\.\d+|1)(?!\.?\d))?(?!\s*\\%)'
     from: {json: runs}
     with: {frozen: {yaml: configs/frozen_line.yaml, key: velocity.beta_i}}
     expr: "[r['beta'] for r in x.values()] + [frozen]"
@@ -222,7 +222,7 @@ numbers:
       frozen: {yaml: configs/frozen_line.yaml, key: velocity.M}
       s0: {yaml: configs/forced_s0.yaml, key: velocity.M}
     expr: "[r['M'] for r in x.values()] + [frozen, s0]"
-    exclude: ['they ran at $256^3$ to $512^3$ with $M=32$ to 128']
+    exclude: ['They ran at $256^3$ to $512^3$ with $M=32$ to 128']
     note: Hermite truncation M of the forced runs, the frozen-line runs (8) and the s=0 run and spin-ups (2)
   - id: label-chi
     tex: all
@@ -279,7 +279,7 @@ numbers:
     expr: 'max(r[''budget_resid_fa''] for r in x.values())'
     note: 'largest per-moment residual of the budget with the field-aligned flux, over the 16 forced runs (7.6e-4, chi = 0.40 run)'
   - id: 'A-frozen-t'
-    tex: '05'
+    tex: 'D-methods'
     pattern: 't=0\.125'
     from:
       yaml: 'configs/frozen_line.yaml'
@@ -287,14 +287,14 @@ numbers:
     expr: '[x[1]]'
     note: 'output time of the frozen-line runs (configs/frozen_line.yaml) used by fig_frozen.py (t_fig)'
   - id: 'A-frozen-N'
-    tex: '05'
+    tex: 'D-methods'
     pattern: 'N=\d+(?:\$ to \d+)?'
     from:
       yaml: 'configs/frozen_line.yaml'
       key: 'box.N'
     note: 'grids N of the frozen-line runs'
   - id: 'A-frozen-chi'
-    tex: '05'
+    tex: 'D'
     at: '$\chi=1.56$'
     value: '1.56'
     from:
@@ -302,14 +302,14 @@ numbers:
       key: 'chi.chi_u'
     note: 'chi of the initial state with u_rms (fig_frozen.json chi.chi_u)'
   - id: 'A-frozen-bracket'
-    tex: '05'
+    tex: 'D'
     at: '$\{\Phi,g_0\}$ 2.91 times the streaming term'
     value: '2.91'
     from:
       json: 'frozen'
       key: 'bracket_over_streaming_g0'
   - id: 'A-frozen-dt'
-    tex: '05'
+    tex: 'D'
     at: '$\Delta t=0.0005$'
     value: '0.0005'
     from:
@@ -318,7 +318,7 @@ numbers:
     expr: 'sorted(set(x.values()))'
     note: 'the time step of every frozen-line run'
   - id: 'A-frozen-eddy'
-    tex: '05'
+    tex: 'D'
     at: 'which is 1.6 eddy-turnover times'
     value: '1.6'
     from:
@@ -331,7 +331,7 @@ numbers:
     expr: 'x[1] / tau'
     note: 't = 0.125 over tau_nl = 1/(<k_perp> u_rms) of the initial state (1.58)'
   - id: 'A-frozen-15'
-    tex: '05'
+    tex: 'D'
     at: 'misses $W$ by 15\% in'
     value: '15'
     from:
@@ -344,7 +344,7 @@ numbers:
     expr: '100 * x'
     note: 'sum_m |W_NL - W_LZ| / sum_m W_LZ at t = 0.125, N = 64'
   - id: 'A-frozen-37'
-    tex: '05'
+    tex: 'D'
     at: 'the field-aligned flux by 37\% in'
     value: '37'
     from:
@@ -358,7 +358,7 @@ numbers:
     note: 'max_m |Pi_NL - Pi_LZ| / max Pi_LZ at t = 0.125, N = 64'
   - id: 'A-frozen-W-conv'
     tex: '05'
-    at: 'to between $1.5\times10^{-5}$ for $W(m)$'
+    at: 'falls with the resolution to $1.5\times10^{-5}$ for $W(m)$'
     value: '1.5\times10^{-5}'
     from:
       json: 'frozen'
@@ -381,7 +381,7 @@ numbers:
       - 'Pi'
     note: 'NL - FR relative difference of the field-aligned flux at t = 0.125, N = 64'
   - id: 'A-frozen-nonsp'
-    tex: '05'
+    tex: 'D'
     at: 'it stays between 0.13 and 0.38 at every $N$'
     value:
     - '0.13'
@@ -458,49 +458,14 @@ numbers:
     expr: '[min(r[''cT2_beta_over_2chi2''] / r[''beta''] for r in [r for r in x.values() if r[''N''] == 64 and r[''chi''] > 0.9]), max(r[''cT2_beta_over_2chi2''] / r[''beta''] for r in [r for r in x.values()
       if r[''N''] == 64 and r[''chi''] > 0.9])]'
     note: 'm_*/beta_i = (c_T^2/2)/chi^2 (eq. mstar-scaling) over the 64^3 runs at chi ~ 1: 64.3--131.2, printed rounded to tens (tol 5)'
-  - id: 'A-disc-tail-flux'
-    tex: '08'
-    at: 'grows with the resolution and carries 3\% of the phase-mixing flux at $256^3$'
-    value: '3'
-    from:
-      json: 'kpar'
-      key: 'nseries.{b03n256}.W_par.kw_share'
-    expr: '100 * x'
-    note: 'kappa-weighted share of the free energy along the lines beyond 4 k_1 at 256^3 (2.78%)'
   - id: 'A-disc-M64'
     tex: '08'
-    at: 'with $M=32$ and 64; and their Hermite flux'
+    at: 'with $M=32$ and 64. And their Hermite flux'
     value: '64'
     from:
       json: 'runs'
     expr: 'sorted(set(r[''M''] for r in x.values() if r[''beta''] == 1.0 and r[''M''] != 32))'
     note: 'M of the beta_i = 1 runs other than the M = 32 run'
-  - id: 'A-disc-mf1-kz'
-    tex: '08'
-    at: 'With $g_1$ forced on $|k_z|=k_1$ and $2k_1$ at $64^3$'
-    value: '2'
-    from:
-      yaml: 'configs/forced_beta1_mf1.yaml'
-      key: 'forcing.density.max_nz'
-  - id: 'A-disc-mf1-W'
-    tex: '08'
-    at: 'reproduces it to within 3\%, with no return flux'
-    value: '3'
-    cmp: 'le'
-    from:
-      json: 'mrange'
-      key: 'runs.b1_mf1.new_T_old.W_over_model_maxdev'
-    expr: '100 * x'
-    note: 'g_1-forced run: max |W/model - 1| over 2 <= m <= m_c = 21 with the paper''s T (2.8%), as section 7'
-  - id: 'A-disc-u-tail'
-    tex: '08'
-    at: 'against 5.6\% of the energy of the velocity'
-    value: '5.6'
-    from:
-      json: 'kpar'
-      key: 'alfven.{b03n256}.u_share_above_4'
-    expr: '100 * x'
-    note: 'share of the energy of u_perp along the lines beyond 4 k_1 at 256^3'
   - id: 'A-meth-safety-dt'
     tex: 'D-methods'
     at: 'We therefore take $\Delta t=0.8\times2\sqrt2/\rho$'
@@ -1339,7 +1304,7 @@ numbers:
     note: 'p1lib.coll_rates: GANDALF''s hypercollision rates are zero for m < 2'
   - id: B-setup-coll-below-M2
     tex: '07'
-    at: 'remove only 3\% of the injected free energy there at $\beta_i=1$ and $M=32$'
+    at: 'Below $m=M/2$ they remove only 3\% of the injected free energy'
     value: '3'
     from: {json: data/P1_forced-beta1_20261015_122613/h1_analysis.json, key: gates_recorded.spectral_sanity.Dnu_frac_m_ge_M2}
     with:
@@ -1752,8 +1717,8 @@ numbers:
     from: {yaml: configs/forced_beta1_mf1.yaml, key: forcing.density.max_nz}
     note: largest |n_z| of the g_1 forcing of the run forced through g_1
   - id: B-setup-sample-every
-    tex: '07'
-    at: Every 20 to 160 steps, depending on the run, we record
+    tex: 'D'
+    at: 'recorded every 20 to 160 steps, depending on the run'
     value: ['20', '160']
     from: {yaml: configs/forced_beta1.yaml, key: time.sample_every}
     with:
@@ -1775,8 +1740,8 @@ numbers:
     expr: '[min([x, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]), max([x, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15])]'
     note: 'sampling interval in steps over the 16 forced configs: 20 at 64^3; 40, 80, 160 at 96^3, 128^3, 256^3; 60 at chi = 0.40'
   - id: B-setup-snap-64
-    tex: '07'
-    at: 'On snapshots spaced by $5\,\tau_A$ within the averaging window'
+    tex: 'D'
+    at: 'spaced by $5\,\tau_A$ within the averaging window'
     value: '5'
     from: {yaml: configs/forced_beta1.yaml, key: time.snapshot_every}
     with:
@@ -1789,8 +1754,8 @@ numbers:
     expr: sorted(set([x, c1, c2, c3, c4, c5, c6]))
     note: snapshot interval of the 64^3 runs of tab:runs
   - id: B-setup-snap-hi
-    tex: '07'
-    at: '($10\,\tau_A$ at $96^3$ and above'
+    tex: 'D'
+    at: 'by $10\,\tau_A$ at $96^3$ and above'
     value: '10'
     from: {yaml: configs/forced_beta0p3_n96.yaml, key: time.snapshot_every}
     with:
@@ -1800,8 +1765,8 @@ numbers:
     expr: sorted(set([x, c1, c2, c3]))
     note: snapshot interval of the runs at 96^3, 128^3 and 256^3
   - id: B-setup-snap-scan
-    tex: '07'
-    at: 'and 10--$50\,\tau_A$ in the runs of the $m_*$ scan'
+    tex: 'D'
+    at: 'by 10--$50\,\tau_A$ in the runs of the $m_*$ scan'
     value: 10--50
     from: {yaml: configs/forced_beta0p05_m128.yaml, key: time.snapshot_every}
     with:
@@ -1901,20 +1866,20 @@ numbers:
     from: {json: noecho, key: b1.paired_2_mc}
   - id: B-flux-pilot-model-below1
     tex: '07'
-    at: lies a little below 1 because the sink
+    at: 'gives a ratio a little below 1 as well'
     value: '1'
     cmp: lt
     from: {json: noecho, key: b1.model_2_mc}
     expr: max(x)
     note: the uniform-sink model's ratio over the collision-free range is below 1 (0.982-0.991)
   - id: B-flux-pilot-window
-    tex: '07'
-    at: averaged over the whole window the ratio is 0.957--0.965 (block range 0.955--0.970)
+    tex: 'D'
+    at: 'the ratio is 0.957--0.965 (block range 0.955--0.970)'
     value: 0.957--0.965
     from: {json: mrange, key: runs.b1.new_T_old.noecho}
   - id: B-flux-pilot-window-blocks
-    tex: '07'
-    at: averaged over the whole window the ratio is 0.957--0.965 (block range 0.955--0.970)
+    tex: 'D'
+    at: 'the ratio is 0.957--0.965 (block range 0.955--0.970)'
     value: 0.955--0.970
     from: {json: mrange, key: runs.b1.new_T_old_blocks.noecho}
   - id: B-flux-pilot-W
@@ -1932,35 +1897,16 @@ numbers:
     expr: '[v * 100 for v in x]'
   - id: B-flux-pilot-Pi
     tex: '07'
-    at: 'the field-aligned flux lies 4--6\% above the model (block range $+1$ to $+9\%$'
+    at: 'The field-aligned flux lies 4--6\% above the model (block range $+1$ to $+9\%$'
     value: 4--6
     from: {json: mrange, key: runs.b1.new_T_old.Pi_over_model}
     expr: '[(v - 1) * 100 for v in x]'
   - id: B-flux-pilot-Pi-blocks
     tex: '07'
-    at: 'the field-aligned flux lies 4--6\% above the model (block range $+1$ to $+9\%$'
+    at: 'The field-aligned flux lies 4--6\% above the model (block range $+1$ to $+9\%$'
     value: ['1', '9']
     from: {json: mrange, key: runs.b1.new_T_old_blocks.Pi_over_model}
     expr: '[(v - 1) * 100 for v in x]'
-  - id: B-flux-pilot-Pi-top
-    tex: '07'
-    at: 'Only in the last moments, $m\ge27$, where the hypercollisions dominate, does the flux fall below the model, by up to 13\%'
-    value: '13'
-    labels: ['27']
-    from:
-      json: data/P1_forced-beta1_20261015_122613/h1_analysis.json
-      key: [P_b, traced P(kappa) of the injected pattern, Pi_over_model_m]
-    expr: (1 - min(x[27:32])) * 100 if min(x[:27]) >= 1 > x[27] else float('nan')
-    note: Pi/model of the pilot falls below 1 first at m = 27; largest deficit over 27..31
-  - id: B-flux-pilot-W-32
-    tex: '07'
-    at: 'and $W$ by 14\% at $m=32$'
-    value: '14'
-    labels: ['32']
-    from:
-      json: data/P1_forced-beta1_20261015_122613/h1_analysis.json
-      key: [P_b, traced P(kappa) of the injected pattern, W_over_model_m]
-    expr: (1 - x[32]) * 100
   - id: B-flux-pilot-single
     tex: '07'
     at: 'the model gives $W$ 15--16\% too high'
@@ -1980,18 +1926,6 @@ numbers:
     value: '11'
     from: {json: mrange, key: runs.b1.new_T_old.W_over_g0}
     expr: max(max(x) - 1, 1 - min(x)) * 100
-  - id: B-flux-M64-g0
-    tex: '07'
-    at: 'by up to 25\% in the run at $M=64$'
-    value: '25'
-    from: {json: mrange, key: runs.b1_M64.new_T_old.W_over_g0}
-    expr: max(max(x) - 1, 1 - min(x)) * 100
-  - id: B-flux-M64-traced
-    tex: '07'
-    at: 'against 6\% there with the injected'
-    value: '6'
-    from: {json: mrange, key: runs.b1_M64.new_T_old.W_over_model_maxdev}
-    expr: x * 100
   - id: B-flux-split-b03-64
     tex: '07'
     at: 'it grows from $-0.12$ to $-0.13$ times the phase-mixing part at $64^3$'
@@ -2013,7 +1947,7 @@ numbers:
     from: {json: noecho, key: 'b005.model[2]'}
     expr: (1 - x) * 100
   - id: B-noecho-085-at35
-    tex: '07'
+    tex: 'D'
     at: 'The 0.85, at $m=35$ in the run'
     value: '0.85'
     labels: ['35']
@@ -2023,7 +1957,7 @@ numbers:
     expr: x if am == 35 else float('nan')
     note: the minimum of the window ratio over 8..M/2 at beta_i = 0.05 is at m = 35
   - id: B-noecho-chi040-M2
-    tex: '07'
+    tex: 'D'
     at: 'to as much as 37\% below it at $m=256$'
     value: '37'
     labels: ['256']
@@ -2031,11 +1965,6 @@ numbers:
     with:
       M: {json: runs, key: '{chi040}.M'}
     expr: (1 - x) * 100 if M // 2 == 256 else float('nan')
-  - id: B-mf1-taunl
-    tex: '07'
-    at: 'with $\chi=0.95$ and $\tau_{\rm nl}=0.153$'
-    value: '0.153'
-    from: {json: runs, key: '{b1mf1}.tau_nl'}
   - id: B-mf1-invT
     tex: '07'
     at: '$1/T=0.427$ against 0.421'
@@ -2066,29 +1995,14 @@ numbers:
       key: ['{b1mf1}', W_slopes, 2-8]
   - id: B-mf1-slope-2-8-ref
     tex: '07'
-    at: 'against $-0.54$, and the same'
+    at: 'against $-0.54$, but it is nowhere'
     value: '-0.54'
     from:
       json: runs
       key: ['{b1m64}', W_slopes, 2-8]
-  - id: B-mf1-slope-8-32
-    tex: '07'
-    at: '$-0.71$ over $8\le m\le32$'
-    value: '-0.71'
-    labels: ['8', '32']
-    from:
-      json: runs
-      key: ['{b1mf1}', W_slopes, 8-32]
-  - id: B-mf1-slope-8-32-ref
-    tex: '07'
-    at: 'against $-0.72$; it is nowhere'
-    value: '-0.72'
-    from:
-      json: runs
-      key: ['{b1m64}', W_slopes, 8-32]
   - id: B-mf1-mc
     tex: '07'
-    at: 'reproduces $W(m)$ to within 3\% over the collision-free range $2\le m\le21$ (block range 4--6\%)'
+    at: 'reproduces $W(m)$ to within 3\% over the collision-free range $2\le m\le21$'
     value: ['2', '21']
     from: {json: mrange, key: runs.b1_mf1.m_c}
     with:
@@ -2096,48 +2010,19 @@ numbers:
     expr: '[lo, x]'
   - id: B-mf1-W
     tex: '07'
-    at: 'reproduces $W(m)$ to within 3\% over the collision-free range $2\le m\le21$ (block range 4--6\%)'
+    at: 'reproduces $W(m)$ to within 3\% over the collision-free range $2\le m\le21$'
     value: '3'
     cmp: le
     from: {json: mrange, key: runs.b1_mf1.new_T_old.W_over_model_maxdev}
     expr: x * 100
-  - id: B-mf1-W-blocks
-    tex: '07'
-    at: 'reproduces $W(m)$ to within 3\% over the collision-free range $2\le m\le21$ (block range 4--6\%)'
-    value: 4--6
-    from: {json: mrange, key: runs.b1_mf1.new_T_old_blocks.W_over_model_maxdev}
-    expr: '[v * 100 for v in x]'
   - id: B-mf1-Pi16
     tex: '07'
-    at: 'At $m=16$ the field-aligned flux still carries 75\% of the injected free energy'
+    at: '$m=16$ the field-aligned flux still carries 75\% of the injected free energy'
     value: '75'
     labels: ['16']
     from: {json: blocks, key: 'claims[label=Pi16_b1_mf1].whole'}
     expr: x * 100
   # ---- rows C: section 7 from the field-aligned shares to the age model. Built against the tex at commit ffda022. ----
-  - id: 'C-kpar-kappa1-b1m32'
-    tex: '07'
-    at: 'where $\kappa_1=1.14\,k_1$'
-    value: '1.14'
-    from:
-      json: 'runs'
-      key: '{b1m32}.kappa1_injected'
-  - id: 'C-kpar-tilt-rms'
-    tex: '07'
-    at: 'over the pattern is $0.89\,k_1$'
-    value: '0.89'
-    from:
-      json: 'data/P1_forced-beta1_20261015_122613/h1_analysis.json'
-      key: 'kappa.tilt_rms_over_k1'
-    note: 'run b1m32: rms of b_perp.k_perp over the injected pattern, units of k_1'
-  - id: 'C-kpar-kfa-rms'
-    tex: '07'
-    at: 'the rms field-aligned wavenumber is $1.34\,k_1$'
-    value: '1.34'
-    from:
-      json: 'data/P1_forced-beta1_20261015_122613/h1_analysis.json'
-      key: 'kappa.kF_fa_rms_over_k1'
-    note: 'run b1m32: rms field-aligned wavenumber of the injected pattern, units of k_1'
   - id: 'C-kpar-mean-kappa'
     tex: '07'
     at: 'Its mean field-aligned wavenumber is 1.00--$1.03\,k_1$ at every resolution'
@@ -2146,14 +2031,6 @@ numbers:
       json: 'kpar'
       key: 'nseries'
     expr: '[min([r[''mean_kappa_par''] for r in x.values()]), max([r[''mean_kappa_par''] for r in x.values()])]'
-  - id: 'C-kpar-share-W'
-    tex: '07'
-    at: 'and 0.2--0.4\% of the free energy lies beyond $4\,k_1$'
-    value: '0.2--0.4'
-    from:
-      json: 'kpar'
-      key: 'nseries'
-    expr: '[100*min([r[''W_par''][''share''] for r in x.values()]), 100*max([r[''W_par''][''share''] for r in x.values()])]'
   - id: 'C-kpar-share-injected'
     tex: '07'
     at: 'against 0.5--0.7\% for the injected pattern'
@@ -2164,21 +2041,12 @@ numbers:
     expr: '[100*min([r[''F_par''][''share''] for r in x.values()]), 100*max([r[''F_par''][''share''] for r in x.values()])]'
   - id: 'C-kpar-tail-256'
     tex: '07'
-    at: 'and 0.40\% at $256^3$, where one snapshot reaches 0.79\%'
+    at: 'and 0.40\% at $256^3$, against'
     value: '0.40'
     from:
       json: 'kpar'
       key: 'nseries.{b03n256}.W_par.share'
     expr: '100*x'
-  - id: 'C-kpar-tail-256-snap'
-    tex: '07'
-    at: 'and 0.40\% at $256^3$, where one snapshot reaches 0.79\%'
-    value: '0.79'
-    from:
-      json: 'kpar'
-      key: 'nseries.{b03n256}.W_par.share_snaps'
-    expr: '100*x[1]'
-    note: 'largest snapshot share at 256^3'
   - id: 'C-kpar-kw-64'
     tex: '07'
     at: 'Its share of the phase-mixing flux grows from 1.1\% to 2.8\%'
@@ -2195,14 +2063,6 @@ numbers:
       json: 'kpar'
       key: 'nseries.{b03n256}.W_par.kw_share'
     expr: '100*x'
-  - id: 'C-kpar-kw-97'
-    tex: '07'
-    at: 'so at $256^3$ 97\% of the phase-mixing flux along the lines is at $\kappa\le4\,k_1$'
-    value: '97'
-    from:
-      json: 'kpar'
-      key: 'nseries.{b03n256}.W_par.kw_share'
-    expr: '100*(1-x)'
   - id: 'C-kpar-frozen-64'
     tex: '07'
     at: 'this share is 1.0\% at $64^3$ and 1.2\% at $256^3$'
@@ -2243,23 +2103,9 @@ numbers:
         json: 'kpar'
         key: 'nseries.{b03n256}.frozen_model.kw_share'
     expr: '100*(x-fm)'
-  - id: 'C-kpar-excess-above8'
-    tex: '07'
-    at: 'of which 1.0 lies beyond $8\,k_1$'
-    value: '1.0'
-    from:
-      json: 'kpar'
-      key: 'nseries.{b03n256}.W_par.kw_share_above_8'
-    with:
-      fm:
-        json: 'kpar'
-        key: 'nseries.{b03n256}.frozen_model.kw_share_above_8'
-    expr: '100*(x-fm)'
-    labels: ['8']
-    note: 'excess of the measured kappa-weighted share over the frozen-kappa model beyond 8 k_1 at 256^3'
   - id: 'C-kpar-z-64'
     tex: '07'
-    at: 'grows from 11\% to 48\% along $z$'
+    at: 'grows over the same resolutions from 11\% to 48\%'
     value: '11'
     from:
       json: 'kpar'
@@ -2267,72 +2113,31 @@ numbers:
     expr: '100*x'
   - id: 'C-kpar-z-256'
     tex: '07'
-    at: 'grows from 11\% to 48\% along $z$'
+    at: 'grows over the same resolutions from 11\% to 48\%'
     value: '48'
     from:
       json: 'kpar'
       key: 'nseries.{b03n256}.W_z.kw_share'
     expr: '100*x'
-  - id: 'C-kpar-u-kw-64'
-    tex: '07'
-    at: 'along the lines from 6\% to 24\%'
-    value: '6'
-    from:
-      json: 'kpar'
-      key: 'alfven.{b03m64}.u.kw_share'
-    expr: '100*x'
-  - id: 'C-kpar-u-kw-256'
-    tex: '07'
-    at: 'along the lines from 6\% to 24\%'
-    value: '24'
-    from:
-      json: 'kpar'
-      key: 'alfven.{b03n256}.u.kw_share'
-    expr: '100*x'
   - id: 'C-kpar-g0-share-b03m64'
     tex: '07'
-    at: 'while $g_0$ holds 0.11\%, 0.14\%, 0.18\% and 0.23\% of its variance there'
+    at: 'while $g_0$ holds 0.11\% and'
     value: '0.11'
     from:
       json: 'kpar'
       key: 'alfven.{b03m64}.g0.share'
     expr: '100*x'
-  - id: 'C-kpar-g0-share-b03n96'
-    tex: '07'
-    at: 'while $g_0$ holds 0.11\%, 0.14\%, 0.18\% and 0.23\% of its variance there'
-    value: '0.14'
-    from:
-      json: 'kpar'
-      key: 'alfven.{b03n96}.g0.share'
-    expr: '100*x'
-  - id: 'C-kpar-g0-share-b03n128'
-    tex: '07'
-    at: 'while $g_0$ holds 0.11\%, 0.14\%, 0.18\% and 0.23\% of its variance there'
-    value: '0.18'
-    from:
-      json: 'kpar'
-      key: 'alfven.{b03n128}.g0.share'
-    expr: '100*x'
   - id: 'C-kpar-g0-share-b03n256'
     tex: '07'
-    at: 'while $g_0$ holds 0.11\%, 0.14\%, 0.18\% and 0.23\% of its variance there'
+    at: 'and 0.23\% of its variance'
     value: '0.23'
     from:
       json: 'kpar'
       key: 'alfven.{b03n256}.g0.share'
     expr: '100*x'
-  - id: 'C-kpar-u-over-g0'
-    tex: '07'
-    at: '0.23\% of its variance there, 14 to 25 times less'
-    value: ['14', '25']
-    from:
-      json: 'kpar'
-      key: 'alfven'
-    expr: '[min([r[''u''][''share'']/r[''g0''][''share''] for r in x.values()]), max([r[''u''][''share'']/r[''g0''][''share''] for r in x.values()])]'
-    note: 'ratio of the u_perp share to the g_0 share beyond 4 k_1 at each resolution, [min, max]'
   - id: 'C-kpar-band-low'
     tex: '07'
-    at: 'its $\kappa_1$ grows from about $1.0\,k_1$ in the band $k_\perp\le2k_1$'
+    at: '$\kappa_1$ grows from about $1.0\,k_1$ in the band $k_\perp\le2k_1$'
     value: ['1.0', '1.0']
     from:
       json: 'kpar'
@@ -2376,96 +2181,25 @@ numbers:
     from:
       json: 'blocks'
       key: 'run_table.b1.cT2_beta_over_2chi2'
-  - id: 'C-brk-age-16'
-    tex: '07'
-    at: 'reaches $m=16$ after about $0.8\,\tau_A$'
-    value: '0.8'
-    from:
-      json: 'runs'
-      key: '{b1m32}.age_eddy_m2_m16'
-    with:
-      tau:
-        json: 'runs'
-        key: '{b1m32}.tau_nl'
-    expr: 'x[1]*tau'
-    cmp: 'approx'
-    labels: ['16']
-    note: 'arrival age sqrt(2m)/(s kappa_1) at m = 16, stored in units of tau_nl'
-  - id: 'C-brk-age-32'
-    tex: '07'
-    at: '$m=32$ after $1.1\,\tau_A$'
-    value: '1.1'
-    from:
-      json: 'runs'
-      key: '{b1m32}.s_kappa1_T'
-    with:
-      invT:
-        json: 'runs'
-        key: '{b1m32}.inv_T'
-    expr: 'math.sqrt(2*32)/(x*invT)'
-    labels: ['32']
-    note: 'computed: no stored age at m = 32; sqrt(2m)/(s kappa_1) with s kappa_1 = s_kappa1_T * inv_T'
-  - id: 'C-brk-T'
-    tex: '07'
-    at: 'against $T=2.3\,\tau_A$'
-    value: '2.3'
-    from:
-      json: 'blocks'
-      key: 'run_table.b1.T'
   - id: 'C-brk-coll'
     tex: '07'
-    at: 'the hypercollisions remove 59\% of the injected free energy'
+    at: 'they remove 59\% of the injected free energy'
     value: '59'
     from:
       json: 'blocks'
       key: 'claims[label=coll_pilot].whole'
     expr: '100*x'
-  - id: 'C-brk-coll-blocks'
-    tex: '07'
-    at: 'injected free energy (block range 56--61\%)'
-    value: '56--61'
-    from:
-      json: 'blocks'
-      key: 'claims[label=coll_pilot].blocks_fixed'
-    expr: '[100*min(x), 100*max(x)]'
-  - id: 'C-brk-reduce-16'
-    tex: '07'
-    at: 'reduces $W$ by only 29\% at $m=16$'
-    value: '29'
-    from:
-      json: 'runs'
-      key: '{b1m32}.age_eddy_m2_m16'
-    with:
-      tau:
-        json: 'runs'
-        key: '{b1m32}.tau_nl'
-      invT:
-        json: 'runs'
-        key: '{b1m32}.inv_T'
-    expr: '100*(1-math.exp(-x[1]*tau*invT))'
-    labels: ['16']
-    note: 'computed: 1 - exp(-age/T) at m = 16 from the stored age and 1/T'
-  - id: 'C-brk-reduce-32'
-    tex: '07'
-    at: 'and 39\% at $m=32$, and at $\beta_i=1$'
-    value: '39'
-    from:
-      json: 'runs'
-      key: '{b1m32}.s_kappa1_T'
-    expr: '100*(1-math.exp(-math.sqrt(2*32)/x))'
-    labels: ['32']
-    note: 'computed: 1 - exp(-sqrt(2m)/(s kappa_1 T)) at m = 32'
   - id: 'C-brk-Lambda-b03'
-    tex: '07'
-    at: 'the branch is $\Lambda^+=6.2206$'
+    tex: 'D'
+    at: 'The branch is $\Lambda^+=6.2206$'
     value: '6.2206'
     from:
       text: 'data/P1_forced-beta0p3_20261016_145938/P1_forced-beta0p3_20261016_145938.json'
       regex: 'Lambda = ([\d.]+)'
     note: 'Lambda^+ as the run recorded it (the config gives the expression -1 + 10/3 + sqrt(4 + 100/9))'
   - id: 'C-brk-Lambda-b01'
-    tex: '07'
-    at: 'and $19.198$. At'
+    tex: 'D'
+    at: 'and $19.198$ at $\beta_i=0.1$'
     value: '19.198'
     from:
       text: 'data/P1_forced-beta0p1dt_20261016_234138/P1_forced-beta0p1dt_20261016_234138.json'
@@ -2482,22 +2216,15 @@ numbers:
     cmp: 'approx'
     tol: 0.5
     note: '(s kappa T)^2/2 with the measured T and kappa from k_1 (5.7) to the rms field-aligned wavenumber (9.9), beta_i = 0.1, M = 32; with the mean kappa_1 of the table it is 6.9-7.2'
-  - id: 'C-fit-mlo-range'
-    tex: '07'
-    at: 'over the collision-free range $2\le m\le m_{\rm c}$'
-    value: '2'
-    from:
-      json: 'mrange'
-      key: 'rule.m_lo'
   - id: 'C-fit-mlo-bias'
-    tex: '07'
+    tex: 'D'
     at: 'over a short range from $m=2$ it biases'
     value: '2'
     from:
       json: 'mrange'
       key: 'rule.m_lo'
   - id: 'C-fit-span-b01'
-    tex: '07'
+    tex: 'D'
     at: 'The fit range spans 0.7 decay lengths at $\beta_i=0.1$ and $M=32$'
     value: '0.7'
     from:
@@ -2510,7 +2237,7 @@ numbers:
     expr: '(math.sqrt(2*x[''b01''][''m_c''])-math.sqrt(2*lo))/x[''b01''][''ell_c'']'
     note: 'decay lengths in 2 <= m <= m_c: (sqrt(2 m_c) - sqrt(2 m_lo))/ell_c'
   - id: 'C-fit-span-b01-M64'
-    tex: '07'
+    tex: 'D'
     at: '1.5 at $\beta_i=0.1$ and $M=64$'
     value: '1.5'
     from:
@@ -2522,7 +2249,7 @@ numbers:
         key: 'rule.m_lo'
     expr: '(math.sqrt(2*x[''b01_M64''][''m_c''])-math.sqrt(2*lo))/x[''b01_M64''][''ell_c'']'
   - id: 'C-fit-span-scan'
-    tex: '07'
+    tex: 'D'
     at: 'and 1.5 to 3.4 in the runs of the $m_*$ scan'
     value: ['1.5', '3.4']
     from:
@@ -2562,7 +2289,7 @@ numbers:
         key: 'table3'
     expr: '[min([x[a][''ell_c_blocks''][0]/x[a][''ell_model_c''] for a in scan + [''b01'']]), max([x[a][''ell_c_blocks''][1]/x[a][''ell_model_c''] for a in scan + [''b01'']])]'
   - id: 'C-fit-span-b03'
-    tex: '07'
+    tex: 'D'
     at: 'it spans only 0.3 and 0.08 decay lengths at $M=32$'
     value: '0.3'
     from:
@@ -2574,7 +2301,7 @@ numbers:
         key: 'rule.m_lo'
     expr: '(math.sqrt(2*x[''b03''][''m_c''])-math.sqrt(2*lo))/x[''b03''][''ell_c'']'
   - id: 'C-fit-span-b1'
-    tex: '07'
+    tex: 'D'
     at: 'it spans only 0.3 and 0.08 decay lengths at $M=32$'
     value: '0.08'
     from:
@@ -2587,7 +2314,7 @@ numbers:
     expr: '(math.sqrt(2*x[''b1''][''m_c''])-math.sqrt(2*lo))/x[''b1''][''ell_c'']'
   - id: 'C-fit-span-M64'
     tex: '07'
-    at: 'and at most 0.6 at $M=64$ at any resolution'
+    at: 'spans at most 0.6 decay lengths at any resolution'
     value: '0.6'
     from:
       json: 'mrange'
@@ -2599,7 +2326,7 @@ numbers:
     expr: 'max([(math.sqrt(2*r[''m_c''])-math.sqrt(2*lo))/r[''ell_c''] for r in x.values() if r[''M''] == 64 and r[''beta''] in (0.3, 1.0)])'
     cmp: 'le'
   - id: 'C-fit-ell-ratio-unres'
-    tex: '07'
+    tex: 'D'
     at: 'the fitted value is 1.2 to 1.7 times that of the model'
     value: ['1.2', '1.7']
     from:
@@ -3114,29 +2841,29 @@ numbers:
       json: 'runs'
       key: '{chi040}.chi_out'
   - id: 'C-mstar-epsA-0.3'
-    tex: '07'
-    at: 'injection rate $\eps_A$ from 0.3 to 0.1, 0.031 and 0.0035'
+    tex: 'D'
+    at: 'is lowered from 0.3 to 0.1, 0.031 and 0.0035'
     value: '0.3'
     from:
       yaml: 'configs/forced_beta0p05_m128.yaml'
       key: 'forcing.alfven.eps'
   - id: 'C-mstar-epsA-0.1'
-    tex: '07'
-    at: 'injection rate $\eps_A$ from 0.3 to 0.1, 0.031 and 0.0035'
+    tex: 'D'
+    at: 'is lowered from 0.3 to 0.1, 0.031 and 0.0035'
     value: '0.1'
     from:
       yaml: 'configs/forced_beta0p05_chi0p7_m128.yaml'
       key: 'forcing.alfven.eps'
   - id: 'C-mstar-epsA-0.031'
-    tex: '07'
-    at: 'injection rate $\eps_A$ from 0.3 to 0.1, 0.031 and 0.0035'
+    tex: 'D'
+    at: 'is lowered from 0.3 to 0.1, 0.031 and 0.0035'
     value: '0.031'
     from:
       yaml: 'configs/forced_beta0p05_chi0p5_m256.yaml'
       key: 'forcing.alfven.eps'
   - id: 'C-mstar-epsA-0.0035'
-    tex: '07'
-    at: 'injection rate $\eps_A$ from 0.3 to 0.1, 0.031 and 0.0035'
+    tex: 'D'
+    at: 'is lowered from 0.3 to 0.1, 0.031 and 0.0035'
     value: '0.0035'
     from:
       yaml: 'configs/forced_beta0p05_chi0p35_m512_eta33.yaml'
@@ -3158,20 +2885,6 @@ numbers:
       regex: 'def fit_decay_window\(W: np\.ndarray, M: int, efolds: float = ([\d.]+), m_lo: int = (\d+)'
     expr: '[x[1], math.sqrt(2*x[1]), x[0]]'
     note: 'm_lo, sqrt(2 m_lo) and efolds of h1lib.fit_decay_window'
-  - id: 'C-mstar-ne-mlo'
-    tex: '07'
-    at: 'The range $2\le m\le M/2$ holds 1.7 to 3.5 decay lengths'
-    value: '2'
-    from:
-      text: 'scripts/h1lib.py'
-      regex: 'def fit_decay_window\(W: np\.ndarray, M: int, efolds: float = [\d.]+, m_lo: int = (\d+)'
-  - id: 'C-mstar-ne-range'
-    tex: '07'
-    at: 'The range $2\le m\le M/2$ holds 1.7 to 3.5 decay lengths'
-    value: ['1.7', '3.5']
-    from:
-      json: 'mstar'
-    expr: '[min([p[''fit_n_e''] for p in x[''beta_scan''] + x[''chi_scan'']]), max([p[''fit_n_e''] for p in x[''beta_scan''] + x[''chi_scan'']])]'
   - id: 'C-mstar-coll-top'
     tex: '07'
     at: 'the hypercollisional rate $2\nu_m$ is at most 13\% of $1/T$'
@@ -3297,7 +3010,7 @@ numbers:
       key: '{chi056}.chi_out'
   - id: 'C-mc-model-040'
     tex: '07'
-    at: 'but at $\chi=0.40$ it is 167, 2.8 times'
+    at: 'At $\chi=0.40$ it is 167, 2.8 times'
     value: '167'
     from:
       json: 'mstar'
@@ -3368,51 +3081,9 @@ numbers:
       json: 'blocks'
       key: 'claims[label=collapse_m].blocks_fixed'
     expr: '[100*min(x), 100*max(x)]'
-  - id: 'C-unif-W-b1'
-    tex: '07'
-    at: 'is within 7\% of the model with the traced $P(\kappa)$ over the collision-free range, at both $M$'
-    value: '7'
-    from:
-      json: 'mrange'
-      key: 'runs'
-    expr: '100*max([x[''b1''][''new_T_old''][''W_over_model_maxdev''], x[''b1_M64''][''new_T_old''][''W_over_model_maxdev'']])'
-    cmp: 'le'
-    note: 'T over 2 <= m <= 16 (the paper''s T), W/model over 2 <= m <= m_c (h1_mrange new_T_old)'
-  - id: 'C-unif-W-b1-blocks-32'
-    tex: '07'
-    at: 'at both $M$ (block range up to 10\% and 14\%)'
-    value: '10'
-    from:
-      json: 'mrange'
-      key: 'runs.b1.new_T_old_blocks.W_over_model_maxdev'
-    expr: '100*x[1]'
-  - id: 'C-unif-W-b1-blocks-64'
-    tex: '07'
-    at: 'at both $M$ (block range up to 10\% and 14\%)'
-    value: '14'
-    from:
-      json: 'mrange'
-      key: 'runs.b1_M64.new_T_old_blocks.W_over_model_maxdev'
-    expr: '100*x[1]'
-  - id: 'C-unif-W-above-b03'
-    tex: '07'
-    at: 'by up to 20\% and 39\% at $\beta_i=0.3$ and 0.1 at $M=32$'
-    value: '20'
-    from:
-      json: 'mrange'
-      key: 'runs.b03.new_T_old.W_over_model'
-    expr: '100*(x[1]-1)'
-  - id: 'C-unif-W-above-b01'
-    tex: '07'
-    at: 'by up to 20\% and 39\% at $\beta_i=0.3$ and 0.1 at $M=32$'
-    value: '39'
-    from:
-      json: 'mrange'
-      key: 'runs.b01.new_T_old.W_over_model'
-    expr: '100*(x[1]-1)'
   - id: 'C-unif-W-above-b03-M64'
     tex: '07'
-    at: 'and by up to 20\% and 42\% at $M=64$'
+    at: 'by up to 20\% and 42\% at $M=64$'
     value: '20'
     from:
       json: 'mrange'
@@ -3420,7 +3091,7 @@ numbers:
     expr: '100*(x[1]-1)'
   - id: 'C-unif-W-above-b01-M64'
     tex: '07'
-    at: 'and by up to 20\% and 42\% at $M=64$'
+    at: 'by up to 20\% and 42\% at $M=64$'
     value: '42'
     from:
       json: 'mrange'
@@ -3562,60 +3233,12 @@ numbers:
   # ------------------------------------------------------------------
   # tab:scorecard (07, lines 5-24)
   # ------------------------------------------------------------------
-  - id: D-sc-kpar-z
-    tex: '07'
-    at: 'along $z$, 48\% of the flux lies there'
-    value: '48'
-    from: {json: kpar, key: 'nseries.{b03n256}.W_z.kw_share'}
-    expr: x * 100
-  - id: D-sc-W64
-    tex: '07'
-    at: '$W(m)$ within 7\% at $64^3$ ($\beta_i=1$)'
-    value: '7'
-    cmp: le
-    from: {json: mrange, key: runs.b1.new_T_old.W_over_model_maxdev}
-    with:
-      m64: {json: mrange, key: runs.b1_M64.new_T_old.W_over_model_maxdev}
-      mf1: {json: mrange, key: runs.b1_mf1.new_T_old.W_over_model_maxdev}
-    expr: max(x, m64, mf1) * 100
-    note: largest |W/model - 1| over 2 <= m <= m_c with the T of each run (T over 2..16), the 64^3 runs at beta_i = 1
-  - id: D-sc-W128
-    tex: '07'
-    at: 'within $-9\%$ to $+13\%$ at $128^3$ and $256^3$, for $2\le m\le m_{\rm c}$'
-    value: ['-9', '13']
-    labels: ['2']
-    from: {json: mrange, key: runs}
-    with: {mlo: {json: mrange, key: rule.m_lo}}
-    expr: "[100 * (min([x[k]['new_T_old']['W_over_model'][0] for k in ['b03_N128', 'b03_N256', 'b1_N128']]) - 1), 100 * (max([x[k]['new_T_old']['W_over_model'][1] for k in ['b03_N128', 'b03_N256', 'b1_N128']]) - 1)] if mlo == 2 else []"
-  - id: D-sc-q13
-    tex: '07'
-    at: '$D_\perp/W$ varies by 13\% over $2\le m\le m_{\rm c}$ ($\beta_i=1$, $64^3$)'
-    value: '13'
-    labels: ['2']
-    from: {json: mrange, key: runs.b1.new.q_max_over_min}
-    with: {mlo: {json: mrange, key: rule.m_lo}}
-    expr: "(x - 1) * 100 if mlo == 2 else -1"
-    note: max/min of D_perp/W over 2 <= m <= m_c = 9 in the pilot (as 07:79)
-  - id: D-sc-q-res
-    tex: '07'
-    at: 'there at $\beta_i=0.3$ grows from 1.44 at $64^3$ to 1.72 at $256^3$'
-    value: ['1.44', '1.72']
-    from: {json: mrange, key: runs.b03_M64.new.q_max_over_min}
-    with: {n256: {json: mrange, key: runs.b03_N256.new.q_max_over_min}}
-    expr: '[x, n256]'
-  - id: D-sc-cT
-    tex: '07'
-    at: '$c_T=11$--16;'
-    value: ['11', '16']
-    from: {json: runs}
-    expr: "[min([r['T_over_tau_nl'] for r in x.values() if r['N'] == 64 and r['eta'] == 300]), max([r['T_over_tau_nl'] for r in x.values() if r['N'] == 64 and r['eta'] == 300])]"
-    note: c_T = T/tau_nl of the 64^3 runs at chi ~ 0.95 (eta = 300; tab:runs and the beta scan of tab:mstar)
   # ------------------------------------------------------------------
   # 07: the run with s = 0 at 64^3 (paragraph "The run with $s=0$ tests this sink")
   # ------------------------------------------------------------------
   - id: D-s0-beta
     tex: '07'
-    at: 'with $\beta_i$ set to $10^{-8}$'
+    at: 'but with $\beta_i=10^{-8}$, so that'
     value: '10^{-8}'
     from: {yaml: configs/forced_s0dt.yaml, key: velocity.beta_i}
   - id: D-s0-s
@@ -3630,12 +3253,6 @@ numbers:
     from: {json: s0}
     expr: "[x['T_ps'], x['blocks']['T_ps_se']]"
     note: T_ps = <W_0>/<D_perp,0> over the 100 tau_A window and its four-block standard error
-  - id: D-s0-Wfluct
-    tex: '07'
-    at: '$W$ varies by 23\% about its mean'
-    value: '23'
-    from: {json: s0, key: steady_fluct.W}
-    expr: x * 100
   # ------------------------------------------------------------------
   # 07: the runs with s = 0 at 128^3 and 256^3 (Study 05, claim C1)
   # ------------------------------------------------------------------
@@ -3656,13 +3273,13 @@ numbers:
     expr: "x if x == n256 else float('nan')"
   - id: D-s0n-Tps128
     tex: '07'
-    at: 'the residence time of the scalar is $2.64\pm0.11\,\tau_A$ at $128^3$'
+    at: 'the residence time is $2.64\pm0.11\,\tau_A$ at $128^3$'
     value: '2.64'
     from: {script: 'studies/05-drain-time/derivations/t-ps-check.py studies/05-drain-time/data/controls/P1_control-s0-n128_20261206_005703 studies/05-drain-time/data/controls/P1_control-s0-n256_20261206_005701 --width 50', regex: 'route 1\s+P1_control-s0-n128\S*\s+[\d.]+-\s*[\d.]+\s+([\d.]+)'}
     note: T_ps = <W_0>/<D_perp,0> over the final 50 tau_A (Study 05 C1, route 1)
   - id: D-s0n-Tps128-err
     tex: '07'
-    at: 'the residence time of the scalar is $2.64\pm0.11\,\tau_A$ at $128^3$'
+    at: 'the residence time is $2.64\pm0.11\,\tau_A$ at $128^3$'
     value: '0.11'
     from: {text: studies/05-drain-time/reviews/2026-12-07-critic-tps-controls-r2.md, regex: 'Defensible values are T_ps = 2\.64 ± (0\.\d+) at 128³'}
     note: the critic's ACF error of the ratio (round 2, upper value), as Study 05 C1 states; tail_sink.json T_ps_err holds the same 0.11 as an input
@@ -3710,13 +3327,13 @@ numbers:
   # 07: the run at chi = 0.40 (paragraph "The age dependence also explains")
   # ------------------------------------------------------------------
   - id: D-chi040-q
-    tex: '07'
+    tex: 'D'
     at: 'There $D_\perp/W$ varies by a factor of 7.1 over the collision-free range'
     value: '7.1'
     from: {json: mrange, key: runs.chi040.new.q_max_over_min}
     note: max/min of D_perp/W over 2 <= m <= m_c
   - id: D-chi-q-others
-    tex: '07'
+    tex: 'D'
     at: 'against 1.2, 1.5 and 2.0 at $\chi=0.96$, 0.75 and 0.56'
     value: ['1.2', '1.5', '2.0']
     from: {json: mrange, key: runs.b005.new.q_max_over_min}
@@ -3725,12 +3342,12 @@ numbers:
       c056: {json: mrange, key: runs.chi056.new.q_max_over_min}
     expr: '[x, c075, c056]'
   - id: D-chi040-mmax
-    tex: '07'
+    tex: 'D'
     at: 'over the range $m\le171$ on which the break is measured'
     value: '171'
     from: {json: runs, key: '{chi040}.fit_m_max'}
   - id: D-skTfit-chi040
-    tex: '07'
+    tex: 'D'
     at: '$s\kappa_1T$ agrees with the fitted $\ell_*$ to within 9\% at $\chi=0.40$'
     value: '9'
     cmp: le
@@ -3738,7 +3355,7 @@ numbers:
     expr: abs(x - 1) * 100
     note: 'ell_*/(s kappa_1 T) differs from 1 by 9.3% with T from the rate averaged over the fit range; (s kappa_1 T)/ell_* by 10.2%'
   - id: D-skTfit-others
-    tex: '07'
+    tex: 'D'
     at: 'and to within 5\% in every other run of table'
     value: '5'
     cmp: le
@@ -3790,10 +3407,10 @@ numbers:
     expr: "[min([r['chi_out'] for r in x.values() if r['M'] == 64 and r['eta'] == 300 and (r['N'] > 64 or r['run_id'] in ['P1_forced-beta1-m64_20261018_144645', 'P1_forced-beta0p3-m64_20261018_144656'])]), max([r['chi_out'] for r in x.values() if r['M'] == 64 and r['eta'] == 300 and (r['N'] > 64 or r['run_id'] in ['P1_forced-beta1-m64_20261018_144645', 'P1_forced-beta0p3-m64_20261018_144656'])])]"
   - id: D-res-cT
     tex: '07'
-    at: '$c_T$ rises from 13.2 at $64^3$ to 16.4, 18.4 and 24.6 at $\beta_i=0.3$, and from 15.4 to 22.6 at $\beta_i=1$'
-    value: ['13.2', '16.4', '18.4', '24.6', '15.4', '22.6']
+    at: '$c_T$ rises from 13.2 at $64^3$ to 24.6 at $256^3$ at $\beta_i=0.3$'
+    value: ['13.2', '24.6']
     from: {json: resn}
-    expr: "x['0.3']['T_of_N']['T_over_tau_nl'] + [x['1']['low']['T_over_tau_nl'], x['1']['high']['T_over_tau_nl']]"
+    expr: "[x['0.3']['T_of_N']['T_over_tau_nl'][x['0.3']['T_of_N']['N'].index(n)] for n in (64, 256)]"
   - id: D-res-T-doubling
     tex: '07'
     at: '$T$ grows by 5--6 outer eddy-turnover times with each doubling up to $256^3$'
@@ -3839,18 +3456,12 @@ numbers:
   # ------------------------------------------------------------------
   - id: D-in-noecho5
     tex: '01'
-    at: 'at the measured field-aligned wavenumber to within 5\% in every run'
+    at: 'to within 5\% in every run'
     value: '5'
     cmp: le
     from: {json: noecho}
     expr: "max([max(abs(r['paired_8_M2'][0] - 1), abs(r['paired_8_M2'][1] - 1)) for r in x.values()]) * 100"
     note: the no-echo ratio of every run, taken at the snapshot times, 8 <= m <= M/2 (0.950-1.012)
-  - id: D-in-kpar
-    tex: '01'
-    at: 'to 0.4\% of the free energy and 3\% of its phase-mixing flux at $256^3$'
-    value: ['0.4', '3']
-    from: {json: kpar, key: 'nseries.{b03n256}.W_par'}
-    expr: "[x['share'] * 100, x['kw_share'] * 100]"
   # ------------------------------------------------------------------
   # 08-discussion, the paragraph "The main open question"
   # ------------------------------------------------------------------
@@ -4600,10 +4211,20 @@ numbers:
     from: {script: 'studies/05-drain-time/code/block_tps.py studies/05-drain-time/data/controls/P1_control-s0-n256_20261206_005701 50', regex: '4 blocks W/D\s*:.*\(max-min\)/mean ([\d.]+)'}
     note: (max - min)/mean of T_ps = W/D over four blocks of the final 50 tau_A
 
+  - id: R10-in-kpar-tail-256
+    tex: '01'
+    at: 'but holds 0.4\% of the free energy at $256^3$'
+    value: '0.4'
+    from:
+      json: 'kpar'
+      key: 'nseries.{b03n256}.W_par.share'
+    expr: '100*x'
+    note: 'as C-kpar-tail-256: share of the free energy beyond 4 k_1 along the field lines, beta_i = 0.3, 256^3'
+
   # ---- rows added 2026-12-07 for the numbers that had no source; contexts from the text at 89d1872 ----
   - id: U-frozen-factor80
     tex: '05'
-    at: 'to a factor of about 80 at $m=8$'
+    at: 'by a factor of about 80 at $m=8$'
     value: '80'
     labels: ['8']
     cmp: approx
@@ -4611,7 +4232,7 @@ numbers:
     from: {script: analysis/h1_unsourced_numbers.py, regex: 'miss factor W/W_kz at m=8 \(N=64, the figure.s run\): ([\d.]+)'}
     note: 'W/W_kz at m = 8, t = 0.125, N = 64 (the run of figure fig:frozen a): 75.8 (75.7-77.5 at every N); about 80 at one significant figure'
   - id: U-W35-snapshots
-    tex: '07'
+    tex: 'D'
     at: '$W(35)$ is intermittent, 0.49 to 1.06 times its window mean'
     value: '0.49--1.06'
     labels: ['35']
@@ -4706,7 +4327,7 @@ numbers:
     note: 'as D-in-noecho5: the no-echo ratio of every run at the snapshot times, 8 <= m <= M/2 (0.950-1.012)'
   - id: A-intro-cT
     tex: '01'
-    at: we measure $c_T=11$--16, so there $m_*$ is 60 to 130 times $\beta_i$
+    at: 'That is 11 to 16 outer eddy-turnover times'
     value: 11--16
     from:
       json: blocks
@@ -4715,7 +4336,7 @@ numbers:
     note: c_T = T/tau_nl over the 64^3 runs at chi ~ 1 (chi > 0.9; 10.88--15.86); the chi = 0.75, 0.56, 0.40 runs have 11.9, 13.9, 25.9
   - id: A-intro-mstar
     tex: '01'
-    at: we measure $c_T=11$--16, so there $m_*$ is 60 to 130 times $\beta_i$
+    at: 'the break lies at 60 to 130 times $\beta_i$, well above'
     value:
     - '60'
     - '130'
@@ -4726,37 +4347,6 @@ numbers:
       key: run_table
     expr: '[min(r[''cT2_beta_over_2chi2''] / r[''beta''] for r in [r for r in x.values() if r[''N''] == 64 and r[''chi''] > 0.9]), max(r[''cT2_beta_over_2chi2''] / r[''beta''] for r in [r for r in x.values() if r[''N''] == 64 and r[''chi''] > 0.9])]'
     note: 'm_*/beta_i = (c_T^2/2)/chi^2 (eq. mstar-scaling) over the 64^3 runs at chi ~ 1: 64.3--131.2, printed rounded to tens (tol 5)'
-  - id: P3-in-noecho-m8
-    tex: '01'
-    at: this ratio changes between $m=8$ and $m=M/2$ by at most 1.3 standard errors in every run
-    value: '8'
-    from: {text: analysis/h1_noecho_spread.py, regex: 'sel = \(m >= (\d+)\) & \(m <= M // 2\)'}
-    note: lower end of the m-range of the jackknife change of R/R_mod (h1_noecho_spread.py)
-  - id: P3-in-noecho-se
-    tex: '01'
-    at: this ratio changes between $m=8$ and $m=M/2$ by at most 1.3 standard errors in every run
-    value: '1.3'
-    from: {json: data/h1_noecho_spread.json}
-    expr: max(abs(r['change']) / r['change_se'] for r in x.values())
-    note: '"at most": the largest |change of R/R_mod from m = 8 to M/2| over its jackknife standard error, over the 16 forced runs (1.302, chi = 0.75), rounds to 1.3'
-  - id: P3-in-noecho-b03-64
-    tex: '01'
-    at: it lies 0--2\% below the model's at $64^3$
-    value: 0--2
-    from:
-      json: noecho
-      key: b03_M64
-    expr: '[100 * (1 - max(p / q for p, q in zip(x[''paired''][8:x[''M''] // 2 + 1], x[''model''][8:x[''M''] // 2 + 1]))), 100 * (1 - min(p / q for p, q in zip(x[''paired''][8:x[''M''] // 2 + 1], x[''model''][8:x[''M''] // 2 + 1])))]'
-    note: 1 - R/R_mod (paired ratio over the model's) over 8 <= m <= M/2 at beta_i = 0.3, M = 64, 64^3 (0.977-1.000)
-  - id: P3-in-noecho-b03-256
-    tex: '01'
-    at: and 2--4\% below it at $256^3$
-    value: 2--4
-    from:
-      json: noecho
-      key: b03_N256
-    expr: '[100 * (1 - max(p / q for p, q in zip(x[''paired''][8:x[''M''] // 2 + 1], x[''model''][8:x[''M''] // 2 + 1]))), 100 * (1 - min(p / q for p, q in zip(x[''paired''][8:x[''M''] // 2 + 1], x[''model''][8:x[''M''] // 2 + 1])))]'
-    note: 1 - R/R_mod over 8 <= m <= M/2 at beta_i = 0.3, M = 64, 256^3 (0.964-0.979)
   - id: P3-in-unif-W64
     tex: '01'
     at: describes $W(m)$ to within 7\% at $64^3$ and $\beta_i=1$
@@ -4788,84 +4378,24 @@ numbers:
       key: runs
     expr: '[100 * (max(x[k][''new_T_old''][''W_over_model''][1] for k in [''b03'', ''b03_M64'']) - 1), 100 * (max(x[k][''new_T_old''][''W_over_model''][1] for k in [''b01'', ''b01_M64'']) - 1)]'
     note: largest W/model - 1 over 2 <= m <= m_c at 64^3, beta_i = 0.3 and 0.1, M = 32 and 64 (19.8%, 42.4%)
-  - id: P3-in-ea-band
-    tex: '01'
-    at: flat to within 20\% only over $2\le k_\perp/k_1\le5$
-    value: '20'
-    from:
-      text: analysis/fig_ea_compensated.py
-      regex: ^BAND = ([\d.]+)
-    expr: 100 * x
-    note: the +-20% band of fig:ea (fig_ea_compensated.py BAND)
-  - id: P3-in-ea-range
-    tex: '01'
-    at: flat to within 20\% only over $2\le k_\perp/k_1\le5$
-    value:
-    - '2'
-    - '5'
-    from:
-      json: ea
-    with:
-      band:
-        text: analysis/fig_ea_compensated.py
-        regex: ^BAND = ([\d.]+)
-      kref:
-        text: analysis/fig_ea_compensated.py
-        regex: ^K_REF = (\d+)
-      lo0:
-        text: analysis/fig_ea_compensated.py
-        regex: 'if kk < (\d+):'
-    expr: '[lo0] + sorted(set(max([k for k in range(int(lo0), len(x[a][''compensated_n53_Ec'']) + 1) if all(abs(x[a][''compensated_n53_Ec''][str(j)] / x[a][''compensated_n53_Ec''][str(int(kref))] - 1) <= band for j in range(int(lo0), k + 1))]) for a in x if x[a][''N''] == 64))'
-    note: 'fig_ea_compensated.flat_top on the compensated spectra k^(5/3) E_A that the figure plots (h1_ea_slopes.json compensated_n53_Ec, divided by the value at K_REF = 4): the largest k_perp/k_1 up to which every shell from 2 lies within BAND = 0.20 of 1; the three 64^3 runs of h1_ea_slopes.json all give 5'
-  - id: P3-in-mb-ratio
-    tex: '01'
-    at: The model's value is 0.88 and 1.05 times the measured break
-    value:
-    - '0.88'
-    - '1.05'
-    from:
-      json: blocks
-      key: claims[label=mstar_b005].whole
-    with:
-      b01:
-        json: blocks
-        key: claims[label=mstar_b01_M64].whole
-    expr: '[x, b01]'
-    note: (s kappa_1 T)^2/2 over the window-fitted m_* at beta_i = 0.05 and 0.1 (as C-mb-ratio-*)
-  - id: P3-in-mb-29
-    tex: '01'
-    at: and 29\% above it at $\beta_i=0.3$
-    value: '29'
-    from:
-      json: blocks
-      key: claims[label=mstar_b03_M192].whole
-    expr: 100 * (x - 1)
-    note: 'model break over measured at beta_i = 0.3, M = 192: 1.2948'
   - id: D-in-mstar-exp
     tex: '01'
-    at: The measured break grows as $\beta_i^{1.09}$ to $\beta_i^{1.24}$
+    at: 'The break grows as $\beta_i^{1.09}$ to $\beta_i^{1.24}$'
     value: '1.09'
     from:
       json: mstar
       key: fit_beta.exponent
   - id: P3-in-exp-range
     tex: '01'
-    at: The measured break grows as $\beta_i^{1.09}$ to $\beta_i^{1.24}$
+    at: 'The break grows as $\beta_i^{1.09}$ to $\beta_i^{1.24}$'
     value: '1.24'
     from:
       script: analysis/h1_beta_exponent_range.py
       regex: 'with m_\* = [\d.]+ \(fit over 2\.\.32\) at beta_i = 0\.3: exponent ([\d.]+)'
     note: exponent of m_* against beta_i with the beta_i = 0.3, M = 192 point fitted over 2 <= m <= 32 (h1_beta_exponent_range.py prints 1.2424)
-  - id: D-in-mstar-exp-model
-    tex: '01'
-    at: and the model's as $\beta_i^{1.31}$
-    value: '1.31'
-    from:
-      json: mstar
-      key: fit_beta_model.exponent
   - id: D-in-ages
     tex: '01'
-    at: over ages up to $3\,\tau_A$, with $\tau_A=L/v_A$
+    at: 'Over ages up to $3\,\tau_A$, with $\tau_A=L/v_A$'
     value: '3'
     from:
       json: studies/05-drain-time/runs/tails-n128-b2/tail_sink.json
@@ -4881,7 +4411,7 @@ numbers:
     note: 'largest age of the tail comparison, the same in the three files: the paired tails at beta_i = 0.3, jackknife over blocks of four tails at 64^3 (pilot-tails-n64-20, block 4) and of two at 128^3 and 256^3 (tails-n128-b2, tails-n256-b2), route A'''
   - id: D-in-r-range
     tex: '01'
-    at: The ratio of the two rates is $0.96\pm0.05$, $1.06\pm0.10$ and $1.05\pm0.09$
+    at: 'the scalar is removed at $0.96\pm0.05$, $1.06\pm0.10$ and $1.05\pm0.09$ times the rate'
     value:
     - '0.96'
     - '1.06'
@@ -4909,7 +4439,7 @@ numbers:
     note: 'scalar over streaming rate at 64^3, 128^3, 256^3: the paired tails at beta_i = 0.3, jackknife over blocks of four tails at 64^3 (pilot-tails-n64-20, block 4) and of two at 128^3 and 256^3 (tails-n128-b2, tails-n256-b2), route A'''
   - id: P3-in-r-err
     tex: '01'
-    at: The ratio of the two rates is $0.96\pm0.05$, $1.06\pm0.10$ and $1.05\pm0.09$
+    at: 'the scalar is removed at $0.96\pm0.05$, $1.06\pm0.10$ and $1.05\pm0.09$ times the rate'
     value:
     - '0.05'
     - '0.10'
@@ -4937,7 +4467,7 @@ numbers:
     note: 'standard errors of the rate ratio (0.048, 0.098, 0.088): the paired tails at beta_i = 0.3, jackknife over blocks of four tails at 64^3 (pilot-tails-n64-20, block 4) and of two at 128^3 and 256^3 (tails-n128-b2, tails-n256-b2), route A'''
   - id: D-in-95
     tex: '01'
-    at: each 95\% interval contains 1 but allows a difference of up to a third
+    at: 'Each 95\% interval contains 1 but allows a difference of up to a third'
     value: '95'
     from:
       text: studies/05-drain-time/code/tail_sink.py
@@ -4945,7 +4475,7 @@ numbers:
     expr: (2 * x - 1) * 100
   - id: D-in-contains1
     tex: '01'
-    at: each 95\% interval contains 1 but allows a difference of up to a third
+    at: 'Each 95\% interval contains 1 but allows a difference of up to a third'
     value: '1'
     tol: 0
     from:
@@ -5069,8 +4599,8 @@ numbers:
     expr: math.sqrt(2) * math.factorial(int(x)) / math.gamma(x + 0.5)
     note: 'closed form c_m = sqrt2 m!/Gamma(m + 1/2) of eq. cm at Lambda = infinity, at m = x = 1: 2 sqrt(2/pi) = 1.596'
   - id: U-frozen-mle2
-    tex: '05'
-    at: half of which comes from $m\le2$
+    tex: 'D'
+    at: 'half of which comes from $m\le2$'
     value: '2'
     from:
       script: analysis/h1_unsourced_numbers.py
@@ -5104,31 +4634,6 @@ numbers:
       regex: ^TOL = ([\d.]+)
     expr: ((1 + 2 * x) / (1 - 2 * x)) ** 2
     note: 'single kappa: slope -(1 + sqrt(m/m_*))/2 is within TOL of -1 for (1 - 2 TOL)^2 <= m/m_* <= (1 + 2 TOL)^2, a factor (1.3/0.7)^2 = 3.449 (derivations/model/m1_uniform_sink.py check B6 prints factor 3.4490)'
-  - id: P3-disc-noecho-256
-    tex: '08'
-    at: lies 2--4\% below the model's, and in every run
-    value: 2--4
-    from: {json: noecho, key: b03_N256}
-    expr: "[100 * (1 - max(p / q for p, q in zip(x['paired'][8:x['M'] // 2 + 1], x['model'][8:x['M'] // 2 + 1]))), 100 * (1 - min(p / q for p, q in zip(x['paired'][8:x['M'] // 2 + 1], x['model'][8:x['M'] // 2 + 1])))]"
-    note: 1 - R/R_mod over 8 <= m <= M/2 at beta_i = 0.3, M = 64, 256^3 (0.964-0.979)
-  - id: P3-disc-noecho-se
-    tex: '08'
-    at: in every run its change with $m$ is at most 1.3 standard errors
-    value: '1.3'
-    from: {json: data/h1_noecho_spread.json}
-    expr: max(abs(r['change']) / r['change_se'] for r in x.values())
-    note: '"at most": the largest |change of R/R_mod from m = 8 to M/2| over its jackknife standard error, over the 16 forced runs (1.302, chi = 0.75), rounds to 1.3'
-  - id: P3-disc-W16
-    tex: 08
-    at: raises $W(m)$ at $m\le16$
-    value: '16'
-    from:
-      json: resn
-      key:
-      - '0.3'
-      - W_high_over_low_m1_to_16
-    expr: len(x) if min(x) > 1 else float('nan')
-    note: W(256^3)/W(64^3) at beta_i = 0.3, M = 64 exceeds 1 at every m = 1..16 (1.07-1.44); gives 16 only then
   - id: P3-disc-Pi16
     tex: 08
     at: raises the net field-aligned flux at $m=16$
@@ -5150,58 +4655,6 @@ numbers:
         - Pi_fa
     expr: 16 if x > lo else float('nan')
     note: 'net field-aligned flux at m = 16 over the injection, beta_i = 0.3, M = 64: 0.47 at 64^3, 0.67 at 256^3'
-  - id: A-disc-Pi16-mf1
-    tex: 08
-    at: That flux carries 75\% of the injection in the run with $g_1$ forced
-    value: '75'
-    from:
-      json: data/{b1mf1}/h1_analysis.json
-      key:
-      - P_e
-      - '16'
-      - Pi_fa
-    expr: 100 * x
-    note: net field-aligned flux at m = 16 over the injection rate (h1_pilot.py P_e)
-  - id: A-disc-g0-tail
-    tex: 08
-    at: the density moment in our runs holds 0.23\% of its variance
-    value: '0.23'
-    from:
-      json: kpar
-      key: alfven.{b03n256}.g0_share_above_4
-    expr: 100 * x
-    note: share of the variance of g_0 along the lines beyond 4 k_1 at 256^3, beta_i = 0.3
-  - id: P3-disc-exp
-    tex: 08
-    at: The break grows as $\beta_i^{1.09}$ to $\beta_i^{1.24}$
-    value:
-    - '1.09'
-    - '1.24'
-    from:
-      json: mstar
-      key: fit_beta.exponent
-    with:
-      hi:
-        script: analysis/h1_beta_exponent_range.py
-        regex: 'with m_\* = [\d.]+ \(fit over 2\.\.32\) at beta_i = 0\.3: exponent ([\d.]+)'
-    expr: '[x, hi]'
-    note: weighted power-law exponent of the window-fitted m_* (1.094) and exponent of m_* against beta_i with the beta_i = 0.3, M = 192 point fitted over 2 <= m <= 32 (h1_beta_exponent_range.py prints 1.2424)
-  - id: P3-disc-exp-model
-    tex: 08
-    at: with the measured $T$ gives $\beta_i^{1.31}$
-    value: '1.31'
-    from:
-      json: mstar
-      key: fit_beta_model.exponent
-  - id: P3-disc-mb-29
-    tex: 08
-    at: its break is 29\% above the measured one
-    value: '29'
-    from:
-      json: blocks
-      key: claims[label=mstar_b03_M192].whole
-    expr: 100 * (x - 1)
-    note: 'model break over measured at beta_i = 0.3, M = 192: 1.2948'
   - id: A-meth-safety-04
     tex: D-methods
     at: with a safety factor of 0.4 in place of 0.8 in the run at
@@ -5716,82 +5169,29 @@ numbers:
   # ---- round 3 (Q: section 5, lines 1-139), against the text at 3004088 ----
   - id: D-sc-cap-128betas
     tex: '07'
-    at: 'and at $128^3$ at $\beta_i=0.3$ and 1. $m_{\rm c}$ is the top'
+    at: 'and at $128^3$ at $\beta_i=0.3$ and 1.}'
     value: ['0.3', '1']
     from: {json: runs}
     expr: "sorted(set([r['beta'] for r in x.values() if r['N'] == 128]))"
     note: beta_i of the runs at 128^3 (h1_run_numbers.json)
-  - id: D-sc-noecho
+
+  - id: R10-sc-beta-le
     tex: '07'
-    at: 'W(m)$, 0.95--1.01 for $8\le m\le M/2$ in every run, against 0.96--1.00 for the uniform-sink model'
-    value: 0.95--1.01
-    labels: ['8']
-    from: {json: noecho}
-    expr: "[min([r['paired_8_M2'][0] for r in x.values()]), max([r['paired_8_M2'][1] for r in x.values()])]"
-    note: no-echo ratio taken at the snapshot times, 8 <= m <= M/2, over all 16 runs (as 07:103)
-  - id: D-sc-noecho-model
-    tex: '07'
-    at: 'W(m)$, 0.95--1.01 for $8\le m\le M/2$ in every run, against 0.96--1.00 for the uniform-sink model'
-    value: 0.96--1.00
-    from: {json: noecho}
-    expr: "[min([r['model_8_M2'][0] for r in x.values()]), max([r['model_8_M2'][1] for r in x.values()])]"
-  - id: D-sc-kpar-256
-    tex: '07'
-    at: 'to 0.4\% of the free energy and 3\% of its phase-mixing flux at $256^3$'
-    value: ['0.4', '3']
-    from: {json: kpar, key: 'nseries.{b03n256}.W_par'}
-    expr: "[x['share'] * 100, x['kw_share'] * 100]"
-    note: share beyond 4 k_1 along the lines of the free energy and of sum kappa W (the phase-mixing flux), 256^3
+    at: 'follows it at $\beta_i\le0.1$ and lies above it'
+    value: '0.1'
+    cmp: in
+    from: {json: runs}
+    expr: "[r['beta'] for r in x.values()]"
+    note: 'beta_i of the forced runs (as label-beta); the scorecard''s beta_i <= 0.1 names the runs at 0.05 and 0.1'
   - id: D-sc-ages
     tex: '07'
-    at: 'Over ages up to $3\,\tau_A$, which hold 81\%, 76\% and 68\% of its residence'
+    at: 'Over ages up to $3\,\tau_A$ a passive scalar is'
     value: '3'
     from: {json: studies/05-drain-time/runs/tails-n128/tail_sink.json, key: 'ages[1]'}
     with:
       n64: {json: studies/05-drain-time/runs/pilot-tails-n64-20-b1/tail_sink.json, key: 'ages[1]'}
       n256: {json: studies/05-drain-time/runs/tails-n256/tail_sink.json, key: 'ages[1]'}
     expr: "x if x == n64 == n256 else float('nan')"
-  - id: D-sc-r-range
-    tex: '07'
-    at: 'a passive scalar ($s=0$) is removed at $0.96\pm0.05$, $1.06\pm0.10$ and $1.05\pm0.09$ times the rate'
-    value: ['0.96', '1.06', '1.05']
-    from: {json: studies/05-drain-time/runs/pilot-tails-n64-20-b1/tail_sink.json, key: ['routes', 'A''', 'r']}
-    with:
-      n128: {json: studies/05-drain-time/runs/tails-n128/tail_sink.json, key: ['routes', 'A''', 'r']}
-      n256: {json: studies/05-drain-time/runs/tails-n256/tail_sink.json, key: ['routes', 'A''', 'r']}
-    expr: '[x, n128, n256]'
-    note: r = <gamma_scalar>/<gamma_streaming> over ages 0-3, route A', at 64^3, 128^3, 256^3 (Study 05 C2); the text now prints the three values, not their range. r does not depend on the jackknife blocking (same in the -b2 and block-4 files)
-  - id: D-sc-95
-    tex: '07'
-    at: 'each 95\% interval contains 1; the comparison rests on'
-    value: '95'
-    from: {text: studies/05-drain-time/code/tail_sink.py, regex: 'student_t\.ppf\(([\d.]+), dof\)'}
-    expr: (2 * x - 1) * 100
-  - id: D-sc-contains1
-    tex: '07'
-    at: 'each 95\% interval contains 1; the comparison rests on'
-    value: '1'
-    tol: 0
-    from: {json: studies/05-drain-time/runs/pilot-tails-n64-20/tail_sink.json, key: ['routes', 'A''', 'verdict', 'interval']}
-    with:
-      n128: {json: studies/05-drain-time/runs/tails-n128-b2/tail_sink.json, key: ['routes', 'A''', 'verdict', 'interval']}
-      n256: {json: studies/05-drain-time/runs/tails-n256-b2/tail_sink.json, key: ['routes', 'A''', 'verdict', 'interval']}
-    expr: 1 + max([max(i[0] - 1, 1 - i[1], 0) for i in [x, n128, n256]])
-    note: equals 1 exactly when every 95% interval of r contains 1. Round 3 reads the intervals of the jackknife the text now names (blocks of 4 tails at 64^3, of 2 at 128^3 and 256^3; their errors are the printed 0.05, 0.10, 0.09); the blocks-of-one intervals of the old row also contain 1
-  - id: D-sc-mstar-exp
-    tex: '07'
-    at: '$m_*\propto\beta_i^{1.09}$ to $\beta_i^{1.24}$, depending on the fit range (model $\beta_i^{1.31}$)'
-    value: ['1.09', '1.24']
-    from: {json: mstar, key: fit_beta.exponent}
-    with:
-      e32: {script: 'analysis/h1_beta_exponent_range.py', regex: 'with m_\* = [\d.]+ \(fit over 2\.\.32\) at beta_i = 0\.3: exponent ([\d.]+)'}
-    expr: '[x, e32]'
-    note: 1.09 is the published window fit (h1_mstar_scan.json); 1.24 the exponent with m_* = 30.1 from the fit over 2 <= m <= 32 at beta_i = 0.3 (stdout of h1_beta_exponent_range.py, local data only)
-  - id: D-sc-mstar-exp-model
-    tex: '07'
-    at: '$m_*\propto\beta_i^{1.09}$ to $\beta_i^{1.24}$, depending on the fit range (model $\beta_i^{1.31}$)'
-    value: '1.31'
-    from: {json: mstar, key: fit_beta_model.exponent}
   - id: B-setup-nu-rule
     tex: 'D-methods'
     at: 'so we set $\nu=30\,\beta_i^{1/2}(32/M)^{1/2}$'
@@ -5865,39 +5265,32 @@ numbers:
     from: {json: noecho}
     expr: "[min(r['model_8_M2'][0] for r in x.values()), max(r['model_8_M2'][1] for r in x.values())]"
   - id: B-noecho-window-t2
-    tex: '07'
-    at: 'the window-averaged ratio is 0.93--1.02 in the runs of table~\ref{tab:runs} and 0.85--1.00 in those of the $m_*$ scan'
+    tex: 'D'
+    at: '0.93--1.02 in the runs of table~\ref{tab:runs}'
     value: 0.93--1.02
     from: {json: noecho}
     with:
       t2: {json: mrange, key: table2}
     expr: "[min(r['ratio_8_M2'][0] for k, r in x.items() if k in t2), max(r['ratio_8_M2'][1] for k, r in x.items() if k in t2)]"
   - id: B-noecho-window-t3
-    tex: '07'
-    at: 'the window-averaged ratio is 0.93--1.02 in the runs of table~\ref{tab:runs} and 0.85--1.00 in those of the $m_*$ scan'
+    tex: 'D'
+    at: 'and 0.85--1.00 in those of the $m_*$ scan'
     value: 0.85--1.00
     from: {json: noecho}
     with:
       t3: {json: mrange, key: table3}
     expr: "[min(r['ratio_8_M2'][0] for k, r in x.items() if k in t3), max(r['ratio_8_M2'][1] for k, r in x.items() if k in t3)]"
   - id: B-noecho-paired-35
-    tex: '07'
+    tex: 'D'
     at: 'there $\mathcal R$ is 0.97'
     value: '0.97'
     from: {json: noecho, key: 'b005.paired[35]'}
   - id: B-mf1-Pi
     tex: '07'
-    at: 'the field-aligned flux lies 3--4\% above it (block range $+1$ to $+6\%$)'
+    at: 'The field-aligned flux lies 3--4\% above the model, with no deficit'
     value: 3--4
     from: {json: mrange, key: runs.b1_mf1.new_T_old.Pi_over_model}
     expr: '[(v - 1) * 100 for v in x]'
-  - id: B-mf1-Pi-blocks
-    tex: '07'
-    at: 'the field-aligned flux lies 3--4\% above it (block range $+1$ to $+6\%$)'
-    value: ['1', '6']
-    from: {json: mrange, key: runs.b1_mf1.new_T_old_blocks.Pi_over_model}
-    expr: '[(v - 1) * 100 for v in x]'
-    note: blocks against the model with the paper's T (median over 2..16), as the whole-window numbers of this sentence
   - id: C-kpar-kappa1-injected-range
     tex: '07'
     at: '$\kappa_1=1.10$--$1.14\,k_1$ along the field lines in every run at $\chi\approx1$ with $g_0$ forced'
@@ -5909,32 +5302,20 @@ numbers:
     note: kappa_1 of the injected pattern over the g_0-forced runs at chi ~ 1 (chi_out > 0.9; the text now names this set). The chi-scan runs (chi = 0.75, 0.56, 0.40) give 1.05, 1.02, 1.00 and are excluded by the text
   - id: C-kpar-tail-64
     tex: '07'
-    at: 'it holds 0.22\% of the free energy at $64^3$'
+    at: 'the tail holds 0.22\% of the free energy at $64^3$'
     value: '0.22'
     from: {json: kpar, key: 'nseries.{b03m64}.W_par.share'}
     expr: 100*x
     note: snapshot-averaged share beyond 4 k_1 along the lines at 64^3 (0.2249%)
   - id: C-kpar-u-share-b03m64
     tex: '07'
-    at: 'the velocity holds 1.5\%, 2.7\%, 3.1\% and 5.6\% of its energy'
+    at: 'holds 1.5\% of its energy at $64^3$'
     value: '1.5'
     from: {json: kpar, key: 'alfven.{b03m64}.u.share'}
     expr: 100*x
-  - id: C-kpar-u-share-b03n96
-    tex: '07'
-    at: 'the velocity holds 1.5\%, 2.7\%, 3.1\% and 5.6\% of its energy'
-    value: '2.7'
-    from: {json: kpar, key: 'alfven.{b03n96}.u.share'}
-    expr: 100*x
-  - id: C-kpar-u-share-b03n128
-    tex: '07'
-    at: 'the velocity holds 1.5\%, 2.7\%, 3.1\% and 5.6\% of its energy'
-    value: '3.1'
-    from: {json: kpar, key: 'alfven.{b03n128}.u.share'}
-    expr: 100*x
   - id: C-kpar-u-share-b03n256
     tex: '07'
-    at: 'the velocity holds 1.5\%, 2.7\%, 3.1\% and 5.6\% of its energy'
+    at: 'and 5.6\% at $256^3$, while'
     value: '5.6'
     from: {json: kpar, key: 'alfven.{b03n256}.u.share'}
     expr: 100*x
@@ -5956,92 +5337,6 @@ numbers:
     value: '1.42'
     from: {json: beta, key: fit_sat_age.xc}
     note: fitted age scale in tau_A (1.4249)
-  - id: Q3-sc-noecho-change
-    tex: '07'
-    at: changes from $m=8$ to $M/2$ by at most 1.3 standard errors in every run
-    value: '1.3'
-    labels: ['8']
-    from: {json: data/h1_noecho_spread.json}
-    with:
-      lo: {text: analysis/h1_noecho_spread.py, regex: 'sel = \(m >= (\d+)\) & \(m <= M // 2\)'}
-    expr: "max([abs(r['change'] / r['change_se']) for r in x.values()]) if lo == 8 else float('nan')"
-    note: '"at most": the largest |R/R_mod(M/2) - R/R_mod(8)| in jackknife standard errors over the 16 runs (1.302, chi = 0.75) rounds to 1.3'
-  - id: Q3-sc-noecho-256-m8
-    tex: '07'
-    at: 'at $256^3$ it is $0.974\pm0.009$ at $m=8$'
-    value: ['0.974', '0.009']
-    labels: ['8']
-    from: {json: data/h1_noecho_spread.json, key: b03_N256}
-    expr: "[x['r8'], x['r8_se']]"
-    note: R/R_mod at m = 8 with its jackknife error, beta_i = 0.3, 256^3
-  - id: Q3-sc-noecho-256-m32
-    tex: '07'
-    at: '$0.971\pm0.007$ at $m=32$ & $64^3$--$256^3$'
-    value: ['0.971', '0.007']
-    labels: ['32']
-    from: {json: data/h1_noecho_spread.json, key: b03_N256}
-    expr: "[x['rtop'], x['rtop_se']] if x['M'] // 2 == 32 else []"
-    note: R/R_mod at m = M/2 with its jackknife error, beta_i = 0.3, 256^3
-  - id: Q3-sc-W-unif-b03
-    tex: '07'
-    at: 'by up to 20\% ($\beta_i=0.3$) and 42\% ($\beta_i=0.1$), within 7\% for $m\ge8$'
-    value: '20'
-    from: {json: mrange, key: runs.b03_M64.new_T_old.W_over_model}
-    expr: 100*(x[1]-1)
-    note: as C-unif-W-above-b03-M64 (07:182)
-  - id: Q3-sc-W-unif-b01
-    tex: '07'
-    at: 'by up to 20\% ($\beta_i=0.3$) and 42\% ($\beta_i=0.1$), within 7\% for $m\ge8$'
-    value: '42'
-    from: {json: mrange, key: runs.b01_M64.new_T_old.W_over_model}
-    expr: 100*(x[1]-1)
-    note: as C-unif-W-above-b01-M64 (07:182)
-  - id: Q3-sc-W-age
-    tex: '07'
-    at: 'within 7\% for $m\ge8$ with the age-dependent sink'
-    value: '7'
-    labels: ['8']
-    cmp: le
-    from: {json: age, key: 'runs.{b01m64}.W_over_age'}
-    with:
-      b: {json: age, key: 'runs.{b03m64}.W_over_age'}
-      c: {json: age, key: 'runs.{b1m64}.W_over_age'}
-    expr: 100*max([abs(w-1) for w in x[8-1:] + b[8-1:] + c[8-1:]])
-    note: as C-gam-W8 (07:195), W over the age model for m >= 8 in the three M = 64 runs at 64^3
-  - id: Q3-sc-resid-share
-    tex: '07'
-    at: 'which hold 81\%, 76\% and 68\% of its residence'
-    value: ['81', '76', '68']
-    from: {json: studies/05-drain-time/runs/pilot-tails-n64-20/tail_sink.json, key: ['per_tail', 'W0(3)/W0(0)', 'mean']}
-    with:
-      n128: {json: studies/05-drain-time/runs/tails-n128-b2/tail_sink.json, key: ['per_tail', 'W0(3)/W0(0)', 'mean']}
-      n256: {json: studies/05-drain-time/runs/tails-n256-b2/tail_sink.json, key: ['per_tail', 'W0(3)/W0(0)', 'mean']}
-    expr: '[100 * (1 - x), 100 * (1 - n128), 100 * (1 - n256)]'
-    note: 'share of the residence T_ps = int S held by ages 0-3: 1 - W0(3)/W0(0) (free energy left 3 tau_A after the switch-off over that at the switch-off), mean over the tails, at 64^3, 128^3, 256^3'
-  - id: Q3-sc-r-err
-    tex: '07'
-    at: 'a passive scalar ($s=0$) is removed at $0.96\pm0.05$, $1.06\pm0.10$ and $1.05\pm0.09$ times the rate'
-    value: ['0.05', '0.10', '0.09']
-    from: {json: studies/05-drain-time/runs/pilot-tails-n64-20/tail_sink.json, key: ['routes', 'A''', 'r_err']}
-    with:
-      n128: {json: studies/05-drain-time/runs/tails-n128-b2/tail_sink.json, key: ['routes', 'A''', 'r_err']}
-      n256: {json: studies/05-drain-time/runs/tails-n256-b2/tail_sink.json, key: ['routes', 'A''', 'r_err']}
-    expr: '[x, n128, n256]'
-    note: jackknife error of r over blocks of 4 tails at 64^3 (block 4) and of 2 at 128^3 and 256^3 (the -b2 files), route A'
-  - id: Q3-sc-mstar-ratio
-    tex: '07'
-    at: 'is 0.88, 1.05 and 1.29 times the measured $m_*$ at $\beta_i=0.05$, 0.1 and 0.3, the miss at 0.3'
-    value: ['0.88', '1.05', '1.29']
-    labels: ['0.05', '0.1', '0.3']
-    from: {json: blocks, key: 'claims[label=mstar_b005].whole'}
-    with:
-      r01: {json: blocks, key: 'claims[label=mstar_b01_M64].whole'}
-      r03: {json: blocks, key: 'claims[label=mstar_b03_M192].whole'}
-      be005: {json: mstar, key: 'beta_scan[run_id={b005}].beta'}
-      be01: {json: mstar, key: 'beta_scan[run_id={b01m64}].beta'}
-      be03: {json: mstar, key: 'beta_scan[run_id={b03m192}].beta'}
-    expr: '[x, r01, r03] if (be005, be01, be03) == (0.05, 0.1, 0.3) else []'
-    note: (s kappa_1 T)^2/2 over the window-fitted m_* in the beta scan at chi ~ 0.95 (h1_block_spreads.json, whole window; as 07:172)
   - id: Q3-setup-EA-flat-band
     tex: '07'
     at: 'is flat to within 20\% only over $2\le k_\perp/k_1\le5$'
@@ -6068,24 +5363,23 @@ numbers:
     note: as C-kpar-tilt-rms (07:113)
   - id: Q3-flux-gauss-W
     tex: '07'
-    at: 'it gives $W$ 8--32\% too high over the collision-free range, most at $m=2$'
+    at: 'and gives $W$ 8--32\% too high'
     value: 8--32
-    labels: ['2']
     from: {json: 'data/{b1m32}/h1_analysis.json', key: ['P_b', 'kappa = k_z + tilt (Gaussian)', 'W_over_model_m']}
     with:
       mc: {json: mrange, key: runs.b1.m_c}
-    expr: '[100 * (1 / max(x[2:mc + 1]) - 1), 100 * (1 / min(x[2:mc + 1]) - 1)] if int(np.argmin(x[2:mc + 1])) + 2 == 2 else []'
-    note: model over W - 1 with kappa = k_1 + b_perp.k_perp, Gaussian tilt, beta_i = 1, 64^3, M = 32, over 2 <= m <= m_c = 9 (index = m); largest at m = 2
+    expr: '[100 * (1 / max(x[2:mc + 1]) - 1), 100 * (1 / min(x[2:mc + 1]) - 1)]'
+    note: model over W - 1 with kappa = k_1 + b_perp.k_perp, Gaussian tilt, beta_i = 1, 64^3, M = 32, over 2 <= m <= m_c = 9 (index = m)
   - id: Q3-noecho-model-below1
     tex: '07'
-    at: '$\mathcal R_{\rm mod}(m)$, which lies below 1 because the sink removes'
+    at: '$\mathcal R_{\rm mod}(m)$, which lies below 1'
     value: '1'
     cmp: le
     from: {json: noecho}
     expr: "max([max(r['model'][2:r['M'] // 2 + 1]) for r in x.values()])"
     note: largest model no-echo ratio over 2 <= m <= M/2 in all 16 runs (0.998, chi = 0.40 run)
   - id: Q3-noecho-jk-spacing
-    tex: '07'
+    tex: 'D'
     at: 'which treats snapshots 5--$50\,\tau_A$ apart as independent'
     value: 5--50
     from: {yaml: configs/forced_beta1.yaml, key: time.snapshot_every}
@@ -6118,8 +5412,8 @@ numbers:
     expr: "max([abs(r['change'] / r['change_se']) for r in x.values()]) if lo == 8 else float('nan')"
     note: '"at most": the largest |change| of R/R_mod from m = 8 to M/2 in jackknife standard errors over the 16 runs (1.302) rounds to 1.3'
   - id: Q3-noecho-slope
-    tex: '07'
-    at: slope over $8\le m\le M/2$ is at most 2.0 standard errors from zero
+    tex: 'D'
+    at: 'the least-squares slope over $8\le m\le M/2$ is at most 2.0 standard errors from zero'
     value: '2.0'
     labels: ['8']
     from: {json: data/h1_noecho_spread.json}
@@ -6127,22 +5421,22 @@ numbers:
       lo: {text: analysis/h1_noecho_spread.py, regex: 'sel = \(m >= (\d+)\) & \(m <= M // 2\)'}
     expr: "max([abs(r['slope10'] / r['slope10_se']) for r in x.values()]) if lo == 8 else float('nan')"
     note: '"at most": the largest |slope| of R/R_mod over 8 <= m <= M/2 in jackknife standard errors over the 16 runs (2.014) rounds to 2.0'
+
+  - id: R10-D-noecho-change-lo
+    tex: 'D'
+    at: 'Besides the change from $m=8$ to $M/2$'
+    value: '8'
+    from: {text: analysis/h1_noecho_spread.py, regex: 'sel = \(m >= (\d+)\) & \(m <= M // 2\)'}
+    note: 'lower end of the range over which the change of R/R_mod is taken (as Q3-noecho-change)'
   - id: Q3-noecho-slope-max
-    tex: '07'
-    at: 'the largest slope, of 2.0 standard errors, is a rise'
+    tex: 'D'
+    at: 'the largest, of 2.0 standard errors, is a rise'
     value: '2.0'
     from: {json: data/h1_noecho_spread.json, key: b03_M64}
     with:
       runs16: {json: data/h1_noecho_spread.json}
     expr: "x['slope10'] / x['slope10_se'] if max(runs16, key=lambda k: abs(runs16[k]['slope10'] / runs16[k]['slope10_se'])) == 'b03_M64' else float('nan')"
     note: signed slope in standard errors of the run with the largest |slope| (beta_i = 0.3, 64^3, M = 64; +2.014, a rise)
-  - id: Q3-noecho-256-m8
-    tex: '07'
-    at: 'At $256^3$, $\mathcal R/\mathcal R_{\rm mod}$ is $0.974\pm0.009$ at $m=8$'
-    value: ['0.974', '0.009']
-    labels: ['8']
-    from: {json: data/h1_noecho_spread.json, key: b03_N256}
-    expr: "[x['r8'], x['r8_se']]"
   - id: Q3-noecho-256-m32
     tex: '07'
     at: 'and $0.971\pm0.007$ at $m=32$, an offset of about'
@@ -6182,7 +5476,7 @@ numbers:
     note: share of the g_0 variance beyond 8 k_1 along the lines, 256^3 over 64^3 (22.1)
   - id: Q3-brk-span
     tex: '07'
-    at: 'wherever the fit range spans 0.7 decay lengths or more'
+    at: 'Wherever the fit range spans 0.7 decay lengths or more'
     value: '0.7'
     from: {json: mrange, key: runs}
     with:
@@ -6190,6 +5484,17 @@ numbers:
       scan: {json: mrange, key: table3}
     expr: "min([(math.sqrt(2*x[a]['m_c'])-math.sqrt(2*lo))/x[a]['ell_c'] for a in scan + ['b01']])"
     note: 'shortest span in decay lengths, (sqrt(2 m_c) - sqrt(2 m_lo))/ell_c, of the runs whose decay length is compared like for like (the m_* scan and beta_i = 0.1, M = 32: 0.69); the other runs span 0.08-0.63 (C-fit-span-*)'
+
+  - id: R10-break-span-mstar
+    tex: '07'
+    at: 'Where the range spans 0.7 decay lengths or more, at $\beta_i=0.1$'
+    value: '0.7'
+    from: {json: mrange, key: runs}
+    with:
+      lo: {json: mrange, key: rule.m_lo}
+      scan: {json: mrange, key: table3}
+    expr: "min([(math.sqrt(2*x[a]['m_c'])-math.sqrt(2*lo))/x[a]['ell_c'] for a in scan + ['b01']])"
+    note: 'as Q3-brk-span: shortest span in decay lengths of the runs whose decay length is compared like for like (the m_* scan and beta_i = 0.1, M = 32: 0.69)'
   - id: Q3-brk-ell
     tex: '07'
     at: 'the measured decay length is within 10\% of the model''s'
@@ -6224,28 +5529,28 @@ numbers:
       key: beta_scan[run_id={b03m192}].m_star_win
   - id: C-mb-ratio-b005
     tex: '07'
-    at: The ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29 at
+    at: 'The ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29'
     value: '0.88'
     from:
       json: blocks
       key: claims[label=mstar_b005].whole
   - id: C-mb-ratio-b01_M64
     tex: '07'
-    at: The ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29 at
+    at: 'The ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29'
     value: '1.05'
     from:
       json: blocks
       key: claims[label=mstar_b01_M64].whole
   - id: C-mb-ratio-b03_M192
     tex: '07'
-    at: The ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29 at
+    at: 'The ratio of the model value to the measured $m_*$ is 0.88, 1.05 and 1.29'
     value: '1.29'
     from:
       json: blocks
       key: claims[label=mstar_b03_M192].whole
   - id: C-mb-exp
     tex: '07'
-    at: A weighted power-law fit gives $m_*\propto\beta_i^{1.09}$
+    at: 'A weighted power-law fit gives $m_*\propto\beta_i^{1.09\pm0.04}$'
     value: '1.09'
     from:
       json: mstar
@@ -6266,14 +5571,14 @@ numbers:
       key: fit_beta_model.exponent_se
   - id: C-mb-exp-se
     tex: '07'
-    at: The error of the measured exponent, $\pm0.04$, is only the scatter of the fits to the four blocks
+    at: 'A weighted power-law fit gives $m_*\propto\beta_i^{1.09\pm0.04}$'
     value: '0.04'
     from:
       json: mstar
       key: fit_beta.exponent_se
   - id: C-mb-m192-2-32
     tex: '07'
-    at: Fitted over $2\le m\le32$, a shorter range over which the fit is biased upwards as noted above, the run at $M=192$ gives $m_*=30.1$
+    at: 'Fitted over $2\le m\le32$, a shorter range over which the fit is biased upwards, the run at $M=192$ gives $m_*=30.1$'
     value: '30.1'
     from:
       script: analysis/h1_beta_exponent_range.py
@@ -6332,51 +5637,9 @@ numbers:
     from:
       json: mstar
       key: chi_scan[run_id={chi040}].m_star_win
-  - id: C-mc-local-exp-0
-    tex: '07'
-    at: between neighbouring runs is 2.5, 2.7 and 4.1
-    value: '2.5'
-    from:
-      json: mstar
-      key: local_exponents_chi[0].m_star
-  - id: C-mc-local-exp-1
-    tex: '07'
-    at: between neighbouring runs is 2.5, 2.7 and 4.1
-    value: '2.7'
-    from:
-      json: mstar
-      key: local_exponents_chi[1].m_star
-  - id: C-mc-local-exp-2
-    tex: '07'
-    at: between neighbouring runs is 2.5, 2.7 and 4.1
-    value: '4.1'
-    from:
-      json: mstar
-      key: local_exponents_chi[2].m_star
-  - id: C-age-g1
-    tex: '07'
-    at: $D_\perp/W=d_\infty-(d_\infty-d_0)\,e^{-\vartheta/\vartheta_d}$, with $d_\infty=0.69$, $d_0=0.29$ and $\vartheta_d=1.42\,\tau_A$
-    value: '0.69'
-    from:
-      json: beta
-      key: fit_sat_age.g1
-  - id: C-age-g0
-    tex: '07'
-    at: $D_\perp/W=d_\infty-(d_\infty-d_0)\,e^{-\vartheta/\vartheta_d}$, with $d_\infty=0.69$, $d_0=0.29$ and $\vartheta_d=1.42\,\tau_A$
-    value: '0.29'
-    from:
-      json: beta
-      key: fit_sat_age.g0
-  - id: C-age-xs
-    tex: '07'
-    at: $D_\perp/W=d_\infty-(d_\infty-d_0)\,e^{-\vartheta/\vartheta_d}$, with $d_\infty=0.69$, $d_0=0.29$ and $\vartheta_d=1.42\,\tau_A$
-    value: '1.42'
-    from:
-      json: beta
-      key: fit_sat_age.xc
   - id: C-age-collapse-rms
     tex: '07'
-    at: about which these points scatter by 3.2\% rms
+    at: 'they scatter by 3.2\% rms'
     value: '3.2'
     from:
       json: beta
@@ -6405,72 +5668,9 @@ numbers:
     from:
       json: runs
       key: '{b01m32}.inv_T'
-  - id: D-s0-window
-    tex: '07'
-    at: over the averaging window of $100\,\tau_A$
-    value: '100'
-    from:
-      json: s0
-      key: window_length
-  - id: D-s0-Wfluct-streaming
-    tex: '07'
-    at: against at most 19\% in the streaming runs and the 15\% of our steady-state criterion
-    value: '19'
-    cmp: le
-    from:
-      json: data/{b1m32}/h1_analysis.json
-      key: gates_applied.gates.steady_state.W_fluct
-    with:
-      b03m32:
-        json: data/{b03m32}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b01m32:
-        json: data/{b01m32}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b1m64:
-        json: data/{b1m64}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b03m64:
-        json: data/{b03m64}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b01m64:
-        json: data/{b01m64}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b03n96:
-        json: data/{b03n96}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b03n128:
-        json: data/{b03n128}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b03n256:
-        json: data/{b03n256}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b1n128:
-        json: data/{b1n128}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b1mf1:
-        json: data/{b1mf1}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b005:
-        json: data/{b005}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      b03m192:
-        json: data/{b03m192}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      chi075:
-        json: data/{chi075}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      chi056:
-        json: data/{chi056}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-      chi040:
-        json: data/{chi040}/h1_analysis.json
-        key: gates_applied.gates.steady_state.W_fluct
-    expr: max(x, b03m32, b01m32, b1m64, b03m64, b01m64, b03n96, b03n128, b03n256, b1n128, b1mf1, b005, b03m192, chi075, chi056, chi040) * 100
-    note: largest std/mean of W over the streaming runs of tab:checks (upper and middle parts)
   - id: D-s0-blockrange
     tex: '07'
-    at: lie in 1.92--$2.15\,\tau_A$
+    at: '(block range 1.92--$2.15\,\tau_A$'
     value: 1.92--2.15
     from:
       json: s0
@@ -6478,14 +5678,14 @@ numbers:
     expr: '[min(x), max(x)]'
   - id: D-s0-pred
     tex: '07'
-    at: the $\gamma(\vartheta)$ fitted at $\beta_i=0.1$ gives $2.09\,\tau_A$
+    at: 'was made, gives $2.09\,\tau_A$'
     value: '2.09'
     from:
       json: s0
       key: predicted.age_sink_T_ps
   - id: D-s0-nse
     tex: '07'
-    at: The measured residence time lies 0.7 standard errors below the prediction
+    at: 'The measured residence time lies 0.7 standard errors below'
     value: '0.7'
     from:
       json: s0
@@ -6505,7 +5705,7 @@ numbers:
     note: start states every 5 tau_A (64^3, the s = 0 run's snapshots; 128^3 and 256^3, TIMES); at 64^3 the last start is t = 103, 3 tau_A after t = 100
   - id: D-tail-ages
     tex: '07'
-    at: Over ages up to $3\,\tau_A$, which hold 81\%, 76\% and 68\% of the scalar's residence at $64^3$, $128^3$ and $256^3$, we compare the mean rate $\langle\gamma\rangle=-\ln S(3\,\tau_A)/(3\,\tau_A)$
+    at: 'over ages up to $3\,\tau_A$, which hold 81\%, 76\% and 68\% of the scalar''s residence at $64^3$, $128^3$ and $256^3$. There we compare the scalar''s mean rate $\langle\gamma\rangle=-\ln S(3\,\tau_A)/(3\,\tau_A)$'
     value: '3'
     from:
       json: studies/05-drain-time/runs/tails-n128-b2/tail_sink.json
@@ -6520,7 +5720,7 @@ numbers:
     expr: x if x == n64 == n256 else float('nan')
   - id: D-tail-r64
     tex: '07'
-    at: is then $0.96\pm0.05$ at $64^3$
+    at: 'is $0.96\pm0.05$ at $64^3$'
     value:
     - '0.96'
     - '0.05'
@@ -6678,14 +5878,6 @@ numbers:
     expr: '[min([max([n for n in range(4, x[r][''nmax''] + 1) if all([abs(x[r][''compensated_n53_Ec''][''%d'' % k] / x[r][''compensated_n53_Ec''][''4''] - 1) <= 20 / 100 for k in range(4, n + 1)])]) for r in rs]) for rs in [[''b03_N96''], [''b03_N128'', ''b1_N128''], [''b03_N256'']]]'
     labels:
     - '20'
-  - id: D-res-ea-64
-    tex: '07'
-    at: against 5 at $64^3$ (figure~\ref{fig:ea})
-    value: '5'
-    from:
-      json: ea
-    expr: min([max([n for n in range(4, x[r]['nmax'] + 1) if all([abs(x[r]['compensated_n53_Ec']['%d' % k] / x[r]['compensated_n53_Ec']['4'] - 1) <= 20 / 100 for k in range(4, n + 1)])]) for r in ['b1_M64', 'b03_M64']])
-    note: largest k_perp/k_1 up to which k^{5/3} E_A stays within 20% of its value at k_perp = 4 k_1, M = 64 runs at 64^3 (h1_ea_slopes.json, the numbers fig_ea_compensated.py draws)
   - id: D-res-Dfall
     tex: '07'
     at: $D_\perp(m)/W(m)$ falls at every $m\le M/2$, by 18--35\% with each doubling of $N$
@@ -6720,175 +5912,6 @@ numbers:
       script: analysis/h1_beta_exponent_range.py
       regex: 'with m_\* = [\d.]+ \(fit over 2\.\.32\) at beta_i = 0\.3: exponent ([\d.]+)'
     note: the exponent of the weighted fit with m_* = 30.1 (fit over 2 <= m <= 32) at beta_i = 0.3 (stdout of h1_beta_exponent_range.py, local data only)
-  - id: R3-age-M64
-    tex: '07'
-    at: ($\beta_i=1$, 0.3 and 0.1 at $M=32$ and 64, for $1\le m\le M/2$)
-    value: '64'
-    cmp: in
-    from:
-      json: beta
-      key: runs
-    expr: sorted(set(r['M'] for r in x))
-    note: M of the six runs of the age collapse (h1_beta_scan.json runs)
-  - id: R3-age-b03m32-below
-    tex: '07'
-    at: The points of the run at $\beta_i=0.3$ and $M=32$ lie 3--11\% below the fit
-    value: 3--11
-    from:
-      json: beta
-      key: fit_sat_age
-    with:
-      q:
-        json: data/{b03m32}/h1_analysis.json
-        key: P_a.Dperp_over_W
-      r:
-        json: runs
-        key: '{b03m32}'
-    expr: '[f([100 * (1 - q[m] / (x[''g1''] - (x[''g1''] - x[''g0'']) * math.exp(-math.sqrt(2 * m) / (r[''s_kappa1_T''] * r[''inv_T'']) / x[''xc'']))) for m in range(1, r[''M''] // 2 + 1)]) for f in (min, max)]'
-    note: 1 - (D_perp/W)/fit at the ages sqrt(2m)/(s kappa_1) of 1 <= m <= M/2 (2.7% at m = 16 to 11.1% at m = 2)
-  - id: R3-age-span
-    tex: '07'
-    at: The data span ages from 0.2 to $3.6\,\tau_A$ and values of $D_\perp/W$ from 0.35 to 0.64
-    value:
-    - '0.2'
-    - '3.6'
-    - '0.35'
-    - '0.64'
-    from:
-      json: runs
-    with:
-      q0:
-        json: data/{b1m32}/h1_analysis.json
-        key: P_a.Dperp_over_W
-      r0:
-        json: runs
-        key: '{b1m32}.run_id'
-      q1:
-        json: data/{b03m32}/h1_analysis.json
-        key: P_a.Dperp_over_W
-      r1:
-        json: runs
-        key: '{b03m32}.run_id'
-      q2:
-        json: data/{b01m32}/h1_analysis.json
-        key: P_a.Dperp_over_W
-      r2:
-        json: runs
-        key: '{b01m32}.run_id'
-      q3:
-        json: data/{b1m64}/h1_analysis.json
-        key: P_a.Dperp_over_W
-      r3:
-        json: runs
-        key: '{b1m64}.run_id'
-      q4:
-        json: data/{b03m64}/h1_analysis.json
-        key: P_a.Dperp_over_W
-      r4:
-        json: runs
-        key: '{b03m64}.run_id'
-      q5:
-        json: data/{b01m64}/h1_analysis.json
-        key: P_a.Dperp_over_W
-      r5:
-        json: runs
-        key: '{b01m64}.run_id'
-    expr: '[f([math.sqrt(2 * m) / (x[r][''s_kappa1_T''] * x[r][''inv_T'']) for r, q in [(r0, q0), (r1, q1), (r2, q2), (r3, q3), (r4, q4), (r5, q5)] for m in range(1, x[r][''M''] // 2 + 1)]) for f in (min, max)] + [f([q[m] for r, q in [(r0, q0), (r1, q1), (r2, q2), (r3, q3), (r4, q4), (r5, q5)] for m in range(1, x[r][''M''] // 2 + 1)]) for f in (min, max)]'
-    note: smallest and largest age sqrt(2m)/(s kappa_1) (tau_A) and D_perp/W over the points of fig:beta(b), six runs, 1 <= m <= M/2
-  - id: C-age-plateau
-    tex: '07'
-    at: Beyond $2.5\,\tau_A$ the 17 points of the run at $\beta_i=0.1$ and $M=64$ lie at 0.631--0.637, flat to 1\%
-    value: 0.631--0.637
-    labels:
-    - '2.5'
-    from:
-      json: data/{b01m64}/h1_analysis.json
-      key: P_a.Dperp_over_W
-    with:
-      r:
-        json: runs
-        key: '{b01m64}'
-    expr: '[f([x[m] for m in range(1, r[''M''] // 2 + 1) if math.sqrt(2 * m) / (r[''s_kappa1_T''] * r[''inv_T'']) > 2.5]) for f in (min, max)]'
-    note: D_perp/W of the run at beta_i = 0.1, M = 64 at the moments older than 2.5 tau_A (m = 16..32)
-  - id: C-age-plateau-flat
-    tex: '07'
-    at: Beyond $2.5\,\tau_A$ the 17 points of the run at $\beta_i=0.1$ and $M=64$ lie at 0.631--0.637, flat to 1\%
-    value: '1'
-    cmp: le
-    labels:
-    - '2.5'
-    from:
-      json: data/{b01m64}/h1_analysis.json
-      key: P_a.Dperp_over_W
-    with:
-      r:
-        json: runs
-        key: '{b01m64}'
-    expr: '(lambda L: 100 * (max(L) / min(L) - 1))([x[m] for m in range(1, r[''M''] // 2 + 1) if math.sqrt(2 * m) / (r[''s_kappa1_T''] * r[''inv_T'']) > 2.5])'
-    note: max/min - 1 over the same 17 points (1.03%)
-  - id: R3-age-plateau-n
-    tex: '07'
-    at: Beyond $2.5\,\tau_A$ the 17 points of the run at $\beta_i=0.1$ and $M=64$ lie at 0.631--0.637, flat to 1\%
-    value: '17'
-    labels:
-    - '2.5'
-    from:
-      json: runs
-      key: '{b01m64}'
-    expr: len([m for m in range(1, x['M'] // 2 + 1) if math.sqrt(2 * m) / (x['s_kappa1_T'] * x['inv_T']) > 2.5])
-  - id: R3-age-fit-rise
-    tex: '07'
-    at: while the fit still rises from 0.62 to 0.65
-    value:
-    - '0.62'
-    - '0.65'
-    from:
-      json: beta
-      key: fit_sat_age
-    with:
-      r:
-        json: runs
-        key: '{b01m64}'
-    expr: '[x[''g1''] - (x[''g1''] - x[''g0'']) * math.exp(-a / x[''xc'']) for a in (lambda A: [min(A), max(A)])([math.sqrt(2 * m) / (r[''s_kappa1_T''] * r[''inv_T'']) for m in range(1, r[''M''] // 2 + 1) if math.sqrt(2 * m) / (r[''s_kappa1_T''] * r[''inv_T'']) > 2.5])]'
-    note: the joint fit at the youngest and oldest of the 17 points beyond 2.5 tau_A (ages 2.52 and 3.56 tau_A)
-  - id: R3-age-spread18
-    tex: '07'
-    at: with the one point there of the run at $\beta_i=0.1$ and $M=32$, at $m=16$, the spread is 3.6\%
-    value: '3.6'
-    labels:
-    - '16'
-    from:
-      json: data/{b01m64}/h1_analysis.json
-      key: P_a.Dperp_over_W
-    with:
-      r:
-        json: runs
-        key: '{b01m64}'
-      q32:
-        json: data/{b01m32}/h1_analysis.json
-        key: P_a.Dperp_over_W
-      r32:
-        json: runs
-        key: '{b01m32}'
-    expr: '(lambda L, K: 100 * (max(L + K) / min(L + K) - 1))([x[m] for m in range(1, r[''M''] // 2 + 1) if math.sqrt(2 * m) / (r[''s_kappa1_T''] * r[''inv_T'']) > 2.5], [q32[16]]) if [m for m in range(1, r32[''M''] // 2 + 1) if math.sqrt(2 * m) / (r32[''s_kappa1_T''] * r32[''inv_T'']) > 2.5] == [16] else float(''nan'')'
-    note: max/min - 1 over the 17 points and m = 16 of beta_i = 0.1, M = 32 (age 2.52 tau_A, D_perp/W = 0.615), the only point of that run beyond 2.5 tau_A
-  - id: R3-s0-criterion
-    tex: '07'
-    at: against at most 19\% in the streaming runs and the 15\% of our steady-state criterion
-    value: '15'
-    from:
-      yaml: configs/h1_acceptance.yaml
-      key: steady_state.tol
-    expr: 100 * x
-  - id: R3-s0-block-length
-    tex: '07'
-    at: the residence times of its four blocks of $25\,\tau_A$
-    value: '25'
-    from:
-      json: s0
-      key: blocks.edges
-    expr: float(np.mean(np.diff(x))) if np.ptp(np.diff(x)) < 0.01 else float('nan')
-    note: length of each of the four blocks of the 100 tau_A window (24.995 tau_A)
   - id: R3-s0n-band-edge
     tex: '07'
     at: lies at $k_\perp\le8\,k_1$, mostly in the forcing shells
@@ -6897,14 +5920,6 @@ numbers:
       text: studies/05-drain-time/reviews/2026-12-07-referee-c1-tps-r1/spectra.py
       regex: bands = \[\(0, 1\), \(2, 2\), \(3, 4\), \(5, (\d+)\), \(9, 16\)
     note: the upper edge of the shell bands n <= 8 (k_perp = n k_1) against n >= 9 in the referee's split of W_0 by k_perp (spectra.py)
-  - id: R3-s0n-band-sigma
-    tex: '07'
-    at: this part is 1--3 standard deviations on three blocks
-    value: 1--3
-    from:
-      text: studies/05-drain-time/reviews/2026-12-07-referee-c1-tps-r1.md
-      regex: n ≤ 8 part\. It is (\d)–(\d)σ on three blocks
-    note: the referee's estimate (C1 round 1), also in studies/05-drain-time/claims.md C1; no script saves it. A recomputation with the final 50 tau_A of the 128^3 and 256^3 controls cut into three equal blocks gives a rise of 0.29 tau_A in the n <= 8 part of T_ps, 2.0 times the combined block standard error (1.4 and 2.0 times the block scatter at 256^3 and 128^3)
   - id: R3-tail-share
     tex: '07'
     at: which hold 81\%, 76\% and 68\% of the scalar's residence
@@ -6971,15 +5986,6 @@ numbers:
         - A'
     expr: (n128['r'] - x['r']) + math.sqrt(n128['r_err'] ** 2 + x['r_err'] ** 2)
     note: upper end of the one-standard-error range of the change from 64^3 to 128^3 (0.21)
-  - id: R3-res-noecho-below-intro
-    tex: '07'
-    at: with the no-echo ratio 2--4\% below the model's at $256^3$
-    value: 2--4
-    from:
-      json: noecho
-      key: b03_N256
-    expr: '[100 * (1 - max(x[''paired''][m] / x[''model''][m] for m in range(8, x[''M''] // 2 + 1))), 100 * (1 - min(x[''paired''][m] / x[''model''][m] for m in range(8, x[''M''] // 2 + 1)))]'
-    note: 1 - R/R_mod (paired) over 8 <= m <= M/2 at beta_i = 0.3, 256^3 (2.1% to 3.6%)
   - id: R3-res-T-EA256
     tex: '07'
     at: where it is 1.6 times $E_A/\eps_A$
@@ -7007,7 +6013,7 @@ numbers:
     note: log-log slope of W(m) over 4 <= m <= 16, beta_i = 0.3, M = 64, at 64^3 and 256^3
   - id: R3-res-flux16
     tex: '07'
-    at: the net field-aligned flux at $m=16$ rises from 47\% to 67\% of the injection; at $\beta_i=1$ that flux rises from 66\% at $64^3$ to 73\% at $128^3$
+    at: 'The net field-aligned flux at $m=16$ rises from 47\% to 67\% of the injection. At $\beta_i=1$ that flux rises from 66\% at $64^3$ to 73\% at $128^3$'
     value:
     - '47'
     - '67'
@@ -7044,14 +6050,10 @@ numbers:
     note: net field-aligned flux at m = 16 over the injection rate (h1_pilot.py P_e), as rows A-disc-Pi16-* of section 8
   - id: R3-res-noecho-ranges
     tex: '07'
-    at: Over $8\le m\le32$ it is 0.977--1.000 at $64^3$, 0.984--0.995 at $96^3$, 0.979--0.991 at $128^3$ and 0.964--0.979 at $256^3$
+    at: 'over $8\le m\le32$ it is 0.977--1.000 at $64^3$ and 0.964--0.979 at $256^3$'
     value:
     - '0.977'
     - '1.000'
-    - '0.984'
-    - '0.995'
-    - '0.979'
-    - '0.991'
     - '0.964'
     - '0.979'
     labels:
@@ -7059,11 +6061,11 @@ numbers:
     - '32'
     from:
       json: noecho
-    expr: '[f(x[k][''paired''][m] / x[k][''model''][m] for m in range(8, 32 + 1)) for k in [''b03_M64'', ''b03_N96'', ''b03_N128'', ''b03_N256''] for f in (min, max)] if all(x[k][''M''] // 2 == 32 for k in [''b03_M64'', ''b03_N96'', ''b03_N128'', ''b03_N256'']) else float(''nan'')'
-    note: paired no-echo ratio over the model's, R/R_mod, at beta_i = 0.3, M = 64, on 64^3, 96^3, 128^3 and 256^3
+    expr: '[f(x[k][''paired''][m] / x[k][''model''][m] for m in range(8, 32 + 1)) for k in [''b03_M64'', ''b03_N256''] for f in (min, max)] if all(x[k][''M''] // 2 == 32 for k in [''b03_M64'', ''b03_N256'']) else float(''nan'')'
+    note: paired no-echo ratio over the model's, R/R_mod, at beta_i = 0.3, M = 64, on 64^3 and 256^3
   - id: R3-res-noecho-256
     tex: '07'
-    at: at $256^3$ it is $0.974\pm0.009$ at $m=8$ and $0.971\pm0.007$ at $m=32$
+    at: 'At $256^3$ it is $0.974\pm0.009$ at $m=8$ and $0.971\pm0.007$ at $m=32$'
     value:
     - '0.974'
     - '0.009'
@@ -7077,25 +6079,6 @@ numbers:
       key: b03_N256
     expr: '[x[''r8''], x[''r8_se''], x[''rtop''], x[''rtop_se'']] if x[''M''] // 2 == 32 else float(''nan'')'
     note: R/R_mod at m = 8 and m = M/2 with their jackknife errors over the six snapshots (h1_noecho_spread.py)
-  - id: R3-res-noecho-below
-    tex: '07'
-    at: It lies 2--4\% below 1 at $256^3$
-    value: 2--4
-    labels:
-    - '1'
-    from:
-      json: noecho
-      key: b03_N256
-    expr: '[100 * (1 - max(x[''paired''][m] / x[''model''][m] for m in range(8, x[''M''] // 2 + 1))), 100 * (1 - min(x[''paired''][m] / x[''model''][m] for m in range(8, x[''M''] // 2 + 1)))]'
-    note: 1 - R/R_mod (paired) over 8 <= m <= M/2 at beta_i = 0.3, 256^3 (2.1% to 3.6%)
-  - id: R3-res-noecho-change
-    tex: '07'
-    at: its change between $m=8$ and $M/2$ is at most 1.3 standard errors
-    value: '1.3'
-    labels: ['8']
-    from: {json: data/h1_noecho_spread.json}
-    expr: max(abs(v['rtop'] - v['r8']) / v['change_se'] for v in x.values())
-    note: '"at most": the largest |R/R_mod(M/2) - R/R_mod(8)| over its jackknife error, every run (1.30, chi = 0.75), rounds to 1.3; 0.98 at most in the resolution series'
 
 equations:
   # Built from derivations/README.md and the scripts' own checks (2026-12-07). kind: checked rows run their
@@ -7189,10 +6172,6 @@ equations:
     kind: checked
     scripts: [derivations/dynamics/d02_frozen_line.py, derivations/dynamics/d03_frozen_gandalf_step.py, derivations/review/dynamics/c01_lagrangian_pointwise.py]
     note: 'checks: d02 (single-point statistics) ''nu=0.0/20.0 t=0.062/0.124 W|C|Pi|q4: NL - FR falls >10x from N=16 to N=48 and is small'', ''quantiles: NL - FR decreases with N'', ''k_z-only linear prediction is far off'', ''Wkp|Wkz|Pz: NL - FR does NOT vanish (not a single-point statistic)''. d03 ''nu=... lawson_rk4: W(m) NL - FR at t=0.128 below 1e-3 at dt=5e-4 (N=32)'', ''Lawson-RK4 (nu = 0): stepper error below the spatial floor''. review/dynamics c01 (pointwise, the statement itself) ''t=0.1/0.2: g(X(xi,t),t) = h(xi,t) pointwise, error falls with N to << the controls'', ''volume preserved along markers'', ''controls are O(1)''.. All tests at Lambda = sqrt5, M = 8. d03''s IMEX-RK222 checks concern an earlier draft.'
-  - label: lag:ballistic
-    kind: checked
-    scripts: [derivations/model/m5_ballistic.py]
-    note: 'm5: the ballistic formula solves the slice equation at Lambda = inf, no collisions, for a 3D twisting flow (Cauchy''s Psi(t)) and helical (exact SymPy derivatives) or general (numerical field lines, finite differences) initial field lines; q = 0 gives G(xi - sut zhat); controls: the straight-line and Eulerian formulas do not solve it. Planted error xi_{+sut} fails.'
   - label: lag:Odef
     kind: definition
     scripts: []
